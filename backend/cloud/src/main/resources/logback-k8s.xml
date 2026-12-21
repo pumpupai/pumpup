@@ -1,0 +1,7 @@
+<!-- Structured JSON to stdout for GKE's built-in Fluent Bit logging agent. -->
+<configuration>
+  <include resource="com/google/cloud/spring/logging/logback-json-appender.xml"/>
+  <root level="INFO">
+    <appender-ref ref="CONSOLE_JSON"/>
+  </root>
+</configuration>

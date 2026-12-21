@@ -1,0 +1,10 @@
+/* A project's waiting badge rides its button: when the open project's button is held pressed, the badge sinks with the face
+   (the face's 4 of 32 at the rail's 66px avatar), with the same spring. `translate`, not `transform`, which Mantine
+   already uses to place the badge. No Mantine prop for either. */
+.badge {
+  transition: translate 160ms cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.slot[data-pressed] .badge {
+  translate: 0 8.25px;
+}

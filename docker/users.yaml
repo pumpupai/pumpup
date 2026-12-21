@@ -1,0 +1,14 @@
+# Pump Up Open Source users.
+# Mounted into the container at /config/users.yaml. Restart `pumpup` after editing.
+# At least one user must have role: ADMIN.
+#
+# Generate a bcrypt password hash:
+#   docker run --rm -it caddy:2-alpine caddy hash-password
+#
+# Replace the demo admin account below before exposing Pump Up outside localhost.
+users:
+  - email: "admin@pumpup.local"
+    name: "Admin"
+    role: ADMIN
+    # Demo password: "password"
+    password: '$2b$10$jO.RGhQxVPqCQwyB0QngxurS3xFYg8jEzFrviAEyl76OWkGw2RS0C'

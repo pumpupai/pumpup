@@ -1,0 +1,95 @@
+{
+    "cleanupPeriodDays": 90,
+    "env": {
+        "CLAUDE_CODE_ENABLE_TELEMETRY": "0",
+        "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
+        "X_BASH_DEFAULT_TIMEOUT_MS": "60000",
+        "X_BASH_MAX_TIMEOUT_MS": "120000",
+        "X_MCP_TIMEOUT": "5000",
+        "X_MCP_TOOL_TIMEOUT": "10000"
+    },
+    "attribution": {
+        "commit": "",
+        "pr": "",
+        "sessionUrl": false
+    },
+    "permissions": {
+        "defaultMode": "auto",
+        "allow": [
+            "WebFetch(domain:raw.githubusercontent.com)",
+            "Bash(bun type-check:*)",
+            "Bash(mvn compile:*)",
+            "Bash(gh:*)",
+            "Bash(mise:*)",
+            "Bash(test:*)",
+            "Skill(skill-creator)",
+            "mcp__context7__*",
+            "mcp__jetbrains__*"
+        ],
+        "deny": [
+            "Read(./**/.env)",
+            "Read(./**/.env.*)",
+            "Read(/secrets/**)",
+            "Read(./infra/keys/**)",
+            "Read(./**/*service-account*)"
+        ],
+        "ask": [
+            "Read(./**/ignored/**)",
+            "Read(./**/obsolete/**)",
+            "Read(./old/**)"
+        ]
+    },
+    "enableAllProjectMcpServers": true,
+    "disableAgentView": true,
+    "hooks": {
+        "SessionStart": [
+            {
+                "matcher": "startup",
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "case \"$PWD\" in */.claude/worktrees/*) uv run scripts/worktree-slot.py create ;; esac",
+                        "timeout": 60,
+                        "statusMessage": "Allocating this worktree's runtime slot..."
+                    }
+                ]
+            }
+        ]
+    },
+    "statusLine": {
+        "type": "command",
+        "command": ".claude/statusline-command.sh"
+    },
+    "enabledPlugins": {
+        "example-skills@anthropic-agent-skills": false,
+        "feature-dev@claude-plugins-official": true,
+        "frontend-design@claude-plugins-official": true,
+        "claude-md-management@claude-plugins-official": true,
+        "code-modernization@claude-plugins-official": true,
+        "commit-commands@claude-plugins-official": true,
+        "pr-review-toolkit@claude-plugins-official": true,
+        "security-guidance@claude-plugins-official": true,
+        "session-report@claude-plugins-official": true,
+        "mcp-server-dev@claude-plugins-official": true,
+        "terraform-skill@antonbabenko": true
+    },
+    "extraKnownMarketplaces": {
+        "anthropic-agent-skills": {
+            "source": {
+                "source": "github",
+                "repo": "anthropics/skills"
+            }
+        },
+        "antonbabenko": {
+            "source": {
+                "source": "github",
+                "repo": "antonbabenko/agent-plugins"
+            }
+        }
+    },
+    "showClearContextOnPlanAccept": true,
+    "companyAnnouncements": [
+        "Use Plan mode, run in the project root, use GH"
+    ],
+    "plansDirectory": "tech-docs/plans"
+}

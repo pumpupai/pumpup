@@ -1,0 +1,47 @@
+/* The text sits in from the box's rounded frame, so one line makes a comfortable bar, and focus darkens its border a
+   step rather than to the full primary. No Mantine prop for either. */
+.input {
+  --input-bd-focus: light-dark(var(--mantine-color-paper-6), var(--mantine-color-dark-2));
+
+  padding-block: var(--mantine-spacing-md);
+  padding-inline-start: var(--mantine-spacing-lg);
+}
+
+/* The send button stays at the bottom right as the box grows, as in ChatGPT. Mantine centres a section; no prop. */
+.sendSection {
+  align-items: flex-end;
+  padding-bottom: var(--mantine-spacing-sm);
+}
+
+/* The lines scroll, and fade out sharply over their last few pixels into the message box rather than ending on a
+   hard cut: most of the fall-off comes early, so text is nearly gone well before the edge. A second, solid layer keeps
+   the right-hand strip where the scrollbar sits out of the fade, so the scrollbar stays sharp. No Mantine prop for
+   either. */
+.lines {
+  --scrollbar-strip: rem(16px);
+
+  overflow-y: auto;
+  mask-image:
+    linear-gradient(to bottom, black calc(100% - rem(20px)), rgb(0 0 0 / 25%) calc(100% - rem(10px)), transparent),
+    linear-gradient(black, black);
+  mask-size:
+    calc(100% - var(--scrollbar-strip)) 100%,
+    var(--scrollbar-strip) 100%;
+  mask-position:
+    left top,
+    right top;
+  mask-repeat: no-repeat;
+}
+
+/* The starters' tray sits on the message box like a tab: open at the bottom, where the box takes over. No Mantine
+   prop for one side's border or two corners' radius. */
+.tray {
+  border-bottom: 0;
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+/* The message box paints over the tray as the tray slides down into it. No Mantine prop for z-index. */
+.composerBox {
+  z-index: 1;
+}

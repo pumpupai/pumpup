@@ -1,0 +1,22 @@
+[project]
+name = "pumpup"
+version = "0.1.0"
+description = "Pump Up report authoring for the agent sandbox"
+license = "BUSL-1.1"
+requires-python = ">=3.14"
+# Unpinned: the image's requirements.txt holds the pins.
+dependencies = ["msgspec", "altair", "polars", "httpx2"]
+
+[build-system]
+requires = ["uv_build>=0.12,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""
+
+[tool.ruff]
+line-length = 120
+
+[dependency-groups]
+# for ty: the tests import it
+dev = ["pytest", "ty==1.3.0"]

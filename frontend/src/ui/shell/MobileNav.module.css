@@ -1,0 +1,12 @@
+/* A tab's Button lets the Inbox count stick out past the icon; Mantine's Button clips its content. The label still
+   truncates itself. No Mantine prop. */
+.tab {
+  overflow: visible;
+}
+
+/* The More sheet: the bar's own surface, rounded at the top only, with a hairline over it where it meets the page. */
+.sheet {
+  background-color: var(--pu-page);
+  border-top: rem(1px) solid var(--pu-hairline);
+  border-radius: var(--mantine-radius-lg) var(--mantine-radius-lg) 0 0;
+}

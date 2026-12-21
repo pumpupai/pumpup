@@ -1,0 +1,4 @@
+# add files here that are excluded by gitignore to copy to worktrees
+backend/cloud/src/main/resources/local-dev-service-account.json
+backend/cloud/src/main/resources/local.env
+.agents/mcp_config.json

@@ -1,0 +1,5 @@
+/* A tab segment as wide as its own label: Mantine gives every segment the same width, so a tab without a count
+   would keep empty room. */
+.tab {
+  flex: 0 0 auto;
+}

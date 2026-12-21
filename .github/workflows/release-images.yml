@@ -1,0 +1,147 @@
+name: Release images (Docker Hub)
+
+# Publishes multi-arch (linux/amd64, linux/arm64) images to Docker Hub: pumpupai/pumpup and pumpupai/pumpup-sandbox,
+# each tagged X.Y.Z, X.Y and latest. A manual run must start from a `v*` tag.
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+concurrency:
+  group: release-images
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+permissions:
+  contents: read
+
+env:
+  MISE_EXPERIMENTAL: "1"
+  FORCE_COLOR: "1"
+
+jobs:
+  app:
+    name: Build pumpupai/pumpup (${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            platform: linux/amd64
+            arch: amd64
+          - runner: ubuntu-24.04-arm
+            platform: linux/arm64
+            arch: arm64
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          # Needed for git-commit-id-maven-plugin.
+          fetch-tags: true
+
+      - uses: ./.github/actions/workspace-setup
+      - uses: docker/setup-buildx-action@v3
+      - uses: crazy-max/ghaction-github-runtime@v3
+
+      - uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      # An auto patch release is a tag only: the files still hold the last committed version.
+      - name: Write the tag version into the files
+        run: uvx bump-my-version bump --new-version "${GITHUB_REF_NAME#v}" --no-commit --no-tag --allow-dirty patch
+
+      - name: Build frontend and backend
+        env:
+          MAVEN_ARGS: "--batch-mode --no-transfer-progress --errors --fail-at-end --show-version"
+        run: |
+          mvn -f backend/pom.xml clean compile -pl oss -am -Dmaven.test.skip=true
+          mise run //frontend:build:oss
+          rm -rf backend/oss/target/classes/static
+          mkdir -p backend/oss/target/classes/static
+          cp -r frontend/dist/. backend/oss/target/classes/static/
+
+      - name: Build and push arch digest
+        env:
+          MAVEN_ARGS: "--batch-mode --no-transfer-progress --errors --fail-at-end --show-version"
+        run: mise run //backend:build-image --push-digest --platform ${{ matrix.platform }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: digests-${{ matrix.arch }}
+          path: /tmp/digests/*
+          if-no-files-found: error
+          retention-days: 1
+
+  app-merge:
+    name: Merge & Tag pumpupai/pumpup
+    needs: app
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: /tmp/digests
+          pattern: digests-*
+          merge-multiple: true
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Create multi-arch manifest
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          find /tmp/digests -maxdepth 1 -type f -exec basename {} \; \
+            | sed 's|^|pumpupai/pumpup@sha256:|' \
+            | xargs docker buildx imagetools create \
+              -t pumpupai/pumpup:latest \
+              -t "pumpupai/pumpup:${version}" \
+              -t "pumpupai/pumpup:${version%.*}"
+
+  sandbox:
+    name: Build & Push pumpupai/pumpup-sandbox
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - uses: crazy-max/ghaction-github-runtime@v3
+
+      - uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Resolve the version
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          echo "VERSION=${version}" >> "$GITHUB_ENV"
+          echo "MINOR=${version%.*}" >> "$GITHUB_ENV"
+
+      - uses: docker/build-push-action@v6
+        with:
+          context: docker/sandbox
+          file: docker/sandbox/Dockerfile
+          build-contexts: pumpup=pylib
+          platforms: linux/amd64,linux/arm64
+          push: true
+          provenance: false
+          cache-from: type=gha,scope=sandbox
+          cache-to: type=gha,mode=max,scope=sandbox
+          tags: |
+            pumpupai/pumpup-sandbox:latest
+            pumpupai/pumpup-sandbox:${{ env.VERSION }}
+            pumpupai/pumpup-sandbox:${{ env.MINOR }}

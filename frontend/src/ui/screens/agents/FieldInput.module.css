@@ -1,0 +1,20 @@
+/* Option-card hover/checked states — :hover and [data-checked] have no Mantine prop
+   (Radio.Card/Checkbox.Card ship cursor + border; states are styled this way in their docs). */
+.optionCard {
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.optionCard:hover {
+  background-color: light-dark(var(--mantine-color-gray-light), var(--mantine-color-dark-6));
+}
+
+.optionCard[data-checked] {
+  border-color: var(--mantine-primary-color-filled);
+  background-color: light-dark(var(--mantine-primary-color-light), var(--mantine-color-dark-5));
+}
+
+/* An input box with the agent's suggestion joined below it — single corners have no Mantine prop. */
+.attachedInput {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}

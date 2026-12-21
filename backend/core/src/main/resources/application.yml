@@ -1,0 +1,499 @@
+# DEFAULT, COMMON CONFIGS (for non-production scenarios)
+app:
+  # ConfigurationProperties do not fail-fast
+  core:
+    # SPA origin allow-list — drives CORS + the JWT azp check; overridden per env.
+    # Comma-separated (relaxed-bound to a List); extra dev origins (e.g. the internal-agents box) via APP_DOMAINS.
+    app-domains: ${APP_DOMAINS:https://localhost:5173}
+    backend-domain: ${BACKEND_DOMAIN:http://localhost:8080}
+    ngrok-domain: ${NGROK_DOMAIN:}
+    data-path: ${user.dir}/.local/data
+    spring-security-debug-enabled: false
+    # Per-worktree dev slot (mise PU_SLOT: dev-3 -> 3, main/unset -> 0); scopes the Mongo test DB name.
+    slot: ${PU_SLOT:0}
+    # Surefire fork number, set per test JVM in the pom; scopes the test DB name within a slot.
+    test-fork: 0
+    # Internal hosts permitted for server-side fetches (exact host, *.suffix, or *).
+    allowed-private-hosts: []
+  webhook-relay:
+    # Single-node Svix outbox relay — see pumpup.io.webhook.WebhookRelay.
+    enabled: false
+    poll-interval: PT30S
+    rewind: PT5S        # N — sized to worst-case Atlas write-to-visible latency; independent of poll rate
+    batch-size: 100     # page size; a backlog > one page drains within a single poll
+  run-loop:
+    # Thread-per-run agent loop — see pumpup.core.hitl.RunLoopService.
+    enabled: true
+    gate-block-timeout: PT1H  # park on the wake signal this long, then exit (the next event respawns)
+    max-attempts: 3
+    retry-backoff: PT10S
+    max-concurrent-turns: 16  # Gemini calls in flight across all loops; cheap without a sandbox, so well above sandbox.max-concurrent
+    max-agent-turns: 20       # self-wake chain length with no human event; a note, a gate answer or a resume resets
+    max-child-depth: 3        # levels of agent-started runs below a top-level run; a run at this level cannot start runs
+    max-tenant-turns: 64      # runs of one tenant in a turn or in line for one; keep it above max-concurrent-turns
+  plans:
+    # Numeric entitlements per billing tier, bound to PlanProps; read with `planProps.of(principal.plan())`.
+    # max-live-runs is not enforced: RunService.createRun/resumeRun used to 409 at RUNNING + WAITING >= cap (removed 2026-09-28).
+    free: { max-live-runs: 5 }
+    pro: { max-live-runs: 10 }
+    max: { max-live-runs: 25 }
+  run-trigger:
+    # 5-minute schedule tick — see pumpup.io.tasks.Tasks.fireDueSchedules.
+    enabled: true
+  llm:
+    # Shared BYO-LLM config; each build sets `provider` (its environments.yml).
+    model: gemini-3.5-flash-lite
+    summary-model: ${app.llm.model}
+  agent:
+    # Hosted agent turn — see pumpup.core.agent.RunAgentService.
+    model: gemini-4-hydrogen
+    thinking-level: LOW
+    max-output-tokens: 16384   # a runaway reply ends here, ~125 s, before the HTTP timeout; thinking counts too
+    recent-events: 30   # event-history prefix shown on a run's first turn
+    compact-at-tokens: 200000   # a safety net: about twice the largest prod run (2026-11)
+    keep-tokens: 100000         # the newest turns that stay in the replay; older ones go behind a summary
+    brave-api-key: ${BRAVE_API_KEY:}   # WebSearch tool; Cloud envs resolve it from Secret Manager.
+    # Empty default on purpose: the binder ignores unresolvable placeholders, so an unset var would bind the
+    # literal `${BRAVE_API_KEY}` and sail through @NotBlank. Blank makes AgentProps validation fail at startup.
+    web-fetch-safety-check: true   # claude.ai domain check on WebFetch; disabled in OSS (its environments.yml)
+    workspace-ttl: P3D   # finished runs keep their workspace dir this long past the last change
+    sandbox:
+      # The Bash tool's one-shot container — see pumpup.core.agent.sandbox.DockerRunExecBackend. Build locally with
+      # `mise run //:build-local-sandbox`; Cloud envs pin the pre-pulled digest.
+      backend: docker
+      image: pumpup-sandbox:local
+      memory: 512MB
+      cpus: 1.0
+      pids: 256
+      runtime: runc    # Docker Desktop has no runsc; Cloud envs override
+      max-concurrent: 8    # containers in flight across all turns; 8 × 512MB fits prod's 16GB, the CPU caps time-share
+      workspace-path: ${user.dir}/.local/data/workspaces
+      scratch-path: ${user.dir}/.local/cache/sandbox-tmp   # the container's /tmp, one dir per run
+      # Per-run ext4 project quotas, set at prepare by the docker host; the local host sets none, Docker
+      # Desktop's bind sources have no project quota.
+      workspace-quota: 512MB
+      scratch-quota: 1GB
+      workspace-inodes: 50000    # file counts too: empty files would exhaust the disk's inode table under the byte cap
+      scratch-inodes: 500000
+      rpc-host: host.docker.internal
+      rpc-port: ${PU_SANDBOX_RPC_PORT:8090}   # sandbox RPC connector (SandboxConnector); Cloud envs set it
+      host: local
+  assistant:
+    # The assistant — see pumpup.core.assistant.AssistantService.
+    model: gemini-4-neon
+    thinking-level: MEDIUM
+    max-output-tokens: 24576   # higher than a run's for more thinking and whole agent definitions; ~190 s, under the timeout
+    compact-at-tokens: 250000   # estimated tokens of the active transcript, attachments included, that start a compaction
+    keep-events: 30             # the newest events stay active; older ones are archived behind an LLM summary
+    docs-index-url: https://help.pumpup.com/llms.txt   # read through ReadUrl, cached for 6 hours
+  upload:
+    # Synchronous multipart upload to the object store; see pumpup.core.upload.UploadService.
+    max-size: 50MB      # keep in step with spring.servlet.multipart.max-file-size
+    read-url-ttl: PT15M  # least time a returned signed read URL lasts; signed for twice this, cached for this
+    orphan-ttl: PT24H   # unattached uploads swept after this; cleared on attach
+  third-party:
+    mongo:
+      kms-provider: local   # Cloud envs override
+      local-encryption-key: ${MONGO_LOCAL_ENCRYPTION_KEY:}
+    # Cloudflare's always-pass test keys; Cloud envs override. Mocked in tests (TestConfig)
+    turnstile:
+      site-key: 1x00000000000000000000AA
+      secret-key: 1x0000000000000000000000000000000AA
+  mcp:
+    # Pre-registered OAuth apps for MCP providers with no CIMD or DCR; server keys = SPA provider keys (providers.ts)
+    clients:
+      google:   # Workspace MCP (pumpupai/monorepo#174); per-env client in each Cloud env
+        client-id: ${MCP_GOOGLE_CLIENT_ID:}
+        client-secret: ${MCP_GOOGLE_CLIENT_SECRET:}
+        client-authentication-method: client_secret_basic
+        authorization-uri: https://accounts.google.com/o/oauth2/v2/auth
+        token-uri: https://oauth2.googleapis.com/token
+        authorize-params: { '[access_type]': offline, prompt: consent }   # else no refresh token; [] keeps the `_`
+        servers:
+          gmail: { url: https://gmailmcp.googleapis.com/mcp/v1, scopes: [ https://www.googleapis.com/auth/gmail.modify ] }
+          '[google_drive]': { url: https://drivemcp.googleapis.com/mcp/v1, scopes: [ https://www.googleapis.com/auth/drive.readonly, https://www.googleapis.com/auth/drive.file ] }
+          '[google_docs]': { url: https://docsmcp.googleapis.com/mcp/v1, scopes: [ https://www.googleapis.com/auth/documents, https://www.googleapis.com/auth/drive.readonly, https://www.googleapis.com/auth/drive.file ] }
+          '[google_sheets]': { url: https://sheetsmcp.googleapis.com/mcp/v1, scopes: [ https://www.googleapis.com/auth/spreadsheets, https://www.googleapis.com/auth/drive.readonly, https://www.googleapis.com/auth/drive.file ] }
+          '[google_slides]': { url: https://slidesmcp.googleapis.com/mcp/v1, scopes: [ https://www.googleapis.com/auth/presentations, https://www.googleapis.com/auth/drive.readonly, https://www.googleapis.com/auth/drive.file ] }
+          '[google_calendar]': { url: https://calendarmcp.googleapis.com/mcp/v1, scopes: [ https://www.googleapis.com/auth/calendar.calendarlist.readonly, https://www.googleapis.com/auth/calendar.events ] }
+          '[google_contacts]': { url: https://people.googleapis.com/mcp/v1, scopes: [ https://www.googleapis.com/auth/directory.readonly, https://www.googleapis.com/auth/userinfo.profile, https://www.googleapis.com/auth/contacts.readonly ] }
+      hubspot:   # scopes are set on the app's MCP auth page, not sent
+        client-id: ${MCP_HUBSPOT_CLIENT_ID:}
+        client-secret: ${MCP_HUBSPOT_CLIENT_SECRET:}
+        client-authentication-method: client_secret_post
+        authorization-uri: https://mcp.hubspot.com/oauth/authorize/user
+        token-uri: https://mcp.hubspot.com/oauth/v3/token
+        authorize-params: {}
+        servers:
+          hubspot: { url: https://mcp.hubspot.com, scopes: [] }
+      slack:   # scopes = mcp.slack.com's scopes_supported, plus search:read for the sandbox CLI's search.messages; other workspaces need a Marketplace listing
+        client-id: ${MCP_SLACK_CLIENT_ID:}
+        client-secret: ${MCP_SLACK_CLIENT_SECRET:}
+        client-authentication-method: client_secret_post
+        authorization-uri: https://slack.com/oauth/v2_user/authorize
+        token-uri: https://slack.com/api/oauth.v2.user.access
+        authorize-params: {}
+        servers:
+          slack: { url: https://mcp.slack.com/mcp, scopes: [ canvases:read, canvases:write, channels:history, channels:read, channels:write, chat:write, emoji:read, files:read, files:write, groups:history, groups:read, groups:write, im:history, im:read, im:write, lists:read, lists:write, mpim:history, mpim:read, mpim:write, reactions:read, reactions:write, search:read, search:read.files, search:read.im, search:read.mpim, search:read.private, search:read.public, search:read.users, users:read, users:read.email ] }
+      github:   # OAuth App: one callback URL each, so one app per env
+        client-id: ${MCP_GITHUB_CLIENT_ID:}
+        client-secret: ${MCP_GITHUB_CLIENT_SECRET:}
+        client-authentication-method: client_secret_post
+        authorization-uri: https://github.com/login/oauth/authorize
+        token-uri: https://github.com/login/oauth/access_token
+        authorize-params: {}
+        servers:
+          github: { url: https://api.githubcopilot.com/mcp/, scopes: [ repo, read:org, read:user, user:email ] }
+      asana:   # distribution must be "any workspace"
+        client-id: ${MCP_ASANA_CLIENT_ID:}
+        client-secret: ${MCP_ASANA_CLIENT_SECRET:}
+        client-authentication-method: client_secret_post
+        authorization-uri: https://app.asana.com/-/oauth_authorize
+        token-uri: https://app.asana.com/-/oauth_token
+        authorize-params: {}
+        servers:
+          asana: { url: https://mcp.asana.com/v2/mcp, scopes: [ default ] }
+
+# RPC framework (jrpc-spring) config — RpcConfigProperties binds these.
+jrpc:
+  surfaces:
+    spa: /rpc
+    sandbox: /sandbox
+  sse-keep-alive-interval: PT15S
+
+# Per-tenant rate limiting for the org-key surface (Bucket4j starter). filter-order > 0 runs the
+# filter inside the security chain, so the authenticated principal is visible to the cache-key SpEL.
+bucket4j:
+  enabled: true
+  cache-to-use: jcache
+  filters:
+    - cache-name: agent-api-rate-limit
+      filter-method: servlet
+      filter-order: 11
+      url: ^/api/.*$
+      http-content-type: application/json
+      http-response-body: '{ "code": "rate_limited", "message": "Rate limit exceeded" }'
+      rate-limits:
+        - cache-key: "@currentUserService.tenantKey()"
+          execute-condition: "@currentUserService.tenantKey() != null"
+          bandwidths:
+            - capacity: 120
+              time: 1
+              unit: minutes
+              refill-speed: greedy
+    # public form submits, per form link; Turnstile is the bot check, this caps one link's volume
+    - cache-name: public-form-rate-limit
+      filter-method: servlet
+      filter-order: 12
+      url: ^/public/f/[^/]+$
+      http-content-type: text/html
+      http-response-body: '<!DOCTYPE html><title>Too many submits</title><p>This form has had too many submits. Try again later.</p>'
+      rate-limits:
+        - cache-key: "getRequestURI()"
+          execute-condition: "getMethod() == 'POST'"
+          bandwidths:
+            - capacity: 60
+              time: 1
+              unit: hours
+              refill-speed: greedy
+    # agent webhook calls, per URL (so per agent), whatever the mode; most carry no principal for the tenant filter
+    - cache-name: webhook-trigger-rate-limit
+      filter-method: servlet
+      filter-order: 13
+      url: ^/api/webhooks/trigger/.*$
+      http-content-type: application/json
+      http-response-body: '{ "code": "rate_limited", "message": "Rate limit exceeded" }'
+      rate-limits:
+        - cache-key: "getRequestURI()"
+          bandwidths:
+            - capacity: 120
+              time: 1
+              unit: hours
+              refill-speed: greedy
+
+server:
+  port: ${PORT:8080}
+  shutdown: graceful
+  # default 8KB; HTTP/2 :path (URL-encoded RPC query) + JWT overflow it → "Total header size too big" stream reset.
+  max-http-request-header-size: 20KB
+  # API-only: no whitelabel HTML page. Unhandled errors return JSON via BasicErrorController.
+  error:
+    whitelabel:
+      enabled: false
+  request:
+    header:
+      forwarded:
+        # was framework in prod when using loadbalancer
+        strategy: web-server
+  # h2c upgrade on the HTTP/1.1 connector; Tomcat doesn't support h2c-only.
+  http2:
+    enabled: true
+  tomcat:
+    use-apr: never
+    servlet:
+      redirect-context-root: false
+    # browsers with many configured languages send >10 Accept-Language entries; Tomcat's default cap 500s them
+    max-locale-count: 25
+    mbeanregistry:
+      enabled: true
+    # keepalive > the GFE's fixed 600s so the backend never idle-closes a connection the LB still pools (HTTP/2: WebConfig).
+    keep-alive-timeout: 620s
+    max-keep-alive-requests: -1
+
+management:
+  endpoints:
+    access:
+      default: unrestricted
+    jmx:
+      exposure:
+        include: "*"
+      domain: "pumpup"
+    web:
+      discovery:
+        enabled: false
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+      probes:
+        enabled: true
+      group:
+        readiness:
+          include: "readinessState,mongo"
+        liveness:
+          include: "livenessState,mongo"
+      access: read_only
+    info:
+      access: read_only
+
+  health:
+    mail:
+      enabled: false
+  # TODO - not in prod?
+  info:
+    env:
+      enabled: false
+    java:
+      enabled: false
+    os:
+      enabled: false
+    process:
+      enabled: false
+    git:
+      mode: simple
+    build:
+      enabled: true
+  #  observations:
+  #    key-values:
+  #      region: "us-east-1"
+  #      stack: "prod"
+  tracing:
+    enabled: false
+  defaults:
+    metrics:
+      export:
+        enabled: false
+
+spring:
+  config:
+    import:
+      # - "sm@"
+      # the build's own config (cloud, OSS, or core's tests); its values win over these defaults
+      - classpath:environments.yml
+      # ./config/* in cwd is also used
+  application:
+    name: pumpup
+    admin:
+      enabled: true
+  main:
+    web-application-type: servlet  # none - disable web server
+    keep-alive: true  # set to true when using virtual threads
+    lazy-initialization: false  # targeted @Lazy on heavy beans (e.g. AI/object store) instead of global lazy init
+  jmx:
+    enabled: true
+  lifecycle:
+    timeout-per-shutdown-phase: 5s
+  pid:
+    # Repo root, so `kill $(cat backend.pid)` works from the checkout; Cloud envs redirect it to a volume.
+    file: ${user.dir}/backend.pid
+    fail-on-write-error: true
+
+  # cloud-platform: none
+  cache:
+    # cache-names: default, userCache, aiSummaries
+    type: jcache
+    jcache:
+      provider: org.ehcache.jsr107.EhcacheCachingProvider
+      config: classpath:ehcache.xml
+  ai:
+    model:
+      chat: google-genai
+      embedding: google-genai
+      image: none
+      moderation: none
+      decision: none
+      audio:
+        speech: none
+        transcription: none
+    google:
+      genai:
+        chat:
+          model: gemini-3.5-flash-lite   # default for the sample/structured clients; the hosted agent sets app.agent.model
+#    vectorstore:
+#      mongodb:
+#        initialize-schema: true
+        # collection-name: custom_vector_store
+        # vector-index-name: custom_vector_index
+        # path-name: custom_embedding
+        # metadata-fields-to-filter: author,year
+    tools:
+      limits:
+        # Framework-owned tool-loop cap per agent turn. On breach the error goes back to the model as a TOOL
+        # message (in a run, with ToolLimitAdvisor's guidance), so the model can wrap up the turn
+        max-total-tool-calls: 100
+        max-calls-per-tool-default: 50
+        on-limit-exceeded: RETURN_ERROR_RESPONSE
+      resolution:
+        fallback:
+          # an undeclared tool call gets AIConfig.toolCallbackResolver's error, not a failed turn
+          enabled: true
+
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 50MB
+      max-request-size: 55MB
+      file-size-threshold: 0B   # spill large parts straight to temp disk; never buffer in heap
+  mongodb:
+    # default URI - overridden in deployment envs
+    uri: "mongodb://localhost:27017"
+    # DB name isolates parallel worktrees on the shared local mongod (see dev/worktree-env.sh)
+    database: ${PU_MONGO_DB:pumpup}
+  threads:
+    virtual:
+      enabled: true
+  mvc:
+    async:
+      # SSE subscriptions manage their own lifetime via SseEmitter(0L)
+      request-timeout: -1
+  task:
+    execution:
+      thread-name-prefix: "pu-vt-task-"
+    scheduling:
+      thread-name-prefix: "pu-vt-sched-"
+      simple:
+        # one scheduled job at a time: an overlapping schedule pass could fire a slot twice (known-issues.md)
+        concurrency-limit: 1
+  http:
+    clients:
+      # every RestClient built from Boot's builder; none had a timeout before
+      connect-timeout: 5s
+      read-timeout: 30s
+      imperative:
+        # Explicit: detect() would otherwise pick httpclient5 (transitive, on the runtime classpath).
+        factory: jdk
+
+
+# default logging levels
+logging:
+  level:
+    root: info
+    web: info
+    pumpup: info
+    org.atmosphere: warn
+    access: warn   # Tomcat access log (WebConfig); on in Cloud envs only
+    org.springframework.boot.devtools: debug
+    org.springaicommunity.agent.tools: debug   # one line per WebFetch (cache hit/miss) and WebSearch
+
+flamingock:
+  # Run during bean creation, before the web server opens: requests wait in socat until migrations finish,
+  # instead of reading unmigrated data. Needs the DEKs first (FlamingockConfig).
+  management-mode: initializing_bean
+  # 60s lease; the refresh daemon extends it mid-run for longer migrations.
+  lock-acquired-for-millis: 60000
+  # Fail-fast on lock contention: if a previous deploy died mid-migration, we want the next
+  # boot to die loudly rather than hang and silently extend an already-stuck lock.
+  throw-exception-if-cannot-obtain-lock: true
+  enabled: true
+
+---
+spring:
+  config:
+    activate:
+      on-profile: test
+  jmx:
+    enabled: false
+  application:
+    admin:
+      enabled: false
+  cache:
+    type: none  # a real cache would also wrap the Metronome mock and cache its stubs
+  lifecycle:
+    # a disconnected SSE request stays counted as in-progress (Tomcat never decrements on forced recycle),
+    # so every cached web context would hold the JVM exit for the full phase; keep it short
+    timeout-per-shutdown-phase: 1s
+# Rate limiting is an HTTP-edge concern; disable in tests (the `none` cache has no JCache the
+# Bucket4j starter needs, and integration tests don't exercise the rate-limit filter).
+bucket4j:
+  enabled: false
+logging:
+  level:
+    root: info
+    web: debug
+    pumpup: debug
+server:
+  port: 0  # random port in testing
+app:
+  webhook-relay:
+    enabled: false  # tests drive WebhookRelay.pollOnce() directly; no background thread
+  run-loop:
+    enabled: false  # no background loops under test; RunLoopServiceTest re-enables explicitly
+  run-trigger:
+    enabled: false  # tests drive Tasks.runDueSchedules() directly; no background tick
+  agent:
+    brave-api-key: ${BRAVE_API_KEY:test}   # only the live tests call Brave; they need the real key
+    sandbox:
+      rpc-port: 0   # any free port; tests read the bound one off SandboxConnector
+  mcp:
+    clients:
+      fake:   # McpConnectionServiceTest, ConnectChainTest; the hosts don't resolve, so any network call fails
+        client-id: fake-client
+        client-secret: fake-secret
+        client-authentication-method: client_secret_basic
+        authorization-uri: https://auth.fake.test/authorize
+        token-uri: https://auth.fake.test/token
+        authorize-params: { '[access_type]': offline }
+        servers:
+          fake: { url: https://mcp.fake.test/mcp, scopes: [ fake.read ] }
+
+---
+# Offline Leyden AOT training run (`-Dspring.context.exit=onRefresh`), image builds only.
+# Disables live DB migrations, DEK minting and background loops; each build adds its own `aot` settings.
+spring:
+  config:
+    activate:
+      on-profile: aot
+  pid:
+    file: /tmp/aot/backend.pid
+app:
+  aot-training: true
+  core:
+    data-path: /tmp/aot/data
+  webhook-relay:
+    enabled: false
+  run-loop:
+    enabled: false
+  run-trigger:
+    enabled: false
+  agent:
+    sandbox:
+      workspace-path: /tmp/aot/workspaces
+      scratch-path: /tmp/aot/scratch
+      rpc-port: 0
+
+server:
+  port: 0
+
+flamingock:
+  enabled: false

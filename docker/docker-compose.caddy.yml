@@ -1,0 +1,31 @@
+# Automatic HTTPS (Let's Encrypt) overlay via Caddy for single-VPS deployments with no existing LB.
+# Usage (from docker/):
+#   PUMPUP_DOMAIN=pumpup.example.com docker compose -f docker-compose.yml -f docker-compose.caddy.yml up -d
+#
+# Also update app.core.app-domains and app.core.backend-domain
+# in docker/pumpup.yaml to https://${PUMPUP_DOMAIN}.
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      pumpup:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      PUMPUP_DOMAIN: "${PUMPUP_DOMAIN:?Set PUMPUP_DOMAIN (e.g. pumpup.example.com)}"
+    volumes:
+      - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+  pumpup:
+    ports: !override
+      - "127.0.0.1:8080:8080"
+      - "8090:8090"
+
+volumes:
+  caddy-data:
+  caddy-config:

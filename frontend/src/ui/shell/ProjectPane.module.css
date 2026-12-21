@@ -1,0 +1,10 @@
+/* A running run's dot blinks, so live work catches the eye. No Mantine prop for an animation. */
+.blink {
+  animation: blink 1.4s ease-in-out infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.25;
+  }
+}

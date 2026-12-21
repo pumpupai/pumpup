@@ -1,0 +1,11 @@
+{
+  "worktree-slot": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "cd .. && case \"$PWD\" in */.claude/worktrees/*) uv run scripts/worktree-slot.py create >&2 ;; esac; echo '{}'",
+        "timeout": 60
+      }
+    ]
+  }
+}

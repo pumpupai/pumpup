@@ -1,0 +1,4 @@
+/* A toast leads to its run or request — no Mantine prop for the cursor. */
+.toastLink {
+  cursor: pointer;
+}

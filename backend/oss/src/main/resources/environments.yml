@@ -1,0 +1,75 @@
+# OSS build config, imported by core's application.yml (wins over its defaults).
+# Override via mounted `pumpup.yaml` (`SPRING_CONFIG_ADDITIONAL_LOCATION`).
+spring:
+  pid:
+    file: "${java.io.tmpdir}/backend.pid"
+  ai:
+    model:
+      # OssAiConfig wires the active ChatModel explicitly from app.llm.provider.
+      chat: none
+      embedding: none
+
+app:
+  core:
+    app-domains:
+      - "http://localhost:8080"
+      - "http://localhost:5173"
+    backend-domain: "http://localhost:8080"
+    data-path: "${java.io.tmpdir}/pumpup-oss-data"
+  oss:
+    storage:
+      path: "${java.io.tmpdir}/pumpup-oss-uploads"
+    auth:
+      org-name: "My Organization"
+      token-ttl: 7d
+    notifications:
+      mail-from: ""
+      slack-webhook-url: ""
+    telemetry:
+      enabled: true
+  llm:
+    provider: openai
+    api-key: ""
+    base-url: "https://api.openai.com/v1"
+    model: "gpt-6.1-terra"
+    summary-model: "${app.llm.model}"
+  third-party:
+    mongo:
+      kms-provider: local
+      # 96-byte default local key for tests; set a fresh random key in `pumpup.yaml` for real deployments.
+      local-encryption-key: "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    # Disabled by default in OSS; set real Cloudflare Turnstile keys in `pumpup.yaml` to enable on public forms.
+    turnstile:
+      site-key: ""
+      secret-key: ""
+  agent:
+    model: "${app.llm.model}"
+    brave-api-key: ""
+    web-fetch-safety-check: false
+    sandbox:
+      image: "pumpupai/pumpup-sandbox:latest"
+      runtime: runc
+      workspace-path: "${java.io.tmpdir}/pumpup-oss-work"
+      scratch-path: "${java.io.tmpdir}/pumpup-oss-scratch"
+      rpc-port: 0
+  assistant:
+    model: "${app.llm.model}"
+
+---
+# Image-build AOT training run (with core's aot section).
+spring:
+  config:
+    activate:
+      on-profile: aot
+app:
+  oss:
+    storage:
+      path: /tmp/aot/uploads
+    telemetry:
+      enabled: false
+
+# Dummy user for OSS AOT training run (satisfies OssUsersProps validation; aot profile never runs in prod).
+users:
+  - email: aot@pumpup.local
+    role: ADMIN
+    password: "$2a$10$aottrainingplaceholderhash00000000000000000000000000000"

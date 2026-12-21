@@ -1,0 +1,142 @@
+/* NavLink polish — match ui.mantine.dev's navbar: rounded, medium-weight labels (bolder when
+   active), muted icons that take the link color on hover / active. */
+.navLinkRoot {
+  border-radius: var(--mantine-radius-sm);
+  padding: rem(9px) rem(12px);
+  font-size: var(--mantine-font-size-sm);
+  font-weight: 500;
+  color: light-dark(var(--mantine-color-gray-7), var(--mantine-color-dark-1));
+
+  @mixin hover {
+    color: light-dark(var(--mantine-color-black), var(--mantine-color-white));
+  }
+
+  /* --nl-* are NavLink's own per-instance vars (set from its `color`/`variant` props), so a
+     `color="gray"` link (e.g. the open notifications row) tints gray; the default stays blue. */
+  &:where([data-active]) {
+    &,
+    &:hover {
+      font-weight: 600;
+      color: var(--nl-color, var(--mantine-color-blue-light-color));
+      /* Selected nav stays a neutral light gray, independent of the primary accent (not its tint). */
+      background-color: light-dark(var(--mantine-color-gray-2), var(--mantine-color-dark-6));
+    }
+  }
+}
+
+.navLinkSection:where([data-position="left"]) {
+  color: light-dark(var(--mantine-color-gray-6), var(--mantine-color-dark-2));
+}
+
+.navLinkRoot:hover .navLinkSection:where([data-position="left"]),
+.navLinkRoot:where([data-active]) .navLinkSection:where([data-position="left"]) {
+  color: inherit;
+}
+
+/* Tailwind-style inputs: a light hairline border (the olive ramp's default-border, shade 4, reads too
+   heavy) plus a soft drop shadow. Scoping the border var keeps the focus ring (primary) intact.
+   Secondary buttons (default/outline) stay flat so the filled primary is clearly the prominent action. */
+.input:where(:not([data-variant="unstyled"])) {
+  --input-bd: light-dark(var(--mantine-color-gray-3), var(--mantine-color-dark-4));
+  box-shadow: var(--mantine-shadow-xs);
+}
+
+/* iOS Safari zooms the page when a focused input's font is under 16px; hold inputs at 16px on
+   phones rather than lock the viewport scale (which would also kill pinch-zoom on Android). */
+@media (max-width: $mantine-breakpoint-sm) {
+  .input {
+    --input-fz: 16px;
+  }
+}
+
+/* Primary (filled) buttons get a Catalyst-style "raised" treatment so they read as the prominent
+   action: a drop shadow to lift off the surface, an inset top highlight for the bevel, and a darker
+   1px inset edge ring so the fill pops against the surface. Hover lifts further; active presses in. */
+.button:where(:not([data-variant]), [data-variant="filled"]) {
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+
+.button:where(:not([data-variant]), [data-variant="filled"]):hover {
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+
+.button:where(:not([data-variant]), [data-variant="filled"]):active {
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.1),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+
+/* Tighten the icon→label gap: Mantine's default (spacing-xs, 10px) reads loose in our compact buttons.
+   The descendant selector outranks Mantine's `:where()`-wrapped single-class rule. */
+.button [data-position="left"] {
+  margin-inline-end: rem(6px);
+}
+
+.button [data-position="right"] {
+  margin-inline-start: rem(6px);
+}
+
+/* Card and Paper variants on the mock's warm surfaces (Mantine custom variants, `data-variant`):
+   `surface` — the lightest paper shade with a hairline border; `link` — the same, opening something as a
+   whole, with a darker edge and a slight lift on hover (ui.mantine.dev's ArticlesCardsGrid). */
+.surface:where([data-variant="surface"], [data-variant="link"]) {
+  background-color: var(--pu-card);
+  border: rem(1px) solid var(--pu-card-border);
+}
+
+.surface:where([data-variant="link"]) {
+  position: relative;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    border-color 120ms ease,
+    box-shadow 120ms ease,
+    transform 120ms ease;
+
+  @mixin hover {
+    border-color: light-dark(var(--mantine-color-paper-6), var(--mantine-color-dark-2));
+    box-shadow: 0 4px 12px rgba(48, 51, 40, 0.1);
+    transform: translateY(-1px);
+  }
+}
+
+/* The link surface whose content is open beside it. */
+.surface:where([data-variant="link"][data-selected]) {
+  border-color: light-dark(var(--mantine-color-sage-5), var(--mantine-color-dark-1));
+  box-shadow: 0 0 0 rem(1px) light-dark(var(--mantine-color-sage-5), var(--mantine-color-dark-1));
+}
+
+/* A modal's content and its sticky header, on the card surface. */
+.modalSurface {
+  background-color: var(--pu-card);
+}
+
+/* App-like behaviour, as a native app has it (no Mantine props for these):
+   - the page doesn't bounce or pull to refresh at its ends (most visible in the installed app) */
+:global(html),
+:global(body) {
+  overscroll-behavior: none;
+}
+
+/* - a tap on a phone doesn't flash grey (inherited by everything, menus and modals portalled to the body included) */
+:global(body) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* - controls don't select as text when dragged or double-clicked (the shell's chrome does the same, in
+     AppShell.module.css); content stays selectable */
+:global(body) :is(button, [role="button"], [role="tab"], [role="menuitem"], [role="switch"]) {
+  user-select: none;
+}
+
+/* - buttons, tabs and menu items show the arrow, as native controls do; only links (`a[href]`) show the hand */
+:global(body) :is(button, [role="button"], [role="tab"], [role="menuitem"]):not(:disabled, [data-disabled]) {
+  cursor: default;
+}

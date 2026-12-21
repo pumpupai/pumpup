@@ -1,0 +1,2034 @@
+[
+  {
+    "key": "seo-and-geo-growth-engine",
+    "name": "SEO & GEO Growth Engine",
+    "author": "Pump Up",
+    "summary": "Daily SEO audits, content drafts and backlink outreach, with approval before anything goes out",
+    "tags": [
+      "marketing"
+    ],
+    "team": "Marketing",
+    "icon": "megaphone",
+    "location": {
+      "owner": "pumpupai",
+      "repo": "agentic-company-skills",
+      "path": "marketing/seo-and-geo-growth-engine"
+    }
+  },
+  {
+    "key": "linkedin-competitor-marketing",
+    "name": "LinkedIn Competitor Marketing",
+    "author": "Pump Up",
+    "summary": "Researches competitor posts, drafts weekly content and finds people to contact",
+    "tags": [
+      "marketing"
+    ],
+    "team": "Marketing",
+    "icon": "megaphone",
+    "location": {
+      "owner": "pumpupai",
+      "repo": "agentic-company-skills",
+      "path": "marketing/linkedin-competitor-marketing"
+    }
+  },
+  {
+    "key": "x-viral-content-machine",
+    "name": "X Viral Content Machine",
+    "author": "Pump Up",
+    "summary": "Finds viral X posts, works out why they worked and drafts posts in your voice",
+    "tags": [
+      "marketing"
+    ],
+    "team": "Marketing",
+    "icon": "megaphone",
+    "location": {
+      "owner": "pumpupai",
+      "repo": "agentic-company-skills",
+      "path": "marketing/x-viral-content-machine"
+    }
+  },
+  {
+    "key": "community-mention-monitor",
+    "name": "Community Mention Monitor",
+    "author": "Pump Up",
+    "summary": "Finds relevant Hacker News and Reddit posts and drafts replies",
+    "tags": [
+      "marketing"
+    ],
+    "team": "Marketing",
+    "icon": "megaphone",
+    "location": {
+      "owner": "pumpupai",
+      "repo": "agentic-company-skills",
+      "path": "marketing/community-mention-monitor"
+    }
+  },
+  {
+    "key": "copywriting",
+    "name": "Copywriting",
+    "author": "Corey Haines",
+    "summary": "Homepage, landing, pricing and feature page copy",
+    "tags": [
+      "marketing"
+    ],
+    "team": "Marketing",
+    "icon": "megaphone",
+    "location": {
+      "owner": "coreyhaines31",
+      "repo": "marketingskills",
+      "path": "skills/copywriting"
+    }
+  },
+  {
+    "key": "ads",
+    "name": "Ads",
+    "author": "Corey Haines",
+    "summary": "Planning, running and fixing paid ads on Google, Meta and LinkedIn",
+    "tags": [
+      "marketing"
+    ],
+    "team": "Marketing",
+    "icon": "megaphone",
+    "location": {
+      "owner": "coreyhaines31",
+      "repo": "marketingskills",
+      "path": "skills/ads"
+    }
+  },
+  {
+    "key": "ai-seo",
+    "name": "AI SEO",
+    "author": "Corey Haines",
+    "summary": "Getting cited and recommended in AI answers",
+    "tags": [
+      "marketing"
+    ],
+    "team": "Marketing",
+    "icon": "megaphone",
+    "location": {
+      "owner": "coreyhaines31",
+      "repo": "marketingskills",
+      "path": "skills/ai-seo"
+    }
+  },
+  {
+    "key": "launch",
+    "name": "Launch",
+    "author": "Corey Haines",
+    "summary": "Planning a product or feature launch",
+    "tags": [
+      "marketing"
+    ],
+    "team": "Marketing",
+    "icon": "megaphone",
+    "location": {
+      "owner": "coreyhaines31",
+      "repo": "marketingskills",
+      "path": "skills/launch"
+    }
+  },
+  {
+    "key": "pricing",
+    "name": "Pricing",
+    "author": "Corey Haines",
+    "summary": "Pricing, packaging and price increases",
+    "tags": [
+      "marketing"
+    ],
+    "team": "Marketing",
+    "icon": "megaphone",
+    "location": {
+      "owner": "coreyhaines31",
+      "repo": "marketingskills",
+      "path": "skills/pricing"
+    }
+  },
+  {
+    "key": "attribution",
+    "name": "Attribution",
+    "author": "Corey Haines",
+    "summary": "Working out which marketing drives revenue",
+    "tags": [
+      "marketing"
+    ],
+    "team": "Marketing",
+    "icon": "megaphone",
+    "location": {
+      "owner": "coreyhaines31",
+      "repo": "marketingskills",
+      "path": "skills/attribution"
+    }
+  },
+  {
+    "key": "brand-voice",
+    "name": "Brand Voice",
+    "author": "Boring Marketing",
+    "summary": "Builds a voice profile from examples of your real content",
+    "tags": [
+      "marketing"
+    ],
+    "team": "Marketing",
+    "icon": "megaphone",
+    "location": {
+      "owner": "boringmarketer",
+      "repo": "boring-marketing-skills",
+      "path": "skills/brand-voice"
+    }
+  },
+  {
+    "key": "audience-research",
+    "name": "Audience Research",
+    "author": "Boring Marketing",
+    "summary": "Mines reviews, Reddit and communities for what your audience says",
+    "tags": [
+      "marketing"
+    ],
+    "team": "Marketing",
+    "icon": "megaphone",
+    "location": {
+      "owner": "boringmarketer",
+      "repo": "boring-marketing-skills",
+      "path": "skills/audience-research"
+    }
+  },
+  {
+    "key": "positioning-angles",
+    "name": "Positioning Angles",
+    "author": "Boring Marketing",
+    "summary": "Finds the angle and offer that make a product sell",
+    "tags": [
+      "marketing"
+    ],
+    "team": "Marketing",
+    "icon": "megaphone",
+    "location": {
+      "owner": "boringmarketer",
+      "repo": "boring-marketing-skills",
+      "path": "skills/positioning-angles"
+    }
+  },
+  {
+    "key": "content-atomizer",
+    "name": "Content Atomizer",
+    "author": "Boring Marketing",
+    "summary": "Turns one finished piece into posts for each platform",
+    "tags": [
+      "marketing"
+    ],
+    "team": "Marketing",
+    "icon": "megaphone",
+    "location": {
+      "owner": "boringmarketer",
+      "repo": "boring-marketing-skills",
+      "path": "skills/content-atomizer"
+    }
+  },
+  {
+    "key": "campaign-plan",
+    "name": "Campaign Plan",
+    "author": "Anthropic",
+    "summary": "Full campaign brief with audience, messaging, channels and content calendar",
+    "tags": [
+      "marketing"
+    ],
+    "team": "Marketing",
+    "icon": "megaphone",
+    "location": {
+      "owner": "anthropics",
+      "repo": "knowledge-work-plugins",
+      "path": "marketing/skills/campaign-plan"
+    }
+  },
+  {
+    "key": "performance-report",
+    "name": "Performance Report",
+    "author": "Anthropic",
+    "summary": "Marketing report with key metrics, trends, wins and misses",
+    "tags": [
+      "marketing"
+    ],
+    "team": "Marketing",
+    "icon": "megaphone",
+    "location": {
+      "owner": "anthropics",
+      "repo": "knowledge-work-plugins",
+      "path": "marketing/skills/performance-report"
+    }
+  },
+  {
+    "key": "setting-pricing",
+    "name": "Setting Pricing",
+    "author": "Maja Voje",
+    "summary": "Pricing strategy, willingness-to-pay research and business model",
+    "tags": [
+      "marketing"
+    ],
+    "team": "Marketing",
+    "icon": "megaphone",
+    "location": {
+      "owner": "GTM-Strategist",
+      "repo": "gtm-strategist-skills",
+      "path": ".claude/skills/setting-pricing"
+    }
+  },
+  {
+    "key": "crafting-positioning",
+    "name": "Crafting Positioning",
+    "author": "Maja Voje",
+    "summary": "Market positioning, messaging and value proposition",
+    "tags": [
+      "marketing"
+    ],
+    "team": "Marketing",
+    "icon": "megaphone",
+    "location": {
+      "owner": "GTM-Strategist",
+      "repo": "gtm-strategist-skills",
+      "path": ".claude/skills/crafting-positioning"
+    }
+  },
+  {
+    "key": "executing-launch",
+    "name": "Executing Launch",
+    "author": "Maja Voje",
+    "summary": "Launch day plan, support network and launch emails",
+    "tags": [
+      "marketing"
+    ],
+    "team": "Marketing",
+    "icon": "megaphone",
+    "location": {
+      "owner": "GTM-Strategist",
+      "repo": "gtm-strategist-skills",
+      "path": ".claude/skills/executing-launch"
+    }
+  },
+  {
+    "key": "19-research-the-market",
+    "name": "Research the Market",
+    "author": "AIDevGTM",
+    "summary": "Finds where your buyers already gather and how similar products grew",
+    "tags": [
+      "marketing"
+    ],
+    "team": "Marketing",
+    "icon": "megaphone",
+    "location": {
+      "owner": "AIDevGTM",
+      "repo": "gtm-cofounder",
+      "path": "skills/19-research-the-market"
+    }
+  },
+  {
+    "key": "09-first-50-users",
+    "name": "First 50 Users",
+    "author": "AIDevGTM",
+    "summary": "Gets your first real users through channels they already use",
+    "tags": [
+      "marketing"
+    ],
+    "team": "Marketing",
+    "icon": "megaphone",
+    "location": {
+      "owner": "AIDevGTM",
+      "repo": "gtm-cofounder",
+      "path": "skills/09-first-50-users"
+    }
+  },
+  {
+    "key": "18-growth-loops",
+    "name": "Growth Loops",
+    "author": "AIDevGTM",
+    "summary": "Turns early traction into growth that feeds itself",
+    "tags": [
+      "marketing"
+    ],
+    "team": "Marketing",
+    "icon": "megaphone",
+    "location": {
+      "owner": "AIDevGTM",
+      "repo": "gtm-cofounder",
+      "path": "skills/18-growth-loops"
+    }
+  },
+  {
+    "key": "acquisition-channels",
+    "name": "Acquisition Channels",
+    "author": "Refound AI",
+    "summary": "Finds your distribution advantages and the right growth channels",
+    "tags": [
+      "marketing"
+    ],
+    "team": "Marketing",
+    "icon": "megaphone",
+    "location": {
+      "owner": "RefoundAI",
+      "repo": "lenny-skills",
+      "path": "skills/acquisition-channels"
+    }
+  },
+  {
+    "key": "linkedin-outbound-growth-engine",
+    "name": "LinkedIn Outbound Growth Engine",
+    "author": "Pump Up",
+    "summary": "LinkedIn outbound from lead lists to drafted replies, with human approval",
+    "tags": [
+      "sales"
+    ],
+    "team": "Sales",
+    "icon": "handshake",
+    "location": {
+      "owner": "pumpupai",
+      "repo": "agentic-company-skills",
+      "path": "sales/linkedin-outbound-growth-engine"
+    }
+  },
+  {
+    "key": "call-prep",
+    "name": "Call Prep",
+    "author": "Anthropic",
+    "summary": "One-page brief before a customer meeting",
+    "tags": [
+      "sales"
+    ],
+    "team": "Sales",
+    "icon": "handshake",
+    "location": {
+      "owner": "anthropics",
+      "repo": "knowledge-work-plugins",
+      "path": "sales/skills/call-prep"
+    }
+  },
+  {
+    "key": "pipeline-review",
+    "name": "Pipeline Review",
+    "author": "Anthropic",
+    "summary": "Pipeline health check covering coverage, ageing, conversion and at-risk deals",
+    "tags": [
+      "sales"
+    ],
+    "team": "Sales",
+    "icon": "handshake",
+    "location": {
+      "owner": "anthropics",
+      "repo": "knowledge-work-plugins",
+      "path": "sales/skills/pipeline-review"
+    }
+  },
+  {
+    "key": "lead-triage",
+    "name": "Lead Triage",
+    "author": "Anthropic",
+    "summary": "Scores and routes inbound leads against your ideal customer",
+    "tags": [
+      "sales"
+    ],
+    "team": "Sales",
+    "icon": "handshake",
+    "location": {
+      "owner": "anthropics",
+      "repo": "knowledge-work-plugins",
+      "path": "sales/skills/lead-triage"
+    }
+  },
+  {
+    "key": "close-plan",
+    "name": "Close Plan",
+    "author": "Anthropic",
+    "summary": "Business case and mutual action plan for a deal",
+    "tags": [
+      "sales"
+    ],
+    "team": "Sales",
+    "icon": "handshake",
+    "location": {
+      "owner": "anthropics",
+      "repo": "knowledge-work-plugins",
+      "path": "sales/skills/close-plan"
+    }
+  },
+  {
+    "key": "discovery-call",
+    "name": "Discovery Call",
+    "author": "Craig Hewitt",
+    "summary": "Discovery questions, qualification and first-call prep",
+    "tags": [
+      "sales"
+    ],
+    "team": "Sales",
+    "icon": "handshake",
+    "location": {
+      "owner": "TheCraigHewitt",
+      "repo": "skills",
+      "path": "sales/discovery-call"
+    }
+  },
+  {
+    "key": "call-debrief",
+    "name": "Call Debrief",
+    "author": "Craig Hewitt",
+    "summary": "Turns a sales call into facts, red flags and next steps",
+    "tags": [
+      "sales"
+    ],
+    "team": "Sales",
+    "icon": "handshake",
+    "location": {
+      "owner": "TheCraigHewitt",
+      "repo": "skills",
+      "path": "sales/call-debrief"
+    }
+  },
+  {
+    "key": "objection-handling",
+    "name": "Objection Handling",
+    "author": "Craig Hewitt",
+    "summary": "Builds an objection playbook or works through a live objection",
+    "tags": [
+      "sales"
+    ],
+    "team": "Sales",
+    "icon": "handshake",
+    "location": {
+      "owner": "TheCraigHewitt",
+      "repo": "skills",
+      "path": "sales/objection-handling"
+    }
+  },
+  {
+    "key": "negotiation",
+    "name": "Negotiation",
+    "author": "Craig Hewitt",
+    "summary": "Concession planning, deal structure and procurement pushback",
+    "tags": [
+      "sales"
+    ],
+    "team": "Sales",
+    "icon": "handshake",
+    "location": {
+      "owner": "TheCraigHewitt",
+      "repo": "skills",
+      "path": "sales/negotiation"
+    }
+  },
+  {
+    "key": "competitive-battlecard",
+    "name": "Competitive Battlecard",
+    "author": "LMTY",
+    "summary": "Evidence-backed battlecard for a named competitor",
+    "tags": [
+      "sales"
+    ],
+    "team": "Sales",
+    "icon": "handshake",
+    "location": {
+      "owner": "LMTYdotcom",
+      "repo": "skills",
+      "path": "skills/competitive-battlecard"
+    }
+  },
+  {
+    "key": "competitive-win-loss-analysis",
+    "name": "Competitive Win-Loss Analysis",
+    "author": "LMTY",
+    "summary": "Explains why deals are won or lost against a competitor",
+    "tags": [
+      "sales"
+    ],
+    "team": "Sales",
+    "icon": "handshake",
+    "location": {
+      "owner": "LMTYdotcom",
+      "repo": "skills",
+      "path": "skills/competitive-win-loss-analysis"
+    }
+  },
+  {
+    "key": "deal-desk-operations",
+    "name": "Deal Desk Operations",
+    "author": "Rutger Katz",
+    "summary": "Discount approvals, quote turnaround and pricing exceptions",
+    "tags": [
+      "sales"
+    ],
+    "team": "Sales",
+    "icon": "handshake",
+    "location": {
+      "owner": "NEON-Rutger",
+      "repo": "B2B-revops-skills",
+      "path": "deal-desk-operations"
+    }
+  },
+  {
+    "key": "revops-forecasting",
+    "name": "RevOps Forecasting",
+    "author": "Rutger Katz",
+    "summary": "Fixes forecasts that are consistently wrong",
+    "tags": [
+      "sales"
+    ],
+    "team": "Sales",
+    "icon": "handshake",
+    "location": {
+      "owner": "NEON-Rutger",
+      "repo": "B2B-revops-skills",
+      "path": "revops-forecasting"
+    }
+  },
+  {
+    "key": "first-b2b-customers",
+    "name": "First B2B Customers",
+    "author": "Refound AI",
+    "summary": "Finds and closes your first customers through manual, personal selling",
+    "tags": [
+      "sales"
+    ],
+    "team": "Sales",
+    "icon": "handshake",
+    "location": {
+      "owner": "RefoundAI",
+      "repo": "lenny-skills",
+      "path": "skills/first-b2b-customers"
+    }
+  },
+  {
+    "key": "plg-sales-integration",
+    "name": "PLG Sales Integration",
+    "author": "Refound AI",
+    "summary": "Adds a sales team to a self-serve product to win enterprise deals",
+    "tags": [
+      "sales"
+    ],
+    "team": "Sales",
+    "icon": "handshake",
+    "location": {
+      "owner": "RefoundAI",
+      "repo": "lenny-skills",
+      "path": "skills/plg-sales-integration"
+    }
+  },
+  {
+    "key": "enterprise-sales-motion",
+    "name": "Enterprise Sales Motion",
+    "author": "Refound AI",
+    "summary": "Founder-led discovery, procurement and building an enterprise sales process",
+    "tags": [
+      "sales"
+    ],
+    "team": "Sales",
+    "icon": "handshake",
+    "location": {
+      "owner": "RefoundAI",
+      "repo": "lenny-skills",
+      "path": "skills/enterprise-sales-motion"
+    }
+  },
+  {
+    "key": "13-founder-led-sales",
+    "name": "Founder-Led Sales",
+    "author": "AIDevGTM",
+    "summary": "First sales conversations, demos, objections and closing",
+    "tags": [
+      "sales"
+    ],
+    "team": "Sales",
+    "icon": "handshake",
+    "location": {
+      "owner": "AIDevGTM",
+      "repo": "gtm-cofounder",
+      "path": "skills/13-founder-led-sales"
+    }
+  },
+  {
+    "key": "product-analytics",
+    "name": "Product Analytics",
+    "author": "Pump Up",
+    "summary": "PostHog usage digests, friction alerts and root-cause investigations",
+    "tags": [
+      "product"
+    ],
+    "team": "Product",
+    "icon": "package",
+    "location": {
+      "owner": "pumpupai",
+      "repo": "agentic-company-skills",
+      "path": "product/product-analytics"
+    }
+  },
+  {
+    "key": "customer-feedback-hub",
+    "name": "Customer Feedback Hub",
+    "author": "Pump Up",
+    "summary": "Turns calls and notes into product improvements and bugs",
+    "tags": [
+      "product"
+    ],
+    "team": "Product",
+    "icon": "package",
+    "location": {
+      "owner": "pumpupai",
+      "repo": "agentic-company-skills",
+      "path": "product/customer-feedback-hub"
+    }
+  },
+  {
+    "key": "create-prd",
+    "name": "Create PRD",
+    "author": "Pawel Huryn",
+    "summary": "Lean product requirements document in eight sections",
+    "tags": [
+      "product"
+    ],
+    "team": "Product",
+    "icon": "package",
+    "location": {
+      "owner": "phuryn",
+      "repo": "pm-skills",
+      "path": "pm-execution/skills/create-prd"
+    }
+  },
+  {
+    "key": "strategy-red-team",
+    "name": "Strategy Red Team",
+    "author": "Pawel Huryn",
+    "summary": "Attacks the assumptions a plan depends on and suggests cheap tests",
+    "tags": [
+      "product"
+    ],
+    "team": "Product",
+    "icon": "package",
+    "location": {
+      "owner": "phuryn",
+      "repo": "pm-skills",
+      "path": "pm-execution/skills/strategy-red-team"
+    }
+  },
+  {
+    "key": "pre-mortem",
+    "name": "Pre-Mortem",
+    "author": "Pawel Huryn",
+    "summary": "Finds the real risks in a PRD or launch plan",
+    "tags": [
+      "product"
+    ],
+    "team": "Product",
+    "icon": "package",
+    "location": {
+      "owner": "phuryn",
+      "repo": "pm-skills",
+      "path": "pm-execution/skills/pre-mortem"
+    }
+  },
+  {
+    "key": "interview-script",
+    "name": "Interview Script",
+    "author": "Pawel Huryn",
+    "summary": "Structured customer interview script",
+    "tags": [
+      "product"
+    ],
+    "team": "Product",
+    "icon": "package",
+    "location": {
+      "owner": "phuryn",
+      "repo": "pm-skills",
+      "path": "pm-product-discovery/skills/interview-script"
+    }
+  },
+  {
+    "key": "opportunity-solution-tree",
+    "name": "Opportunity Solution Tree",
+    "author": "Pawel Huryn",
+    "summary": "Maps a goal to customer opportunities, solutions and experiments",
+    "tags": [
+      "product"
+    ],
+    "team": "Product",
+    "icon": "package",
+    "location": {
+      "owner": "phuryn",
+      "repo": "pm-skills",
+      "path": "pm-product-discovery/skills/opportunity-solution-tree"
+    }
+  },
+  {
+    "key": "ideal-customer-profile",
+    "name": "Ideal Customer Profile",
+    "author": "Pawel Huryn",
+    "summary": "Defines your best customers from research data",
+    "tags": [
+      "product"
+    ],
+    "team": "Product",
+    "icon": "package",
+    "location": {
+      "owner": "phuryn",
+      "repo": "pm-skills",
+      "path": "pm-go-to-market/skills/ideal-customer-profile"
+    }
+  },
+  {
+    "key": "synthesize-research",
+    "name": "Synthesize Research",
+    "author": "Anthropic",
+    "summary": "Turns interviews, surveys and feedback into structured insights",
+    "tags": [
+      "product"
+    ],
+    "team": "Product",
+    "icon": "package",
+    "location": {
+      "owner": "anthropics",
+      "repo": "knowledge-work-plugins",
+      "path": "product-management/skills/synthesize-research"
+    }
+  },
+  {
+    "key": "metrics-review",
+    "name": "Metrics Review",
+    "author": "Anthropic",
+    "summary": "Reviews product metrics and trends and suggests actions",
+    "tags": [
+      "product"
+    ],
+    "team": "Product",
+    "icon": "package",
+    "location": {
+      "owner": "anthropics",
+      "repo": "knowledge-work-plugins",
+      "path": "product-management/skills/metrics-review"
+    }
+  },
+  {
+    "key": "roadmap-update",
+    "name": "Roadmap Update",
+    "author": "Anthropic",
+    "summary": "Creates, updates or reprioritises a product roadmap",
+    "tags": [
+      "product"
+    ],
+    "team": "Product",
+    "icon": "package",
+    "location": {
+      "owner": "anthropics",
+      "repo": "knowledge-work-plugins",
+      "path": "product-management/skills/roadmap-update"
+    }
+  },
+  {
+    "key": "mvp-scoping",
+    "name": "MVP Scoping",
+    "author": "Shawn Pang",
+    "summary": "Decides what to build, cut and defer for a first release",
+    "tags": [
+      "product"
+    ],
+    "team": "Product",
+    "icon": "package",
+    "location": {
+      "owner": "shawnpang",
+      "repo": "startup-founder-skills",
+      "path": "skills/mvp-scoping"
+    }
+  },
+  {
+    "key": "collecting-intelligence",
+    "name": "Collecting Intelligence",
+    "author": "Maja Voje",
+    "summary": "Picks your first customer segment through competitor research and interviews",
+    "tags": [
+      "product"
+    ],
+    "team": "Product",
+    "icon": "package",
+    "location": {
+      "owner": "GTM-Strategist",
+      "repo": "gtm-strategist-skills",
+      "path": ".claude/skills/collecting-intelligence"
+    }
+  },
+  {
+    "key": "validating-customers",
+    "name": "Validating Customers",
+    "author": "Maja Voje",
+    "summary": "Tests who your customers are using experiments and evidence",
+    "tags": [
+      "product"
+    ],
+    "team": "Product",
+    "icon": "package",
+    "location": {
+      "owner": "GTM-Strategist",
+      "repo": "gtm-strategist-skills",
+      "path": ".claude/skills/validating-customers"
+    }
+  },
+  {
+    "key": "measuring-pmf",
+    "name": "Measuring Product-Market Fit",
+    "author": "Refound AI",
+    "summary": "Judges product-market fit from feedback, retention and organic growth",
+    "tags": [
+      "product"
+    ],
+    "team": "Product",
+    "icon": "package",
+    "location": {
+      "owner": "RefoundAI",
+      "repo": "lenny-skills",
+      "path": "skills/measuring-pmf"
+    }
+  },
+  {
+    "key": "idea-validation",
+    "name": "Idea Validation",
+    "author": "Refound AI",
+    "summary": "Tests the riskiest assumptions behind a new product",
+    "tags": [
+      "product"
+    ],
+    "team": "Product",
+    "icon": "package",
+    "location": {
+      "owner": "RefoundAI",
+      "repo": "lenny-skills",
+      "path": "skills/idea-validation"
+    }
+  },
+  {
+    "key": "customer-interviews",
+    "name": "Customer Interviews",
+    "author": "Refound AI",
+    "summary": "Gets past feature requests to the real problem",
+    "tags": [
+      "product"
+    ],
+    "team": "Product",
+    "icon": "package",
+    "location": {
+      "owner": "RefoundAI",
+      "repo": "lenny-skills",
+      "path": "skills/customer-interviews"
+    }
+  },
+  {
+    "key": "03-talk-to-users",
+    "name": "Talk to Users",
+    "author": "AIDevGTM",
+    "summary": "Customer discovery with a technical advisory board",
+    "tags": [
+      "product"
+    ],
+    "team": "Product",
+    "icon": "package",
+    "location": {
+      "owner": "AIDevGTM",
+      "repo": "gtm-cofounder",
+      "path": "skills/03-talk-to-users"
+    }
+  },
+  {
+    "key": "personalized-user-onboarding",
+    "name": "Personalized User Onboarding",
+    "author": "Pump Up",
+    "summary": "Qualifies new signups and drafts personal onboarding emails for review",
+    "tags": [
+      "customer success and support"
+    ],
+    "team": "Customer Success and Support",
+    "icon": "life-buoy",
+    "location": {
+      "owner": "pumpupai",
+      "repo": "agentic-company-skills",
+      "path": "customer-success/personalized-user-onboarding"
+    }
+  },
+  {
+    "key": "ticket-triage",
+    "name": "Ticket Triage",
+    "author": "Anthropic",
+    "summary": "Categorises, prioritises and routes support tickets",
+    "tags": [
+      "customer success and support"
+    ],
+    "team": "Customer Success and Support",
+    "icon": "life-buoy",
+    "location": {
+      "owner": "anthropics",
+      "repo": "knowledge-work-plugins",
+      "path": "customer-support/skills/ticket-triage"
+    }
+  },
+  {
+    "key": "draft-response",
+    "name": "Draft Response",
+    "author": "Anthropic",
+    "summary": "Customer replies suited to the situation and relationship",
+    "tags": [
+      "customer success and support"
+    ],
+    "team": "Customer Success and Support",
+    "icon": "life-buoy",
+    "location": {
+      "owner": "anthropics",
+      "repo": "knowledge-work-plugins",
+      "path": "customer-support/skills/draft-response"
+    }
+  },
+  {
+    "key": "customer-escalation",
+    "name": "Customer Escalation",
+    "author": "Anthropic",
+    "summary": "Packages an issue for engineering, product or leadership",
+    "tags": [
+      "customer success and support"
+    ],
+    "team": "Customer Success and Support",
+    "icon": "life-buoy",
+    "location": {
+      "owner": "anthropics",
+      "repo": "knowledge-work-plugins",
+      "path": "customer-support/skills/customer-escalation"
+    }
+  },
+  {
+    "key": "kb-article",
+    "name": "Knowledge Base Article",
+    "author": "Anthropic",
+    "summary": "Turns a resolved issue into a help article",
+    "tags": [
+      "customer success and support"
+    ],
+    "team": "Customer Success and Support",
+    "icon": "life-buoy",
+    "location": {
+      "owner": "anthropics",
+      "repo": "knowledge-work-plugins",
+      "path": "customer-support/skills/kb-article"
+    }
+  },
+  {
+    "key": "churn-risk",
+    "name": "Churn Risk",
+    "author": "Gaintrace",
+    "summary": "Judges whether a customer will stay, why, and what to do",
+    "tags": [
+      "customer success and support"
+    ],
+    "team": "Customer Success and Support",
+    "icon": "life-buoy",
+    "location": {
+      "owner": "gaintrace",
+      "repo": "customer-success-skills",
+      "path": "skills/churn-risk"
+    }
+  },
+  {
+    "key": "onboarding-plan",
+    "name": "Onboarding Plan",
+    "author": "Gaintrace",
+    "summary": "Plans, runs or rescues a new customer's onboarding",
+    "tags": [
+      "customer success and support"
+    ],
+    "team": "Customer Success and Support",
+    "icon": "life-buoy",
+    "location": {
+      "owner": "gaintrace",
+      "repo": "customer-success-skills",
+      "path": "skills/onboarding-plan"
+    }
+  },
+  {
+    "key": "qbr-builder",
+    "name": "QBR Builder",
+    "author": "Gaintrace",
+    "summary": "Prepares quarterly and executive business reviews",
+    "tags": [
+      "customer success and support"
+    ],
+    "team": "Customer Success and Support",
+    "icon": "life-buoy",
+    "location": {
+      "owner": "gaintrace",
+      "repo": "customer-success-skills",
+      "path": "skills/qbr-builder"
+    }
+  },
+  {
+    "key": "renewal-prep",
+    "name": "Renewal Prep",
+    "author": "Gaintrace",
+    "summary": "Plan and documents for getting a renewal signed",
+    "tags": [
+      "customer success and support"
+    ],
+    "team": "Customer Success and Support",
+    "icon": "life-buoy",
+    "location": {
+      "owner": "gaintrace",
+      "repo": "customer-success-skills",
+      "path": "skills/renewal-prep"
+    }
+  },
+  {
+    "key": "health-score-designer",
+    "name": "Health Score Designer",
+    "author": "Gaintrace",
+    "summary": "Designs, tests and fixes a customer health score",
+    "tags": [
+      "customer success and support"
+    ],
+    "team": "Customer Success and Support",
+    "icon": "life-buoy",
+    "location": {
+      "owner": "gaintrace",
+      "repo": "customer-success-skills",
+      "path": "skills/health-score-designer"
+    }
+  },
+  {
+    "key": "churn-prevention",
+    "name": "Churn Prevention",
+    "author": "Corey Haines",
+    "summary": "Cancellation flows, save offers and failed-payment recovery",
+    "tags": [
+      "customer success and support"
+    ],
+    "team": "Customer Success and Support",
+    "icon": "life-buoy",
+    "location": {
+      "owner": "coreyhaines31",
+      "repo": "marketingskills",
+      "path": "skills/churn-prevention"
+    }
+  },
+  {
+    "key": "user-onboarding-activation",
+    "name": "User Onboarding and Activation",
+    "author": "Refound AI",
+    "summary": "Gets new users to their first moment of value",
+    "tags": [
+      "customer success and support"
+    ],
+    "team": "Customer Success and Support",
+    "icon": "life-buoy",
+    "location": {
+      "owner": "RefoundAI",
+      "repo": "lenny-skills",
+      "path": "skills/user-onboarding-activation"
+    }
+  },
+  {
+    "key": "weekly-goal-tracker",
+    "name": "Weekly Goal Tracker",
+    "author": "Pump Up",
+    "summary": "Weekly company check-in from product metrics, calls and meetings",
+    "tags": [
+      "leadership"
+    ],
+    "team": "Leadership",
+    "icon": "compass",
+    "location": {
+      "owner": "pumpupai",
+      "repo": "agentic-company-skills",
+      "path": "leadership/weekly-goal-tracker"
+    }
+  },
+  {
+    "key": "weekly-review",
+    "name": "Weekly Review",
+    "author": "Craig Hewitt",
+    "summary": "Reflects on the week and plans the next one",
+    "tags": [
+      "leadership"
+    ],
+    "team": "Leadership",
+    "icon": "compass",
+    "location": {
+      "owner": "TheCraigHewitt",
+      "repo": "skills",
+      "path": "ceo/weekly-review"
+    }
+  },
+  {
+    "key": "quarterly-review",
+    "name": "Quarterly Review",
+    "author": "Craig Hewitt",
+    "summary": "Reviews the quarter and resets priorities",
+    "tags": [
+      "leadership"
+    ],
+    "team": "Leadership",
+    "icon": "compass",
+    "location": {
+      "owner": "TheCraigHewitt",
+      "repo": "skills",
+      "path": "ceo/quarterly-review"
+    }
+  },
+  {
+    "key": "strategic-sparring",
+    "name": "Strategic Sparring",
+    "author": "Craig Hewitt",
+    "summary": "Pressure-tests a business decision with you",
+    "tags": [
+      "leadership"
+    ],
+    "team": "Leadership",
+    "icon": "compass",
+    "location": {
+      "owner": "TheCraigHewitt",
+      "repo": "skills",
+      "path": "ceo/strategic-sparring"
+    }
+  },
+  {
+    "key": "delegation",
+    "name": "Delegation",
+    "author": "Craig Hewitt",
+    "summary": "Hands off work when you're the bottleneck",
+    "tags": [
+      "leadership"
+    ],
+    "team": "Leadership",
+    "icon": "compass",
+    "location": {
+      "owner": "TheCraigHewitt",
+      "repo": "skills",
+      "path": "ceo/delegation"
+    }
+  },
+  {
+    "key": "one-on-ones",
+    "name": "One-on-Ones",
+    "author": "Craig Hewitt",
+    "summary": "Prep for one-on-ones, feedback and performance conversations",
+    "tags": [
+      "leadership"
+    ],
+    "team": "Leadership",
+    "icon": "compass",
+    "location": {
+      "owner": "TheCraigHewitt",
+      "repo": "skills",
+      "path": "ceo/one-on-ones"
+    }
+  },
+  {
+    "key": "board-update",
+    "name": "Board Update",
+    "author": "Shawn Pang",
+    "summary": "Investor updates and board decks",
+    "tags": [
+      "leadership"
+    ],
+    "team": "Leadership",
+    "icon": "compass",
+    "location": {
+      "owner": "shawnpang",
+      "repo": "startup-founder-skills",
+      "path": "skills/board-update"
+    }
+  },
+  {
+    "key": "brainstorm-okrs",
+    "name": "Brainstorm OKRs",
+    "author": "Pawel Huryn",
+    "summary": "Team goals with measurable results, tied to company goals",
+    "tags": [
+      "leadership"
+    ],
+    "team": "Leadership",
+    "icon": "compass",
+    "location": {
+      "owner": "phuryn",
+      "repo": "pm-skills",
+      "path": "pm-execution/skills/brainstorm-okrs"
+    }
+  },
+  {
+    "key": "high-stakes-decisions",
+    "name": "High-Stakes Decisions",
+    "author": "Refound AI",
+    "summary": "Frameworks for big decisions that are hard to undo",
+    "tags": [
+      "leadership"
+    ],
+    "team": "Leadership",
+    "icon": "compass",
+    "location": {
+      "owner": "RefoundAI",
+      "repo": "lenny-skills",
+      "path": "skills/high-stakes-decisions"
+    }
+  },
+  {
+    "key": "giving-feedback",
+    "name": "Giving Feedback",
+    "author": "Refound AI",
+    "summary": "Feedback that changes behaviour and keeps relationships strong",
+    "tags": [
+      "leadership"
+    ],
+    "team": "Leadership",
+    "icon": "compass",
+    "location": {
+      "owner": "RefoundAI",
+      "repo": "lenny-skills",
+      "path": "skills/giving-feedback"
+    }
+  },
+  {
+    "key": "01-strategy-and-roadmap",
+    "name": "Strategy and Roadmap",
+    "author": "AIDevGTM",
+    "summary": "Honest diagnosis and a prioritised go-to-market roadmap",
+    "tags": [
+      "leadership"
+    ],
+    "team": "Leadership",
+    "icon": "compass",
+    "location": {
+      "owner": "AIDevGTM",
+      "repo": "gtm-cofounder",
+      "path": "skills/01-strategy-and-roadmap"
+    }
+  },
+  {
+    "key": "pitch-deck",
+    "name": "Pitch Deck",
+    "author": "Shawn Pang",
+    "summary": "Creates or reviews a seed or Series A pitch deck",
+    "tags": [
+      "fundraising"
+    ],
+    "team": "Fundraising",
+    "icon": "piggy-bank",
+    "location": {
+      "owner": "shawnpang",
+      "repo": "startup-founder-skills",
+      "path": "skills/pitch-deck"
+    }
+  },
+  {
+    "key": "investor-research",
+    "name": "Investor Research",
+    "author": "Shawn Pang",
+    "summary": "Finds and prioritises investors for a round",
+    "tags": [
+      "fundraising"
+    ],
+    "team": "Fundraising",
+    "icon": "piggy-bank",
+    "location": {
+      "owner": "shawnpang",
+      "repo": "startup-founder-skills",
+      "path": "skills/investor-research"
+    }
+  },
+  {
+    "key": "investor-targeting",
+    "name": "Investor Targeting",
+    "author": "oncesylvia",
+    "summary": "Builds a tiered list of investors who fit your stage and sector",
+    "tags": [
+      "fundraising"
+    ],
+    "team": "Fundraising",
+    "icon": "piggy-bank",
+    "location": {
+      "owner": "oncesylvia",
+      "repo": "fundraising-skills",
+      "path": "skills/investor-targeting"
+    }
+  },
+  {
+    "key": "investor-research-oncesylvia",
+    "name": "Investor Due Diligence",
+    "author": "oncesylvia",
+    "summary": "Researches one investor before you reach out or meet",
+    "tags": [
+      "fundraising"
+    ],
+    "team": "Fundraising",
+    "icon": "piggy-bank",
+    "location": {
+      "owner": "oncesylvia",
+      "repo": "fundraising-skills",
+      "path": "skills/investor-research"
+    }
+  },
+  {
+    "key": "warm-path-finder",
+    "name": "Warm Path Finder",
+    "author": "oncesylvia",
+    "summary": "Finds the right partner at a fund and who can introduce you",
+    "tags": [
+      "fundraising"
+    ],
+    "team": "Fundraising",
+    "icon": "piggy-bank",
+    "location": {
+      "owner": "oncesylvia",
+      "repo": "fundraising-skills",
+      "path": "skills/warm-path-finder"
+    }
+  },
+  {
+    "key": "warm-intro",
+    "name": "Warm Intro",
+    "author": "oncesylvia",
+    "summary": "Writes the intro request and a note your contact can forward",
+    "tags": [
+      "fundraising"
+    ],
+    "team": "Fundraising",
+    "icon": "piggy-bank",
+    "location": {
+      "owner": "oncesylvia",
+      "repo": "fundraising-skills",
+      "path": "skills/warm-intro"
+    }
+  },
+  {
+    "key": "pitch-narrative",
+    "name": "Pitch Narrative",
+    "author": "oncesylvia",
+    "summary": "Sharpens your one-liner, elevator pitch and round story",
+    "tags": [
+      "fundraising"
+    ],
+    "team": "Fundraising",
+    "icon": "piggy-bank",
+    "location": {
+      "owner": "oncesylvia",
+      "repo": "fundraising-skills",
+      "path": "skills/pitch-narrative"
+    }
+  },
+  {
+    "key": "cold-email",
+    "name": "Investor Cold Email",
+    "author": "oncesylvia",
+    "summary": "Short, personal emails to investors with follow-ups",
+    "tags": [
+      "fundraising"
+    ],
+    "team": "Fundraising",
+    "icon": "piggy-bank",
+    "location": {
+      "owner": "oncesylvia",
+      "repo": "fundraising-skills",
+      "path": "skills/cold-email"
+    }
+  },
+  {
+    "key": "outreach-diagnosis",
+    "name": "Outreach Diagnosis",
+    "author": "oncesylvia",
+    "summary": "Works out why investors aren't replying",
+    "tags": [
+      "fundraising"
+    ],
+    "team": "Fundraising",
+    "icon": "piggy-bank",
+    "location": {
+      "owner": "oncesylvia",
+      "repo": "fundraising-skills",
+      "path": "skills/outreach-diagnosis"
+    }
+  },
+  {
+    "key": "pipeline-tracker",
+    "name": "Pipeline Tracker",
+    "author": "oncesylvia",
+    "summary": "Tracks investor conversations, stages and next steps",
+    "tags": [
+      "fundraising"
+    ],
+    "team": "Fundraising",
+    "icon": "piggy-bank",
+    "location": {
+      "owner": "oncesylvia",
+      "repo": "fundraising-skills",
+      "path": "skills/pipeline-tracker"
+    }
+  },
+  {
+    "key": "fundraising",
+    "name": "Fundraising",
+    "author": "Refound AI",
+    "summary": "Choosing between bootstrapping and venture capital, through to closing",
+    "tags": [
+      "fundraising"
+    ],
+    "team": "Fundraising",
+    "icon": "piggy-bank",
+    "location": {
+      "owner": "RefoundAI",
+      "repo": "lenny-skills",
+      "path": "skills/fundraising"
+    }
+  },
+  {
+    "key": "inbox-cleaner",
+    "name": "Inbox Cleaner",
+    "author": "Pump Up",
+    "summary": "Sorts Gmail, tracks overdue replies and drafts responses",
+    "tags": [
+      "operations"
+    ],
+    "team": "Operations",
+    "icon": "cog",
+    "location": {
+      "owner": "pumpupai",
+      "repo": "agentic-company-skills",
+      "path": "operations/inbox-cleaner"
+    }
+  },
+  {
+    "key": "process-doc",
+    "name": "Process Doc",
+    "author": "Anthropic",
+    "summary": "Documents a process with flowcharts, owners and steps",
+    "tags": [
+      "operations"
+    ],
+    "team": "Operations",
+    "icon": "cog",
+    "location": {
+      "owner": "anthropics",
+      "repo": "knowledge-work-plugins",
+      "path": "operations/skills/process-doc"
+    }
+  },
+  {
+    "key": "runbook",
+    "name": "Runbook",
+    "author": "Anthropic",
+    "summary": "Step-by-step guide for a recurring task",
+    "tags": [
+      "operations"
+    ],
+    "team": "Operations",
+    "icon": "cog",
+    "location": {
+      "owner": "anthropics",
+      "repo": "knowledge-work-plugins",
+      "path": "operations/skills/runbook"
+    }
+  },
+  {
+    "key": "vendor-review",
+    "name": "Vendor Review",
+    "author": "Anthropic",
+    "summary": "Vendor costs, risks and recommendation",
+    "tags": [
+      "operations"
+    ],
+    "team": "Operations",
+    "icon": "cog",
+    "location": {
+      "owner": "anthropics",
+      "repo": "knowledge-work-plugins",
+      "path": "operations/skills/vendor-review"
+    }
+  },
+  {
+    "key": "capacity-plan",
+    "name": "Capacity Plan",
+    "author": "Anthropic",
+    "summary": "Workload analysis and resource planning",
+    "tags": [
+      "operations"
+    ],
+    "team": "Operations",
+    "icon": "cog",
+    "location": {
+      "owner": "anthropics",
+      "repo": "knowledge-work-plugins",
+      "path": "operations/skills/capacity-plan"
+    }
+  },
+  {
+    "key": "status-report",
+    "name": "Status Report",
+    "author": "Anthropic",
+    "summary": "Status update with KPIs, risks and action items",
+    "tags": [
+      "operations"
+    ],
+    "team": "Operations",
+    "icon": "cog",
+    "location": {
+      "owner": "anthropics",
+      "repo": "knowledge-work-plugins",
+      "path": "operations/skills/status-report"
+    }
+  },
+  {
+    "key": "morning-briefing",
+    "name": "Morning Briefing",
+    "author": "Craig Hewitt",
+    "summary": "Daily briefing from your calendar, email and news",
+    "tags": [
+      "operations"
+    ],
+    "team": "Operations",
+    "icon": "cog",
+    "location": {
+      "owner": "TheCraigHewitt",
+      "repo": "skills",
+      "path": "cowork/morning-briefing"
+    }
+  },
+  {
+    "key": "decision-journal",
+    "name": "Decision Journal",
+    "author": "Craig Hewitt",
+    "summary": "Logs decisions with their context and alternatives",
+    "tags": [
+      "operations"
+    ],
+    "team": "Operations",
+    "icon": "cog",
+    "location": {
+      "owner": "TheCraigHewitt",
+      "repo": "skills",
+      "path": "cowork/decision-journal"
+    }
+  },
+  {
+    "key": "soc2-prep",
+    "name": "SOC 2 Prep",
+    "author": "Shawn Pang",
+    "summary": "Compliance roadmap and security readiness for SOC 2",
+    "tags": [
+      "operations"
+    ],
+    "team": "Operations",
+    "icon": "cog",
+    "location": {
+      "owner": "shawnpang",
+      "repo": "startup-founder-skills",
+      "path": "skills/soc2-prep"
+    }
+  },
+  {
+    "key": "close-management",
+    "name": "Close Management",
+    "author": "Anthropic",
+    "summary": "Month-end close tasks, dependencies and status",
+    "tags": [
+      "finance"
+    ],
+    "team": "Finance",
+    "icon": "landmark",
+    "location": {
+      "owner": "anthropics",
+      "repo": "knowledge-work-plugins",
+      "path": "finance/skills/close-management"
+    }
+  },
+  {
+    "key": "reconciliation",
+    "name": "Reconciliation",
+    "author": "Anthropic",
+    "summary": "Compares ledger balances with bank and other records",
+    "tags": [
+      "finance"
+    ],
+    "team": "Finance",
+    "icon": "landmark",
+    "location": {
+      "owner": "anthropics",
+      "repo": "knowledge-work-plugins",
+      "path": "finance/skills/reconciliation"
+    }
+  },
+  {
+    "key": "financial-statements",
+    "name": "Financial Statements",
+    "author": "Anthropic",
+    "summary": "Income statement, balance sheet and cash flow with comparisons",
+    "tags": [
+      "finance"
+    ],
+    "team": "Finance",
+    "icon": "landmark",
+    "location": {
+      "owner": "anthropics",
+      "repo": "knowledge-work-plugins",
+      "path": "finance/skills/financial-statements"
+    }
+  },
+  {
+    "key": "variance-analysis",
+    "name": "Variance Analysis",
+    "author": "Anthropic",
+    "summary": "Explains what drove changes in the numbers",
+    "tags": [
+      "finance"
+    ],
+    "team": "Finance",
+    "icon": "landmark",
+    "location": {
+      "owner": "anthropics",
+      "repo": "knowledge-work-plugins",
+      "path": "finance/skills/variance-analysis"
+    }
+  },
+  {
+    "key": "financial-review",
+    "name": "Financial Review",
+    "author": "Craig Hewitt",
+    "summary": "Founder-level review of profit, cash and unit economics",
+    "tags": [
+      "finance"
+    ],
+    "team": "Finance",
+    "icon": "landmark",
+    "location": {
+      "owner": "TheCraigHewitt",
+      "repo": "skills",
+      "path": "ceo/financial-review"
+    }
+  },
+  {
+    "key": "expense-report",
+    "name": "Expense Report",
+    "author": "Craig Hewitt",
+    "summary": "Turns a folder of receipts into a categorised spreadsheet",
+    "tags": [
+      "finance"
+    ],
+    "team": "Finance",
+    "icon": "landmark",
+    "location": {
+      "owner": "TheCraigHewitt",
+      "repo": "skills",
+      "path": "cowork/expense-report"
+    }
+  },
+  {
+    "key": "invoice-generator",
+    "name": "Invoice Generator",
+    "author": "Craig Hewitt",
+    "summary": "PDF invoice from a one-sentence description",
+    "tags": [
+      "finance"
+    ],
+    "team": "Finance",
+    "icon": "landmark",
+    "location": {
+      "owner": "TheCraigHewitt",
+      "repo": "skills",
+      "path": "cowork/invoice-generator"
+    }
+  },
+  {
+    "key": "saas-pnl-reading",
+    "name": "SaaS P&L Reading",
+    "author": "Rutger Katz",
+    "summary": "Helps revenue leaders read SaaS financial statements",
+    "tags": [
+      "finance"
+    ],
+    "team": "Finance",
+    "icon": "landmark",
+    "location": {
+      "owner": "NEON-Rutger",
+      "repo": "B2B-revops-skills",
+      "path": "saas-pnl-reading"
+    }
+  },
+  {
+    "key": "job-description",
+    "name": "Job Description",
+    "author": "Shawn Pang",
+    "summary": "Writes or improves a startup job post",
+    "tags": [
+      "people and hr"
+    ],
+    "team": "People and HR",
+    "icon": "users",
+    "location": {
+      "owner": "shawnpang",
+      "repo": "startup-founder-skills",
+      "path": "skills/job-description"
+    }
+  },
+  {
+    "key": "sourcing-outreach",
+    "name": "Sourcing Outreach",
+    "author": "Shawn Pang",
+    "summary": "Recruiting messages for people who aren't job hunting",
+    "tags": [
+      "people and hr"
+    ],
+    "team": "People and HR",
+    "icon": "users",
+    "location": {
+      "owner": "shawnpang",
+      "repo": "startup-founder-skills",
+      "path": "skills/sourcing-outreach"
+    }
+  },
+  {
+    "key": "interview-kit",
+    "name": "Interview Kit",
+    "author": "Shawn Pang",
+    "summary": "Interview process, questions and scorecards",
+    "tags": [
+      "people and hr"
+    ],
+    "team": "People and HR",
+    "icon": "users",
+    "location": {
+      "owner": "shawnpang",
+      "repo": "startup-founder-skills",
+      "path": "skills/interview-kit"
+    }
+  },
+  {
+    "key": "hiring",
+    "name": "Hiring",
+    "author": "Craig Hewitt",
+    "summary": "Job posts, interview plans and choosing between candidates",
+    "tags": [
+      "people and hr"
+    ],
+    "team": "People and HR",
+    "icon": "users",
+    "location": {
+      "owner": "TheCraigHewitt",
+      "repo": "skills",
+      "path": "ceo/hiring"
+    }
+  },
+  {
+    "key": "draft-offer",
+    "name": "Draft Offer",
+    "author": "Anthropic",
+    "summary": "Offer letter with compensation details and terms",
+    "tags": [
+      "people and hr"
+    ],
+    "team": "People and HR",
+    "icon": "users",
+    "location": {
+      "owner": "anthropics",
+      "repo": "knowledge-work-plugins",
+      "path": "human-resources/skills/draft-offer"
+    }
+  },
+  {
+    "key": "onboarding",
+    "name": "Onboarding",
+    "author": "Anthropic",
+    "summary": "New hire checklist and first-week plan",
+    "tags": [
+      "people and hr"
+    ],
+    "team": "People and HR",
+    "icon": "users",
+    "location": {
+      "owner": "anthropics",
+      "repo": "knowledge-work-plugins",
+      "path": "human-resources/skills/onboarding"
+    }
+  },
+  {
+    "key": "performance-review",
+    "name": "Performance Review",
+    "author": "Anthropic",
+    "summary": "Self-assessment, manager template and calibration prep",
+    "tags": [
+      "people and hr"
+    ],
+    "team": "People and HR",
+    "icon": "users",
+    "location": {
+      "owner": "anthropics",
+      "repo": "knowledge-work-plugins",
+      "path": "human-resources/skills/performance-review"
+    }
+  },
+  {
+    "key": "comp-analysis",
+    "name": "Compensation Analysis",
+    "author": "Anthropic",
+    "summary": "Pay benchmarking, salary bands and equity modelling",
+    "tags": [
+      "people and hr"
+    ],
+    "team": "People and HR",
+    "icon": "users",
+    "location": {
+      "owner": "anthropics",
+      "repo": "knowledge-work-plugins",
+      "path": "human-resources/skills/comp-analysis"
+    }
+  },
+  {
+    "key": "interviewing-evaluating-candidates",
+    "name": "Interviewing and Evaluating Candidates",
+    "author": "Refound AI",
+    "summary": "Interview process based on real-world performance",
+    "tags": [
+      "people and hr"
+    ],
+    "team": "People and HR",
+    "icon": "users",
+    "location": {
+      "owner": "RefoundAI",
+      "repo": "lenny-skills",
+      "path": "skills/interviewing-evaluating-candidates"
+    }
+  },
+  {
+    "key": "review-contract",
+    "name": "Review Contract",
+    "author": "Anthropic",
+    "summary": "Checks a contract against your playbook and suggests redlines",
+    "tags": [
+      "legal"
+    ],
+    "team": "Legal",
+    "icon": "scale",
+    "location": {
+      "owner": "anthropics",
+      "repo": "knowledge-work-plugins",
+      "path": "legal/skills/review-contract"
+    }
+  },
+  {
+    "key": "triage-nda",
+    "name": "Triage NDA",
+    "author": "Anthropic",
+    "summary": "Sorts incoming NDAs by how much review they need",
+    "tags": [
+      "legal"
+    ],
+    "team": "Legal",
+    "icon": "scale",
+    "location": {
+      "owner": "anthropics",
+      "repo": "knowledge-work-plugins",
+      "path": "legal/skills/triage-nda"
+    }
+  },
+  {
+    "key": "compliance-check",
+    "name": "Compliance Check",
+    "author": "Anthropic",
+    "summary": "Flags rules that may apply to a planned feature or project",
+    "tags": [
+      "legal"
+    ],
+    "team": "Legal",
+    "icon": "scale",
+    "location": {
+      "owner": "anthropics",
+      "repo": "knowledge-work-plugins",
+      "path": "legal/skills/compliance-check"
+    }
+  },
+  {
+    "key": "saas-msa-review",
+    "name": "SaaS MSA Review",
+    "author": "Anthropic",
+    "summary": "Reviews SaaS subscription agreements",
+    "tags": [
+      "legal"
+    ],
+    "team": "Legal",
+    "icon": "scale",
+    "location": {
+      "owner": "anthropics",
+      "repo": "claude-for-legal",
+      "path": "commercial-legal/skills/saas-msa-review"
+    }
+  },
+  {
+    "key": "renewal-tracker",
+    "name": "Renewal Tracker",
+    "author": "Anthropic",
+    "summary": "Warns you before contract cancellation deadlines",
+    "tags": [
+      "legal"
+    ],
+    "team": "Legal",
+    "icon": "scale",
+    "location": {
+      "owner": "anthropics",
+      "repo": "claude-for-legal",
+      "path": "commercial-legal/skills/renewal-tracker"
+    }
+  },
+  {
+    "key": "worker-classification",
+    "name": "Worker Classification",
+    "author": "Anthropic",
+    "summary": "Employee, contractor, temp or vendor checks by location",
+    "tags": [
+      "legal"
+    ],
+    "team": "Legal",
+    "icon": "scale",
+    "location": {
+      "owner": "anthropics",
+      "repo": "claude-for-legal",
+      "path": "employment-legal/skills/worker-classification"
+    }
+  },
+  {
+    "key": "termination-review",
+    "name": "Termination Review",
+    "author": "Anthropic",
+    "summary": "Flags risks before letting someone go",
+    "tags": [
+      "legal"
+    ],
+    "team": "Legal",
+    "icon": "scale",
+    "location": {
+      "owner": "anthropics",
+      "repo": "claude-for-legal",
+      "path": "employment-legal/skills/termination-review"
+    }
+  },
+  {
+    "key": "terms-of-service",
+    "name": "Terms of Service",
+    "author": "Shawn Pang",
+    "summary": "Drafts or reviews terms for a SaaS product",
+    "tags": [
+      "legal"
+    ],
+    "team": "Legal",
+    "icon": "scale",
+    "location": {
+      "owner": "shawnpang",
+      "repo": "startup-founder-skills",
+      "path": "skills/terms-of-service"
+    }
+  },
+  {
+    "key": "privacy-policy",
+    "name": "Privacy Policy",
+    "author": "Shawn Pang",
+    "summary": "Drafts or updates a product's privacy policy",
+    "tags": [
+      "legal"
+    ],
+    "team": "Legal",
+    "icon": "scale",
+    "location": {
+      "owner": "shawnpang",
+      "repo": "startup-founder-skills",
+      "path": "skills/privacy-policy"
+    }
+  }
+]

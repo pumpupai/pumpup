@@ -1,0 +1,155 @@
+[tasks.build]
+description = "Compile the backend"
+run = "mvn -Dmaven.test.skip=true -pl oss -am compile"
+
+[tasks.templates]
+description = "Regenerate and compile the JTE templates (prompts and web pages)"
+run = "mvn -q -pl core -am compile"
+
+[tasks.clean]
+description = "Reset the state (inc. this worktree's slot-scoped main + test DBs)"
+# Drop this worktree's slot-scoped Mongo DBs directly (mongosh) so Flamingock re-runs migrations from
+# scratch on next boot: PU_MONGO_DB is the dev DB (pumpup / pumpup_dev<slot>); the test DB mirrors it as
+# pumpup-test[_dev<slot>], plus one _f<fork> copy per surefire fork (source of truth:
+# MongoClientConfig.getDatabaseName — both derive off PU_SLOT).
+run = [
+    "mongosh \"mongodb://localhost:27017/{{env.PU_MONGO_DB}}\" --quiet --eval 'db.dropDatabase()'",
+    "mongosh \"mongodb://localhost:27017\" --quiet --eval 'const t = \"{% set s = env.PU_SLOT | int %}{% if s == 0 %}pumpup-test{% else %}pumpup-test_dev{{ s }}{% endif %}\"; db.adminCommand({listDatabases: 1}).databases.map(d => d.name).filter(n => n === t || n.startsWith(t + \"_f\")).forEach(n => db.getSiblingDB(n).dropDatabase())'",
+    "rm -vrf ./.local/* ./cloud/.local/*",
+    "mvn clean",
+]
+
+[tasks.test]
+description = "Run the backend tests against the slot-scoped Mongo test DB"
+env.SPRING_PROFILES_ACTIVE = "test"
+run = "mvn test -pl oss -am"
+
+[tasks.build-image]
+description = "Build the container image: pumpup-oss:local, or --push-digest to Docker Hub (pumpupai/pumpup)"
+raw = true
+usage = '''
+  flag "--push-digest" help="Push arch digest to Docker Hub and write /tmp/digests/<sha256>"
+  flag "--platform <platform>" help="Target platform (e.g. linux/amd64, linux/arm64)"
+'''
+run = """
+mvn -Dmaven.test.skip=true -pl oss -am package
+docker buildx build --progress=plain \
+  {% if usage.push_digest %}--platform {{usage.platform}} --provenance=false \
+  {% if env.ACTIONS_CACHE_URL is defined %}--cache-from type=gha,scope=oss-app-{{usage.platform | replace(from='/', to='-')}} --cache-to type=gha,mode=min,scope=oss-app-{{usage.platform | replace(from='/', to='-')}} {% endif %}\
+  --output type=image,name=pumpupai/pumpup,push-by-digest=true,name-canonical=true,push=true \
+  --metadata-file oss/target/oss-build.json \
+  {% else %}--load -t pumpup-oss:local {% endif %}\
+  -f ../docker/app.Dockerfile \
+  --build-arg JAR_PATH="backend-oss-{{vars.APP_VERSION}}.jar" \
+  --build-arg AOT_PROFILE="aot" \
+  --build-arg DEFAULT_JAVA_TOOL_OPTIONS="-Dpu.cache.dir=/var/app/cache" \
+  --build-arg OCI_TITLE="pumpup-oss" \
+  --build-arg OCI_SOURCE="https://github.com/pumpupai/pumpup" \
+  --build-arg OCI_REVISION="$(git rev-parse HEAD)" \
+  --build-arg OCI_VERSION="{{vars.APP_VERSION}}+{{vars.BUILD_NUMBER}}" \
+  --build-arg OCI_CREATED="$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+  oss/target
+{% if usage.push_digest %}mkdir -p /tmp/digests && touch "/tmp/digests/$(jq -re '."containerimage.digest" | sub("^sha256:"; "")' oss/target/oss-build.json)"{% endif %}
+"""
+
+# Invoke the Seeder admin MBean on the *running* dev server over the loopback JMX port. (jmxterm's
+# attach-by-pid path reflects into jdk.jconsole internals and is JPMS-blocked on JDK 26; JConsole
+# itself is fine.) Needs the local tenant to exist — sign into the SPA once first; with several tenants
+# pick the target by Clerk org id: `mise run //backend:seed -- org_xxx` (jmxterm splits params on
+# whitespace, so names won't do); `-- org_xxx true` deletes and re-creates existing seed agents. jmxterm exits 0 on an MBean invocation error, so gate the task on the
+# operation's own success line.
+[tasks.seed]
+description = "Seed this worktree's dev Mongo DB via the Seeder admin MBean (dev server must be running)"
+run = """echo 'run -b pumpup:type=Admin,name=Seeder runSeed "{{arg(name="tenant", default="")}}" {{arg(name="force", default="false")}}' | jbang org.cyclopsgroup:jmxterm:1.0.4:uber -n -l localhost:$PU_JMX_PORT | tee /dev/stderr | grep -q '^seeded '"""
+
+[tasks.jshell]
+description = "Run jshell REPL"
+run = 'mvn jshell:run -Djshell.options="--enable-preview"'
+
+[tasks.outdated]
+description = "Show outdated dependencies"
+# Transitive depMgmt off: otherwise it enumerates the whole inherited spring-boot-dependencies BOM
+# (~1100 artifacts we don't pin). Our own deps + BOM imports/pins only.
+run = "mvn versions:display-dependency-updates -DallowSnapshots=false -DallowMajorUpdates=true -DallowMinorUpdates=true -DprocessDependencyManagementTransitive=false"
+
+[tasks.update]
+description = "Update dependencies"
+run = "mvn dependency:resolve"
+
+###############################################################################
+# Cloud app (backend/cloud). It needs the gitignored dev files in cloud/src/main/resources:
+# local.env (dev keys) and local-dev-service-account.json (GCP).
+
+# Spring DevTools restarts the app context when `.reloadtrigger` changes on the classpath
+# (`spring.devtools.restart.trigger-file` in the `local` profile): `touch cloud/target/classes/.reloadtrigger`.
+[tasks."cloud:run"]
+description = "Start the cloud app (Spring Boot + DevTools). Foreground."
+run = [
+    "lsof -ti tcp:$PORT | xargs kill 2>/dev/null || true",
+    # -Pdev-server: heap cap + loopback JMX on $PU_JMX_PORT. Flags live in the pom profile.
+    "mvn -pl cloud -am spring-boot:run -Dmaven.test.skip=true -Dspring-boot.run.skip=true -Pdev-server",
+]
+
+[tasks."cloud:run".env]
+# Maven launcher JVM: a smaller heap than the build default.
+MAVEN_OPTS = "-Xmx1g"
+SPRING_PROFILES_ACTIVE = "local"
+GOOGLE_APPLICATION_CREDENTIALS = "{{config_root}}/cloud/src/main/resources/local-dev-service-account.json"
+# SPA origin allow-list (CORS + JWT azp), comma-joined: localhost, and the machine's short hostname for remote access.
+APP_DOMAINS = "https://localhost:{{ env.PU_WEB_PORT }},https://{{ exec(command='hostname -s') }}:{{ env.PU_WEB_PORT }}"
+
+[tasks."cloud:templates"]
+description = "Regenerate and compile the JTE templates (prompts and web pages), then restart the running cloud dev server"
+run = [
+    "mvn -q -pl core -am compile",
+    "touch cloud/target/classes/.reloadtrigger",
+]
+
+[tasks."cloud:build"]
+description = "Compile the cloud app"
+run = "mvn -Dmaven.test.skip=true -pl cloud -am clean compile"
+
+[tasks."cloud:build-fat-jar"]
+description = "Build a fat jar of the cloud app"
+run = "mvn -Dmaven.test.skip=true -Pproduction -pl cloud -am clean package"
+
+[tasks."cloud:build-image"]
+description = "Build the cloud app container image as pumpup-cloud:local"
+raw = true
+env.GOOGLE_APPLICATION_CREDENTIALS = ""
+run = """
+mvn -Dmaven.test.skip=true -pl cloud -am package
+docker buildx build --progress=plain --load -t pumpup-cloud:local \
+  -f ../docker/app.Dockerfile \
+  --build-arg JAR_PATH="backend-cloud-{{vars.APP_VERSION}}.jar" \
+  --build-arg AOT_PROFILE="aot" \
+  --build-arg OCI_TITLE="pumpup-backend" \
+  --build-arg OCI_SOURCE="https://github.com/pumpupai/pumpup" \
+  --build-arg OCI_REVISION="$(git rev-parse HEAD)" \
+  --build-arg OCI_VERSION="{{vars.APP_VERSION}}+{{vars.BUILD_NUMBER}}" \
+  --build-arg OCI_CREATED="$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+  cloud/target
+"""
+
+# MongoClientConfig.getDatabaseName() derives the test DB from PU_SLOT (pumpup-test / pumpup-test_dev<slot>), so
+# parallel worktrees don't clobber each other's DB (TestConfig drops the whole DB at context start).
+[tasks."cloud:test"]
+description = "Run the common, core and cloud tests against the slot-scoped Mongo test DB"
+env.SPRING_PROFILES_ACTIVE = "test,local"
+env.GOOGLE_APPLICATION_CREDENTIALS = "{{config_root}}/cloud/src/main/resources/local-dev-service-account.json"
+run = "mvn test -pl cloud -am"
+
+# CI runs this: one Maven run, so the core tests run once. It needs the same dev files as cloud:test.
+[tasks."test:all"]
+description = "Run every backend suite (common, core, oss, cloud-common, cloud) in one Maven run"
+env.SPRING_PROFILES_ACTIVE = "test,local"
+env.GOOGLE_APPLICATION_CREDENTIALS = "{{config_root}}/cloud/src/main/resources/local-dev-service-account.json"
+run = "mvn test"
+
+# The live agent scenarios (*Live*Tests): real Gemini, Brave and the local sandbox image, on the slot DB.
+[tasks."cloud:test:live"]
+description = "Run the live agent scenarios (*Live*Tests) against real Gemini on the slot DB"
+env.SPRING_PROFILES_ACTIVE = "test,local"
+env.GOOGLE_APPLICATION_CREDENTIALS = "{{config_root}}/cloud/src/main/resources/local-dev-service-account.json"
+env.PUMPUP_AI_LIVE_TEST = "1"
+run = "mvn test -pl cloud -am -Dtest='*Live*Tests' -Dsurefire.failIfNoSpecifiedTests=false"

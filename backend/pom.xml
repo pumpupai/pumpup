@@ -1,0 +1,417 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>com.pumpup</groupId>
+  <artifactId>backend</artifactId>
+  <version>${revision}</version>
+  <name>backend</name>
+  <description>Pump Up Backend Parent</description>
+  <licenses>
+    <license>
+      <name>BUSL-1.1</name>
+      <url>https://github.com/pumpupai/pumpup/blob/main/LICENSE</url>
+    </license>
+  </licenses>
+  <packaging>pom</packaging>
+
+  <modules>
+    <module>common</module>
+    <module>core</module>
+    <module>oss</module>
+    <module>cloud-common</module>
+    <module>cloud</module>
+  </modules>
+
+  <properties>
+    <!-- Product semver — bumped via `mise run bump <part>` (bump-my-version, .bumpversion.toml). -->
+    <revision>0.1.0</revision>
+
+    <!-- The plugin's own user property rather than <configuration><jvmArguments>, which would shadow it
+    and make the `jmx` profile (and any -D override) a silent no-op. -->
+    <spring-boot.run.jvmArguments>--enable-preview</spring-boot.run.jvmArguments>
+
+    <java.version>27</java.version>
+    <maven.compiler.source>${java.version}</maven.compiler.source>
+    <maven.compiler.target>${java.version}</maven.compiler.target>
+    <maven.compiler.release>${java.version}</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+    <!-- Versions -->
+    <jrpc.version>0.1.0</jrpc.version>
+    <!-- Boot manages the Jackson 2 compat line at 2.21.8; google-cloud-storage declares 2.22.4. -->
+    <jackson-2-bom.version>2.22.4</jackson-2-bom.version>
+    <!-- Boot manages Jackson 3 at 3.1.8; fabric8 kubernetes-client 8.0.0 declares 3.2.3. -->
+    <jackson-bom.version>3.2.3</jackson-bom.version>
+    <bouncycastle.version>1.87</bouncycastle.version>
+    <pdfbox.version>3.0.8</pdfbox.version>
+    <archunit.version>1.5.1</archunit.version>
+    <mapstruct.version>1.6.3</mapstruct.version>
+    <lombok.version>1.18.48</lombok.version>
+    <jte.version>3.2.5</jte.version>
+    <errorprone.version>2.53.0</errorprone.version>
+    <nullaway.version>0.14.4</nullaway.version>
+    <!-- MCP client OAuth (discovery, CIMD / DCR registration, security configurer); see tech-docs/current/connections.md -->
+    <!-- 0.2.0 snapshot: #124 (refresh `resource`), #108, #109 (CIMD-then-DCR manager), #145 (configurer base URL);
+         the 0.1.15 release has none of them. Pinned to the 2026-12-07 build -->
+    <mcp-client-security.version>0.2.0-20261207.163223-8</mcp-client-security.version>
+    <!-- the version Spring AI 2.1.0's LuceneToolIndex builds against -->
+    <lucene.version>9.12.3</lucene.version>
+
+    <!-- Shared ErrorProne + NullAway plugin argument -->
+    <errorprone.arg>-Xplugin:ErrorProne -Xep:UnusedVariable:OFF -Xep:BadInstanceof:OFF -Xep:StaticAssignmentInConstructor:OFF -Xep:AvoidCommonTypeNames:OFF -Xep:TypeParameterUnusedInFormals:OFF -Xep:StringSplitter:OFF -XepExcludedPaths:.*/src/test/.*|.*/target/generated-sources/.* -XepOpt:NullAway:JSpecifyMode=true -XepOpt:NullAway:AnnotatedPackages=pumpup,com.pumpup -XepOpt:NullAway:TreatGeneratedAsUnannotated=true -XepOpt:NullAway:CheckOptionalEmptiness=true -XepOpt:NullAway:AcknowledgeRestrictiveAnnotations=true -XepOpt:NullAway:IgnoreLibraryModelsFor=java.util.Map.get -Xep:NullAway:ERROR</errorprone.arg>
+  </properties>
+
+  <parent>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-parent</artifactId>
+    <version>4.2.0</version>
+    <relativePath/>
+  </parent>
+
+  <repositories>
+    <repository>
+      <id>central</id>
+      <name>Maven Central</name>
+      <url>https://repo1.maven.org/maven2/</url>
+    </repository>
+    <!-- mcp-client-security snapshots only -->
+    <repository>
+      <id>central-snapshots</id>
+      <url>https://central.sonatype.com/repository/maven-snapshots/</url>
+      <releases>
+        <enabled>false</enabled>
+      </releases>
+      <snapshots>
+        <enabled>true</enabled>
+      </snapshots>
+    </repository>
+  </repositories>
+
+  <dependencyManagement>
+    <dependencies>
+      <!-- OpenTelemetry at Boot's version, ahead of the Google BOMs' 1.62.0; google-cloud-storage declares 1.67.0. -->
+      <dependency>
+        <groupId>io.opentelemetry</groupId>
+        <artifactId>opentelemetry-bom</artifactId>
+        <version>${opentelemetry.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+
+      <!-- Google client libraries ahead of the GCP BOM's 26.91.0: its own starters and micrometer-registry-stackdriver
+      1.18.0 declare higher ones (monitoring, auth, guava, api-common). -->
+      <dependency>
+        <groupId>com.google.cloud</groupId>
+        <artifactId>libraries-bom</artifactId>
+        <version>26.94.0</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+
+      <!-- Spring AI -->
+      <dependency>
+        <groupId>org.springframework.ai</groupId>
+        <artifactId>spring-ai-bom</artifactId>
+        <version>2.1.0</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+
+      <!-- Google Cloud -->
+      <dependency>
+        <groupId>com.google.cloud</groupId>
+        <artifactId>spring-cloud-gcp-dependencies</artifactId>
+        <version>8.3.1</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+
+      <!-- Flamingock (Mongock's successor) -->
+      <dependency>
+        <groupId>io.flamingock</groupId>
+        <artifactId>flamingock-bom</artifactId>
+        <version>1.4.5</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+
+      <!-- Manual version overrides: pin transitives that otherwise resolve below a higher
+      reference, so requireUpperBoundDeps passes. -->
+      <dependency>
+        <groupId>com.google.errorprone</groupId>
+        <artifactId>error_prone_annotations</artifactId>
+        <version>${errorprone.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>commons-io</groupId>
+        <artifactId>commons-io</artifactId>
+        <version>2.22.0</version>
+      </dependency>
+      <dependency>
+        <groupId>org.jsoup</groupId>
+        <artifactId>jsoup</artifactId>
+        <version>1.24.1</version>
+      </dependency>
+      <dependency>
+        <groupId>org.bouncycastle</groupId>
+        <artifactId>bcpkix-jdk18on</artifactId>
+        <version>${bouncycastle.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.bouncycastle</groupId>
+        <artifactId>bcprov-jdk18on</artifactId>
+        <version>${bouncycastle.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.bouncycastle</groupId>
+        <artifactId>bcutil-jdk18on</artifactId>
+        <version>${bouncycastle.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.pdfbox</groupId>
+        <artifactId>pdfbox</artifactId>
+        <version>${pdfbox.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.pdfbox</groupId>
+        <artifactId>pdfbox-io</artifactId>
+        <version>${pdfbox.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.pdfbox</groupId>
+        <artifactId>fontbox</artifactId>
+        <version>${pdfbox.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.networknt</groupId>
+        <artifactId>json-schema-validator</artifactId>
+        <version>3.0.8</version>
+        <exclusions>
+          <exclusion>
+            <groupId>tools.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+          </exclusion>
+          <exclusion>
+            <groupId>tools.jackson.dataformat</groupId>
+            <artifactId>jackson-dataformat-yaml</artifactId>
+          </exclusion>
+        </exclusions>
+      </dependency>
+      <dependency>
+        <groupId>org.ow2.asm</groupId>
+        <artifactId>asm</artifactId>
+        <version>9.11.1</version>
+      </dependency>
+      <dependency>
+        <groupId>org.snakeyaml</groupId>
+        <artifactId>snakeyaml-engine</artifactId>
+        <version>3.1.1</version>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
+  <dependencies>
+    <!-- Shared compile-time annotations & test starter across core, cloud, oss -->
+    <dependency>
+      <groupId>org.jspecify</groupId>
+      <artifactId>jspecify</artifactId>
+      <version>1.0.1</version>
+    </dependency>
+    <dependency>
+      <groupId>org.projectlombok</groupId>
+      <artifactId>lombok</artifactId>
+      <version>${lombok.version}</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.mapstruct</groupId>
+      <artifactId>mapstruct</artifactId>
+      <version>${mapstruct.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.platform</groupId>
+      <artifactId>junit-platform-launcher</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-compiler-plugin</artifactId>
+          <configuration>
+            <source>${java.version}</source>
+            <target>${java.version}</target>
+            <encoding>UTF-8</encoding>
+            <parameters>true</parameters>
+            <compilerArgs>
+              <arg>--enable-preview</arg>
+              <arg>-Xlint:cast,removal,divzero,empty,fallthrough,finally,overrides,rawtypes,static,try,unchecked,varargs</arg>
+              <arg>-Xlint:-preview,-processing</arg>
+              <arg>-Xdiags:verbose</arg>
+              <arg>-proc:full</arg>
+              <arg>-XDcompilePolicy=simple</arg>
+              <arg>--should-stop=ifError=FLOW</arg>
+              <arg>${errorprone.arg}</arg>
+            </compilerArgs>
+            <failOnWarning>false</failOnWarning>
+            <annotationProcessorPaths>
+              <path>
+                <groupId>org.projectlombok</groupId>
+                <artifactId>lombok</artifactId>
+                <version>${lombok.version}</version>
+              </path>
+              <path>
+                <groupId>org.mapstruct</groupId>
+                <artifactId>mapstruct-processor</artifactId>
+                <version>${mapstruct.version}</version>
+              </path>
+              <path>
+                <groupId>org.projectlombok</groupId>
+                <artifactId>lombok-mapstruct-binding</artifactId>
+                <version>0.2.0</version>
+              </path>
+              <path>
+                <groupId>com.google.errorprone</groupId>
+                <artifactId>error_prone_core</artifactId>
+                <version>${errorprone.version}</version>
+              </path>
+              <path>
+                <groupId>com.uber.nullaway</groupId>
+                <artifactId>nullaway</artifactId>
+                <version>${nullaway.version}</version>
+              </path>
+            </annotationProcessorPaths>
+          </configuration>
+        </plugin>
+
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-surefire-plugin</artifactId>
+          <configuration>
+            <argLine>--enable-preview -Xmx1536m -Dapp.core.test-fork=${surefire.forkNumber}</argLine>
+            <forkCount>2</forkCount>
+            <reuseForks>true</reuseForks>
+            <skipTests>false</skipTests>
+            <printSummary>true</printSummary>
+            <trimStackTrace>true</trimStackTrace>
+            <redirectTestOutputToFile>true</redirectTestOutputToFile>
+          </configuration>
+        </plugin>
+
+        <plugin>
+          <groupId>org.springframework.boot</groupId>
+          <artifactId>spring-boot-maven-plugin</artifactId>
+          <configuration>
+            <mainClass>pumpup.Backend</mainClass>
+            <profiles>
+              <profile>api</profile>
+              <profile>local</profile>
+            </profiles>
+          </configuration>
+          <executions>
+            <execution>
+              <goals>
+                <goal>build-info</goal>
+              </goals>
+              <configuration>
+                <additionalProperties>
+                  <build.number>${git.closest.tag.commit.count}</build.number>
+                </additionalProperties>
+              </configuration>
+            </execution>
+          </executions>
+        </plugin>
+
+        <plugin>
+          <groupId>io.github.git-commit-id</groupId>
+          <artifactId>git-commit-id-maven-plugin</artifactId>
+          <configuration>
+            <useNativeGit>true</useNativeGit>
+            <dateFormat>yyyy-MM-dd'T'HH:mm:ssXXX</dateFormat>
+          </configuration>
+        </plugin>
+
+        <plugin>
+          <groupId>com.github.johnpoth</groupId>
+          <artifactId>jshell-maven-plugin</artifactId>
+          <version>1.4</version>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-enforcer-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>enforce</id>
+            <goals>
+              <goal>enforce</goal>
+            </goals>
+            <configuration>
+              <rules>
+                <requireUpperBoundDeps/>
+                <requireMavenVersion>
+                  <version>[3.9.14,)</version>
+                </requireMavenVersion>
+                <requireJavaVersion>
+                  <version>${java.version}</version>
+                </requireJavaVersion>
+              </rules>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+
+  <profiles>
+    <profile>
+      <id>dev-server</id>
+      <properties>
+        <spring-boot.run.jvmArguments>--enable-preview -Xmx1g -XX:+UseSerialGC
+          -Dcom.sun.management.jmxremote.port=${env.PU_JMX_PORT}
+          -Dcom.sun.management.jmxremote.rmi.port=${env.PU_JMX_PORT}
+          -Dcom.sun.management.jmxremote.host=127.0.0.1
+          -Djava.rmi.server.hostname=127.0.0.1
+          -Dcom.sun.management.jmxremote.authenticate=false
+          -Dcom.sun.management.jmxremote.ssl=false</spring-boot.run.jvmArguments>
+      </properties>
+    </profile>
+    <profile>
+      <id>integration-test</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-failsafe-plugin</artifactId>
+            <executions>
+              <execution>
+                <goals>
+                  <goal>integration-test</goal>
+                  <goal>verify</goal>
+                </goals>
+              </execution>
+            </executions>
+            <configuration>
+              <trimStackTrace>false</trimStackTrace>
+              <enableAssertions>true</enableAssertions>
+            </configuration>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
+</project>

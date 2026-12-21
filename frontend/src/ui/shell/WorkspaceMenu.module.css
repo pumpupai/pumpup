@@ -1,0 +1,5 @@
+/* The wordmark is a black monochrome glyph (assets/logo.png). Invert it to white in dark mode so it
+   stays visible on the dark navbar canvas — `filter` has no Mantine style prop. */
+:where([data-mantine-color-scheme="dark"]) .logo {
+  filter: invert(1);
+}

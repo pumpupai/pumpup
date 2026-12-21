@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./src/*"],
+      "~/*": ["./*"],
+      "@test-utils": ["./test-utils"],
+      "@/rpc/*": ["./src/rpc/generated/*"],
+      "@platform/*": ["./src/platform/oss/*"]
+    }
+  },
+  "exclude": ["src/platform/cloud"]
+}

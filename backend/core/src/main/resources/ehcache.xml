@@ -1,0 +1,161 @@
+<config xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'
+        xmlns='http://www.ehcache.org/v3'
+        xmlns:jsr107='http://www.ehcache.org/v3/jsr107'
+        xsi:schemaLocation="
+            http://www.ehcache.org/v3 http://www.ehcache.org/schema/ehcache-core-3.0.xsd
+            http://www.ehcache.org/v3/jsr107 http://www.ehcache.org/schema/ehcache-107-ext-3.0.xsd">
+
+  <service>
+    <jsr107:defaults enable-management="true" enable-statistics="true"/>
+  </service>
+
+  <!-- Disk dir from `pu.cache.dir` sysprop: local cache folder (Backend default) / cache volume in Cloud envs. -->
+  <persistence directory="${pu.cache.dir}"/>
+
+  <cache-template name="memory-template">
+    <key-type>java.lang.Object</key-type>
+    <value-type>java.lang.Object</value-type>
+
+    <listeners>
+      <listener>
+        <class>pumpup.infra.cache.CacheLogger</class>
+        <event-firing-mode>ASYNCHRONOUS</event-firing-mode>
+        <event-ordering-mode>UNORDERED</event-ordering-mode>
+        <events-to-fire-on>CREATED</events-to-fire-on>
+        <events-to-fire-on>UPDATED</events-to-fire-on>
+        <events-to-fire-on>EXPIRED</events-to-fire-on>
+        <events-to-fire-on>REMOVED</events-to-fire-on>
+        <events-to-fire-on>EVICTED</events-to-fire-on>
+      </listener>
+    </listeners>
+
+    <resources>
+      <heap unit="entries">1000</heap>
+    </resources>
+  </cache-template>
+
+
+  <cache-template name="persistent-template">
+    <key-type>java.lang.Object</key-type>
+    <value-type>java.lang.Object</value-type>
+
+    <listeners>
+      <listener>
+        <class>pumpup.infra.cache.CacheLogger</class>
+        <event-firing-mode>ASYNCHRONOUS</event-firing-mode>
+        <event-ordering-mode>UNORDERED</event-ordering-mode>
+        <events-to-fire-on>CREATED</events-to-fire-on>
+        <events-to-fire-on>UPDATED</events-to-fire-on>
+        <events-to-fire-on>EXPIRED</events-to-fire-on>
+        <events-to-fire-on>REMOVED</events-to-fire-on>
+        <events-to-fire-on>EVICTED</events-to-fire-on>
+      </listener>
+    </listeners>
+
+    <resources>
+      <heap unit="entries">1000</heap>
+      <offheap unit="MB">5</offheap>
+      <disk unit="MB" persistent="true">100</disk>
+    </resources>
+  </cache-template>
+
+  <cache alias="default" uses-template="memory-template">
+    <expiry>
+      <ttl unit="days">2</ttl>
+    </expiry>
+  </cache>
+
+  <!-- parked with the user cache (ignored/infra/cache)
+  <cache alias="userCache" uses-template="memory-template">
+    <key-type>java.lang.String</key-type>
+    <value-type>pumpup.infra.cache.UserCacheData</value-type>
+    <expiry>
+      <ttl unit="hours">12</ttl>
+    </expiry>
+    <resources>
+      <heap unit="entries">1000</heap>
+    </resources>
+  </cache>
+  -->
+
+  <cache alias="apiCache" uses-template="memory-template">
+    <key-type>java.lang.String</key-type>
+    <value-type>java.lang.Object</value-type>
+    <expiry>
+      <ttl unit="minutes">30</ttl>
+    </expiry>
+  </cache>
+
+  <!-- Bucket4j per-tenant rate-limit buckets for the public agent API. Standalone (no CacheLogger:
+       the bucket state updates on every request, which would flood the logs). -->
+  <cache alias="agent-api-rate-limit">
+    <key-type>java.lang.Object</key-type>
+    <value-type>java.lang.Object</value-type>
+    <expiry>
+      <ttl unit="hours">1</ttl>
+    </expiry>
+    <resources>
+      <heap unit="entries">10000</heap>
+    </resources>
+  </cache>
+
+  <!-- Bucket4j per-link rate-limit buckets for public form submits; standalone like the one above. -->
+  <cache alias="public-form-rate-limit">
+    <key-type>java.lang.Object</key-type>
+    <value-type>java.lang.Object</value-type>
+    <expiry>
+      <ttl unit="hours">2</ttl>
+    </expiry>
+    <resources>
+      <heap unit="entries">10000</heap>
+    </resources>
+  </cache>
+
+  <!-- Bucket4j per-URL rate-limit buckets for agent webhook calls; standalone like the ones above. -->
+  <cache alias="webhook-trigger-rate-limit">
+    <key-type>java.lang.Object</key-type>
+    <value-type>java.lang.Object</value-type>
+    <expiry>
+      <ttl unit="hours">1</ttl>
+    </expiry>
+    <resources>
+      <heap unit="entries">10000</heap>
+    </resources>
+  </cache>
+
+  <!-- Cached billing entitlements from the Control Plane (single-tenant pod); 5m TTL. -->
+  <cache alias="entitlements" uses-template="memory-template">
+    <key-type>java.lang.String</key-type>
+    <value-type>java.lang.Object</value-type>
+    <expiry>
+      <ttl unit="minutes">5</ttl>
+    </expiry>
+    <resources>
+      <heap unit="entries">10</heap>
+    </resources>
+  </cache>
+
+  <!-- ReadUrl's text per URL (ReadUrlTool), shared by every tenant: public pages only; errors are not kept. Also
+       the app chat's docs index (llms.txt). -->
+  <cache alias="readUrl" uses-template="memory-template">
+    <key-type>java.lang.String</key-type>
+    <value-type>java.lang.String</value-type>
+    <expiry>
+      <ttl unit="hours">6</ttl>
+    </expiry>
+    <resources>
+      <heap unit="entries">200</heap>
+    </resources>
+  </cache>
+
+  <!-- Persistant caches -->
+  <cache alias="aiSummaries" uses-template="persistent-template">
+    <!--        <key-type>org.bson.types.ObjectId</key-type>-->
+    <key-type>java.lang.String</key-type>
+    <value-type>pumpup.core.ai.requests.StructuredRequestService.SummariseResponse</value-type>
+    <expiry>
+      <ttl unit="days">14</ttl>
+    </expiry>
+  </cache>
+
+</config>

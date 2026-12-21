@@ -1,0 +1,21 @@
+/* Tailwind-style ping — the dot holds still while an expanding echo of itself fades out. */
+.ping {
+  position: relative;
+}
+
+.ping::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: inherit;
+  animation: ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes ping {
+  75%,
+  100% {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}

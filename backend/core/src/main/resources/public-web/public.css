@@ -1,0 +1,177 @@
+/* The public pages on blades.css: the SPA's Oatmeal theme as Pico variables, then what blades has no option for. */
+
+/* light-dark(light, dark), as blades writes its own: the SPA's light "Ash" greys (lightTheme.css) in light, oatmeal and
+   the inverted olive (`oatmealDark`, `oliveInverse`) in dark */
+:root {
+  --pico-font-family: "Inter", system-ui, -apple-system, sans-serif;
+  --pico-background-color: light-dark(#f4f4f2, #23211b);
+  --pico-card-background-color: light-dark(#fff, #2c2a24);
+  --pico-card-border-color: light-dark(#e1e1de, #45423a);
+  --pico-form-element-background-color: light-dark(#fff, #1d1b16);
+  --pico-form-element-border-color: light-dark(#e1e1de, #45423a);
+  --pico-color: light-dark(#1b1b18, #eae7e0);
+  --pico-h1-color: light-dark(#1b1b18, #eae7e0);
+  --pico-muted-color: light-dark(#70706b, #a6a298);
+  --pico-muted-border-color: light-dark(#f0f0ee, #45423a);
+  --pico-primary: light-dark(#292926, #d8d8d0);
+  --pico-primary-background: light-dark(#292926, #d8d8d0);
+  --pico-primary-border: light-dark(#292926, #d8d8d0);
+  --pico-primary-underline: light-dark(#29292680, #d8d8d080);
+  --pico-primary-hover: light-dark(#1b1b18, #e8e8e3);
+  --pico-primary-hover-background: light-dark(#1b1b18, #e8e8e3);
+  --pico-primary-hover-border: light-dark(#1b1b18, #e8e8e3);
+  --pico-primary-focus: light-dark(#29292640, #d8d8d040);
+  --pico-primary-inverse: light-dark(#fff, #1d1d16);
+  --pico-secondary: light-dark(#70706b, #a6a298);
+  --pico-secondary-background: light-dark(#eaeae8, #3a3730);
+  --pico-secondary-border: light-dark(#e1e1de, #45423a);
+  --pico-secondary-hover: light-dark(#434340, #c5c2b9);
+  --pico-secondary-hover-background: light-dark(#e4e4e2, #45423a);
+  --pico-secondary-hover-border: light-dark(#e1e1de, #45423a);
+  --pico-secondary-focus: light-dark(#70706b40, #a6a29840);
+  --pico-secondary-underline: light-dark(#70706b80, #a6a29880);
+  --pico-secondary-inverse: light-dark(#1b1b18, #eae7e0);
+  --pico-switch-background-color: light-dark(#e4e4e2, #45423a);
+
+  /* Mantine's sizes, as the SPA uses them: 14px controls 36px tall with an 8px radius, 20px between fields, 32px card
+     padding, and a hairline for the card's shadow, as a Mantine Paper withBorder */
+  --pico-font-size: 100%; /* blades scales the root up to 131% on wide screens; Mantine stays at 16px */
+  --pico-line-height: 1.55;
+  --pico-border-radius: 0.5rem;
+  --pico-spacing: 1.25rem;
+  --pico-form-element-spacing-vertical: 0.375rem;
+  --pico-form-element-spacing-horizontal: 0.75rem;
+  --pico-block-spacing-vertical: 2rem;
+  --pico-block-spacing-horizontal: 2rem;
+  --pico-card-box-shadow: 0 0 0 1px var(--pico-card-border-color);
+  --pico-form-label-font-weight: 500;
+}
+
+/* one 720px column, as the SPA's form page; blades' `.container` has no width variable */
+.container {
+  max-width: 720px;
+}
+
+/* the page starts 32px down and ends 32px up, as the SPA's pages do; blades gives `main` no padding of its own */
+main {
+  padding-block: 2rem;
+}
+
+/* the page title at the SPA's size (Mantine's h3: 22px, weight 600); Pico's hgroup mutes the description under it */
+h1 {
+  --pico-font-size: 1.375rem;
+  --pico-font-weight: 600;
+  --pico-line-height: 1.375;
+}
+
+hgroup {
+  --pico-typography-spacing-vertical: 1.5rem;
+}
+
+/* the card sits right above the credit line */
+article {
+  margin-bottom: 0;
+}
+
+/* a field as Mantine lays one out: the label, the description under it, then the control, 20px to the next field.
+   The vertical padding is what lands Pico's input height (1rem of line height, padding, border) on Mantine's 36px. */
+.field {
+  --pico-form-element-spacing-vertical: calc(
+    (2.25rem - 1rem * var(--pico-line-height) - 2 * var(--pico-border-width)) / 2
+  );
+  margin: 0 0 var(--pico-spacing);
+  padding: 0;
+  border: 0;
+}
+
+.field label,
+.field legend {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.875rem;
+}
+
+.required {
+  color: var(--pico-del-color);
+}
+
+.description {
+  display: block;
+  margin: -0.125rem 0 0.375rem;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--pico-muted-color);
+}
+
+/* 14px text in the controls; Pico sets it to 1rem with no variable */
+.field :is(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+  margin-bottom: 0;
+  font-size: 0.875rem;
+}
+
+/* Pico gives a select no height of its own, only its padding round the 14px text */
+.field select {
+  height: 2.25rem;
+}
+
+/* a switch or a checkbox with its label beside it, at body weight; a switch's description lines up under its label */
+.field .choice {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0;
+  font-weight: 400;
+}
+
+.field .choice + .choice {
+  margin-top: 0.5rem;
+}
+
+.field .choice input {
+  margin: 0;
+}
+
+.choice-description {
+  margin: 0.25rem 0 0 2.75rem;
+}
+
+/* a failed submit, as a light Mantine Alert */
+.alert {
+  padding: 0.75rem 1rem;
+  border-radius: var(--pico-border-radius);
+  font-size: 0.875rem;
+  color: light-dark(#991b1b, #fecaca);
+  background: light-dark(#fef2f2, #7f1d1d40);
+}
+
+/* room for the Turnstile widget before it loads, so the button doesn't jump */
+.cf-turnstile {
+  min-height: 65px;
+  margin-bottom: var(--pico-spacing);
+}
+
+/* Submit as the SPA's primary button: its own width at the left, 14px and weight 600, raised with a soft shadow and an
+   inset highlight (theme.module.css); blades makes form buttons full width with no option */
+form button[type="submit"] {
+  width: auto;
+  margin: 0;
+  padding: 0.375rem 1.125rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+
+/* who made the form, under it in small muted text */
+.credit {
+  margin-top: 1rem;
+  font-size: 0.75rem;
+  text-align: center;
+  color: var(--pico-muted-color);
+}
+
+.credit a {
+  color: inherit;
+}

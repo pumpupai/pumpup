@@ -1,0 +1,73 @@
+name: Test backend
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+concurrency:
+  group: test-backend-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  MISE_EXPERIMENTAL: "1"
+  FORCE_COLOR: "1"
+
+permissions:
+  contents: read
+  checks: write
+
+jobs:
+  test-backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: ./.github/actions/workspace-setup
+      # The sandbox tests need pumpup-sandbox:local; buildx's gha cache makes an unchanged Dockerfile a restore
+      - uses: docker/setup-buildx-action@v3
+      - name: Build sandbox image
+        uses: docker/build-push-action@v6
+        with:
+          context: docker/sandbox
+          build-contexts: pumpup=pylib
+          load: true
+          tags: pumpup-sandbox:local
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Start MongoDB
+        # main for mongodb-extra-env (unreleased); rseq tunable stops mongod 8 dying on ubuntu24 20261025+ (upstream #81)
+        uses: supercharge/mongodb-github-action@89d1ecb837145f486898e235478a7e267f68c44e
+        with:
+          mongodb-version: 8-noble
+          mongodb-replica-set: rs0
+          mongodb-extra-env: GLIBC_TUNABLES=glibc.pthread.rseq=1
+      # A pull request from a fork gets no secrets: it runs the common, core and oss tests only.
+      - name: Run backend tests (no cloud app)
+        if: github.event.pull_request.head.repo.fork == true
+        run: mise run //backend:test
+        env:
+          MAVEN_ARGS: "--batch-mode --no-transfer-progress --errors --fail-at-end --show-version -DskipTests=false"
+      - name: Run backend tests
+        if: github.event.pull_request.head.repo.fork != true
+        run: |
+          printf '%s' "$TEST_GCP_CREDENTIALS" > backend/cloud/src/main/resources/local-dev-service-account.json
+          printf '%s' "$TEST_LOCAL_ENV" > backend/cloud/src/main/resources/local.env
+          mise run //backend:test:all
+        env:
+          MAVEN_ARGS: "--batch-mode --no-transfer-progress --errors --fail-at-end --show-version -DskipTests=false"
+          TEST_GCP_CREDENTIALS: ${{ secrets.TEST_GCP_CREDENTIALS }}
+          TEST_LOCAL_ENV: ${{ secrets.TEST_LOCAL_ENV }}
+      - name: Verify generated artifacts are committed (RPC stubs)
+        run: |
+          git add --intent-to-add frontend/src/rpc/generated
+          git diff --exit-code -- frontend/src/rpc/generated
+      - name: Backend test report
+        uses: dorny/test-reporter@v3
+        if: ${{ !cancelled() && github.event.pull_request.head.repo.fork != true }}
+        with:
+          name: Backend test results
+          path: '**/surefire-reports/TEST-*.xml'
+          reporter: java-junit

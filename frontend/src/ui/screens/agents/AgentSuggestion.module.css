@@ -1,0 +1,15 @@
+/* Border + radius live here, not in bd/bdrs style props: those are inline, and the attached state
+   needs single sides and corners, which have no prop. */
+.root {
+  /* the inputs' hairline (theme.module.css `--input-bd`), so the attached callout's sides continue the box's */
+  border: 1px solid light-dark(var(--mantine-color-gray-3), var(--mantine-color-dark-4));
+  /* the theme's default radius, which inputs use, so the attached callout's bottom corners match the box */
+  border-radius: var(--mantine-radius-default);
+}
+
+/* Joined to the input box above it (its bottom corners are squared by FieldInput's .attachedInput). */
+.root[data-attached] {
+  border-top: none;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}

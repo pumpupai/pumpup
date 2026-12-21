@@ -1,0 +1,13 @@
+# FEATUREBASE_API_KEY lives in local.env (gitignored via *.env). Paths are relative to where you run the task.
+
+[tasks.new]
+description = "Create a page or changelog entry in Featurebase as a draft and write its featurebase_id"
+env._.file = "local.env"
+dir = "{{cwd}}"
+usage = 'arg "<file>"'
+run = "uv run {{config_root}}/sync.py new {{usage.file}}"
+
+[tasks.sync]
+description = "Push every page to Featurebase (CD does this on deploy/k8s-prod); --dry-run prints instead"
+env._.file = "local.env"
+run = "uv run {{config_root}}/sync.py sync"

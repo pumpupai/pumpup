@@ -1,0 +1,108 @@
+amends "package://github.com/jdx/hk/releases/download/v2.4.0/hk@2.4.0#/Config.pkl"
+import "package://github.com/jdx/hk/releases/download/v2.4.0/hk@2.4.0#/Builtins.pkl"
+
+// default_branch =
+fail_fast = false;
+// exclude = Regex(#"^\.hk/"#);
+exclude = List("**/node_modules/**", "**/target/**", "**/.idea/**", "**/generated/**");
+
+local linters = new Mapping<String, Step> {
+  // general / pre-commit builtins
+  ["check-added-large-files"] = Builtins.check_added_large_files
+  ["check-ast"] = (Builtins.python_check_ast)
+  //["check-case-conflict"] = (Builtins.check_case_conflict)
+  ["check-merge-conflict"] = (Builtins.check_merge_conflict)
+  ["check-toml"] = (Builtins.taplo)
+  ["check-executables-have-shebangs"] = (Builtins.check_executables_have_shebangs) {
+    glob = List("*.sh", "*.pl", "*.py", "*.rb", "*.bash", "*.zsh", "*.ksh", "*.fish")
+  }
+  ["debug-statements"] = Builtins.python_debug_statements
+  ["byte-order-marker"] = Builtins.byte_order_marker
+  ["newlines"] = Builtins.newlines
+  ["mixed-line-ending"] = Builtins.mixed_line_ending
+  ["check-symlinks"] = Builtins.check_symlinks
+  ["detect-private-key"] = Builtins.detect_private_key
+  //["no-commit-to-branch"] = Builtins.no_commit_to_branch
+  // ["fix-smart-quotes"] = Builtins.fix_smart_quotes
+
+  // file formats
+  // aube-lock.yaml is generated — its indentation style isn't ours to lint
+  ["yamllint"] = (Builtins.yamllint) {
+    exclude = List("**/aube-lock.yaml")
+  }
+  // needs xmlint installed in GH
+  ["xmllint"] = Builtins.xmllint
+  //["jq"] = Builtins.jq
+  // ["sort_package_json"] = Builtins.sort_package_json
+  //["markdown_lint"] = Builtins.markdown_lint
+  // ["stylelint"] = Builtins.stylelint
+
+  // languages
+
+  ["ruff"] = Builtins.ruff
+  ["ruff-format"] = Builtins.ruff_format
+  // pylib only: checks the whole package against pylib's own locked dependencies; ty is pinned in its dev group
+  ["ty"] = new Step {
+    glob = List("pylib/**/*.py")
+    check = "uv run --directory pylib ty check"
+  }
+
+  ["hadolint"] = Builtins.hadolint
+  ["actionlint"] = Builtins.actionlint
+
+  // TS
+  ["biome"] = Builtins.biome
+  //["tsc"] = Builtins.tsc
+
+  // Java — backend only. jbang-fmt = Eclipse JDT formatter
+  // (quarkus style, 2-space, 120 col); leaves comments + imports alone
+  ["jbang-fmt"] = new Step {
+    glob = List("backend/**/*.java")
+    check = "jbang jbang-fmt@jbangdev --style quarkus --indent-with space --indent-size 2 --line-length 120 --check {{ files }}"
+    fix = "jbang jbang-fmt@jbangdev --style quarkus --indent-with space --indent-size 2 --line-length 120 {{ files }}"
+  }
+}
+
+local local_hooks = new Mapping<String, Step> {
+  // Disabled - will be enabled when frontend code is added
+  // ["tsc"] = (Builtins.tsc) {
+  //   //glob = List("**/*.ts", "**/*.tsx")
+  //   check = "bunx tsc --noEmit -p {{workspace_indicator}}"
+  // }
+}
+
+hooks {
+  ["pre-commit"] {
+    fix = true
+    stash = "git"
+    steps {
+      ...linters
+      ...local_hooks
+    }
+  }
+
+  // instead of pre-commit, you can instead define pre-push hooks
+//   ["pre-push"] {
+//     steps {
+//       ...linters
+//       ...local_hooks
+//     }
+//   }
+
+  // "fix" and "check" are special steps for `hk fix` and `hk check` commands
+  ["check"] {
+    stash = "none"
+    steps {
+      ...linters
+      ...local_hooks
+    }
+  }
+  ["fix"] {
+    fix = true
+    stash = "none"
+    steps {
+      ...linters
+      ...local_hooks
+    }
+  }
+}

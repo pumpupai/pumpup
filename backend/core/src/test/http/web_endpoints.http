@@ -1,0 +1,27 @@
+// SPA chain (/web/**): session JWT as a bearer. Set `authToken` in http-client.private.env.json —
+// copy the `__session` cookie from the signed-in SPA (short-lived, re-copy when it 401s).
+// TestController endpoints serve under the local profile only.
+
+### auth bootstrap — the SPA's first call after sign-in
+GET {{host}}/web/auth/user
+Authorization: Bearer {{authToken}}
+
+### test: counter + echo
+GET {{host}}/web/test/hello?name=Mandeep
+Authorization: Bearer {{authToken}}
+
+### test: servlet principal name
+GET {{host}}/web/test/greetings
+Authorization: Bearer {{authToken}}
+
+### test: resolved PUPrincipal
+GET {{host}}/web/test/current-user
+Authorization: Bearer {{authToken}}
+
+### test: chat model, JSON reply
+GET {{host}}/web/test/ai/generate?message=Tell me a joke
+Authorization: Bearer {{authToken}}
+
+### test: ChatClient fluent API
+GET {{host}}/web/test/ai/client?userInput=Say hello in French
+Authorization: Bearer {{authToken}}

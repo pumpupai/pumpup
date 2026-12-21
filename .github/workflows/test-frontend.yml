@@ -1,0 +1,33 @@
+name: Test frontend
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+concurrency:
+  group: test-frontend-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  MISE_EXPERIMENTAL: "1"
+  FORCE_COLOR: "1"
+
+permissions:
+  contents: read
+
+jobs:
+  test-frontend:
+    runs-on: ubuntu-latest
+    env:
+      NO_HTTPS: "1"  # no mkcert: the plugin calls the GitHub API, which rate-limits runners
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: ./.github/actions/workspace-setup
+      - name: Run frontend tests
+        run: mise run //frontend:test
+      - name: Typecheck and build
+        run: mise run //frontend:build:oss

@@ -1,0 +1,154 @@
+# Cloud build config, imported by core's application.yml (wins over its defaults).
+# Sections: every env, local, dev keys (local and aot), then the image-build run (aot).
+# The `cloud` profile (deployed pods) is not in this repo: the deploy build adds `config/application-cloud.yml` to the image.
+app:
+  llm:
+    provider: vertex
+  control-plane:
+    token-file: ${CONTROL_PLANE_TOKEN_FILE:/var/run/secrets/control-plane/token}
+  webhook-relay:
+    enabled: true
+  agent:
+    sandbox:
+      k8s:
+        namespace: ${K8S_POD_NAMESPACE:}
+        pod-name: ${K8S_POD_NAME:}
+        container: sandbox
+
+spring:
+  cloud:
+    gcp:
+      core:
+        enabled: true
+      storage:
+        enabled: true
+      logging:
+        enabled: false
+      metrics:
+        enabled: false
+      trace:
+        enabled: false
+      secretmanager:
+        enabled: false
+      kms:
+        enabled: false
+
+---
+spring:
+  config:
+    activate:
+      on-profile: local
+  cloud:
+    gcp:
+      # pin the project: without this, resolution falls back to the developer's gcloud
+      # `core/project`, pointing the {projectId}-files bucket at the wrong project
+      project-id: pumpup-1-local
+      credentials:
+        # uses ci-bot account for pumpup-local
+        # encoded-key: ${GCP_SA_KEY}
+        location: "classpath:local-dev-service-account.json"
+  mvc:
+    log-request-details: true
+  web:
+    error:
+      include-binding-errors: always
+      include-exception: true
+      include-message: always
+      include-path: always
+      include-stacktrace: always
+  devtools:
+    livereload:
+      enabled: false
+    restart:
+      enabled: true
+      trigger-file: ".reloadtrigger"
+
+debug: false
+trace: false
+
+logging:
+  pattern:
+    dateformat: HH:mm:ss.SSS
+  level:
+    web: debug
+    pumpup: debug
+    org.springframework.data.mongodb.core.MongoTemplate: debug
+    org.springframework.ai.chat.client.advisor: debug
+    org.springframework.ai.tool: debug
+    org.springframework.security: debug
+    org.springframework.web.client.HttpExchange: info
+    org.springframework.web.client.RestClient: info
+    org.springframework.http.client: info
+    org.apache.hc.client5.http: info
+
+    # org.springframework.web.servlet.DispatcherServlet: trace
+    # org.springframework.web.servlet: trace
+
+springdotenv:
+  filename: local.env
+
+---
+# Dev keys: local dev and tests, and the image-build run (binds them, calls nothing).
+spring:
+  config:
+    activate:
+      on-profile: local | aot
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: https://crisp-sunbeam-12.clerk.accounts.dev
+          jwk-set-uri: https://crisp-sunbeam-12.clerk.accounts.dev/.well-known/jwks.json
+app:
+  control-plane:
+    base-url: ${CONTROL_PLANE_URL:http://localhost:8180}
+    clerk-org-id: ${CONTROL_PLANE_ORG_ID:org_test}
+  third-party:
+    posthog:
+      api-key: phc_r2JC6G8buDMlPRqfuSMJ7KwuWzohyH8A2oKMcG5qT1m
+    # KnockService is mocked in tests (TestConfig); these keys are assumed present
+    knock:
+      secret-key: ${KNOCK_SECRET_KEY}
+      signing-key: ${KNOCK_SIGNING_KEY}
+  mcp:
+    clients:
+      google:
+        client-id: 915208588572-tq3r7n7kit28jqkvdd7t69dbamgtt624.apps.googleusercontent.com
+        client-secret: ${MCP_GOOGLE_CLIENT_SECRET}
+      hubspot:
+        client-id: e981887e-d903-4a48-84ad-976f54a9a7d3
+        client-secret: ${MCP_HUBSPOT_CLIENT_SECRET}
+      slack:
+        client-id: "5995569180375.12271424958979"
+        client-secret: ${MCP_SLACK_CLIENT_SECRET}
+      github:
+        client-id: Ov23liDTLtBvjrjbpeeH
+        client-secret: ${MCP_GITHUB_CLIENT_SECRET}
+      asana:
+        client-id: 1220285413420960
+        client-secret: ${MCP_ASANA_CLIENT_SECRET}
+
+---
+# Image-build AOT training run (with core's aot section): no GCP network calls.
+spring:
+  config:
+    activate:
+      on-profile: aot
+  cloud:
+    gcp:
+      project-id: aot-training
+app:
+  third-party:
+    mongo:
+      local-encryption-key: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    knock:
+      secret-key: aot
+      # A throwaway key, made for this file only: the app parses the key at startup.
+      signing-key: LS0tLS1CRUdJTiBQUklWQVRFIEtFWS0tLS0tCk1JSUV2Z0lCQURBTkJna3Foa2lHOXcwQkFRRUZBQVNDQktnd2dnU2tBZ0VBQW9JQkFRQ3E3bVZuL3ZvMlRoanoKdEJpckwvN3lQV0I2Q2R2ZkRzOFJ1ZmhNSk8xSEliRWFFeC9naXQ4d0YwT0wzaFJQU1k1U1E3VFlyT21JV0RxKwpEK3JpbFZ2a1lST2F3OXhRL3JZV1BYd1dHbHVmRkVYbWFTU1cvRFpaZDRqS1lONWVpNjUvdllRcHJWQzBYWVh5CjRuL0h2aGJMcGlrT1lGNUk4SmpLU0V1UUgvd1dYdE1yMzhpdmU5elo5cWF3ckFSditzbDV1QmRJYjVKWTdlNGYKeXdTMWE3SVQxcXFtT0taRlFlTVlvZXR0NVo3THpwVllBR3dlRTMybFl0VFBOMWloOTdMMXduaTgzMm9aTjJWbwoxK0hIU1BsK29HOTE3aW9ON2JCNndZYTlTVEZ6d2hVcjVzWHBNRVAvUjN4R2VGbFRCdWRYUTNGOG4zZ2VsOERBCjZ5dkZ1UnhuQWdNQkFBRUNnZ0VBRmhHb2t4aEhHdXJUYXVlbVJiZnhMVHFDY2M5RERaWWVZeFlGT21PTUpTSnkKK01CZVhjSGdWaGV5MTJTcGI2RTZHR0g0Zi84M09heldqTUtHVzVIWUp2RG50SlEwSmxyMGpJT011VmZXMjMrbApGTDRmaE1UMGlYR1cvallxajc5dUhMME55c20vUVVKUDhJK1EydXV1aXNXZHlHYmwxWG9HNkJzVWNudkdzdVorClBpa2tPTUxLRDd4WG1SWnhSMWE3M2hvVmo1Ry83T1BScGJXWXRzdk5FV25VUzljRzRQY2lNK3RhTW1QK0krL2IKSlRFVFNSaEplVkgxdnJwMTBpcFlneG0yRFpTSFAxdFBRWC81bU5mRFkwNkJKS2xrYmNvSmlnTHRlS2Rhc2hxdAprNHl3ZlNwKzFLNFV3TWZHRXNRSUkwYzlyQU5taFF5R3A3ZjQ4NXdhWVFLQmdRRGJjbHN0Yy9IUzR4ZmhFYzcvCi9SSUtlcnI1ZVNnWnVPY3Y1d1hVMzIrMGdJeXlkbHJFMnppWmdacStFb25hZVZFdENoY0d4YVBUd2NtZHRpTEEKbm1JZHVkM2lod1F1ejVtZm00blM2N2VHYUNDc3Y3OXNHWTkwTndxTjlzQVRGbG5vU1VKZjdVdE8xZkx4VUdIbAp3OEJLTEh3YTVWakpBT2ZuWjA2cEszcmdZUUtCZ1FESFp6NXZKNHBnaVpBZFpEcUNKZ2daUzg2TXNENWRYSVZQCitRdm8xTldPV2tid0N4ajJGL0NZTklSaDltQ3lqTHJ4WnVrWUVlRk1VcjIzTE92YXVNWkpvUTdOY2xWQkFsbUQKd3dMbkNHekovZ3FaMFVKcmdVdWlUQVZKV3o0Zkx0bEt5UUlvRHBlY2xlYmZJazNhSnZCN1ZUNnFDbkE1QkxIMQo3dTN6Vy9aUnh3S0JnUUNWZ1NaZkpCUEhjaEh0czMxTVo3U24wUStiTVJEQjNYZ2I2WS9PaEY4TklWczVwbXFXCm5TZkZaVWZ3WUo3c2FpU0V3OUFHUEJZdUNXTjdmLy9UTE5SNW5neHQ3VUJMU0FKSWUrWDgvYnh0NUhrR1dDaG8KMUUwb2h1czQ1cmZiQ1NvOWw5T1JtUS9xYU5aMzB5U3ZMWnJPcmRuclZQOFZDZm4wYkN4cUVvWkhZUUtCZ1FDOApsWE1oc3RhWEdHSzR1VnJ3VGNHcEV0M0Voc1praTZUMURvZHA2eWdSbW1XdWpnQk1kald2N1RNcVp0WHE1MWZDCkNONzRTYWkzQXlXemdJT0s5dWRwS1M0VHRVYlYxY0FNOGpqamdUOUtCYjNHM1hhZ3I4WjFOc3BsSnlyb1dPbGUKWmg1by9ldjdSblh6bjhEYlNhcDBLaG02dldhSE5sNk1SaXk2MU1WdmJ3S0JnRHYxN1N3QjY1UUZqOGV3elVFMAora1ZkNVM5cEE2MEVqRnd5Rll5bjJXR0NZcE1acG1BUHllbnRtK0l3dUNBdHJjQXRVOXpCc1o1cEFWd0JtL2hnCkZ0NXhPTWN1amNyQnpUQ2JWMHFUUWE4SkVXS21SVmgzQThpb1kxSGZSWGtxbEVxb2k4OGlmTWxtbnhDY1ozelYKay8wZDNVNDBBM2MyRWdEaVNZNEVqZ3Y1Ci0tLS0tRU5EIFBSSVZBVEUgS0VZLS0tLS0K   # gitleaks:allow
+  mcp:
+    clients:
+      google: { client-secret: aot }
+      hubspot: { client-secret: aot }
+      slack: { client-secret: aot }
+      github: { client-secret: aot }
+      asana: { client-secret: aot }

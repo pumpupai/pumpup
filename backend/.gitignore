@@ -1,0 +1,26 @@
+### MISC ###
+.DS_Store
+
+### Maven ###
+/dist/
+/target/
+/*/target/
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+out/
+!**/src/main/**/out/
+!**/src/test/**/out/
+
+### VS Code ###
+.vscode/
+
+### PUMPUP ###
+/.local/
+/*/.local/
+http-client.private.env.json
+/jte-classes/
+/media/

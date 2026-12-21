@@ -1,0 +1,15 @@
+/* Rows open the case modal on click — no Mantine prop for the cursor. */
+.clickRow {
+  cursor: pointer;
+}
+
+/* Group header band — the Board column's warm track, capped on the left by the step group's muted
+   rule colour (`--group-color`, set per row from the view: a single-side border has no prop). The cell itself stays body-coloured, hover included, so the band is the only strip. Shade tokens aren't scheme-adaptive, so CSS. */
+.groupBand {
+  border-left: rem(3px) solid var(--group-color);
+  background-color: light-dark(var(--mantine-color-paper-2), var(--mantine-color-dark-6));
+}
+
+.groupRow:hover > td {
+  background-color: transparent;
+}

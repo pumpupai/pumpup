@@ -1,0 +1,108 @@
+# Pump Up Open Source configuration.
+# Copy to `pumpup.yaml`, add your LLM API key, and run `docker compose up -d`.
+# Secrets can be written inline or injected via Spring placeholders like `${OPENAI_API_KEY}`.
+
+spring:
+  mongodb:
+    uri: "mongodb://mongo:27017/pumpup?replicaSet=rs0"
+  # Optional: configure SMTP to send email notifications for HITL requests and org notices.
+  # mail:
+  #   host: "smtp.example.com"
+  #   port: 587
+  #   username: "noreply@example.com"
+  #   password: "${SMTP_PASSWORD}"
+  #   properties:
+  #     mail.smtp.auth: true
+  #     mail.smtp.starttls.enable: true
+
+app:
+  core:
+    # Browser origin(s) allowed by CORS. Update to your HTTPS domain in production.
+    app-domains:
+      - "http://localhost:8080"
+    backend-domain: "http://localhost:8080"
+    data-path: "/var/app/data"
+    # Internal hosts allowed for server-side MCP and ReadUrl fetches (exact host, *.suffix, or *).
+    allowed-private-hosts: []
+
+  llm:
+    # Supported providers:
+    #   openai      — OpenAI Responses API (/v1/responses): OpenAI, DeepSeek, OpenRouter
+    #   openai-chat — OpenAI Chat Completions fallback (/v1/chat/completions): Ollama, vLLM
+    #   gemini      — Google AI Developer API
+    provider: openai
+    api-key: ""
+    base-url: "https://api.openai.com/v1"
+    model: "gpt-6.1-terra"
+    summary-model: "${app.llm.model}"
+
+    # --- DeepSeek example ---
+    # provider: openai
+    # api-key: "${DEEPSEEK_API_KEY}"
+    # base-url: "https://api.deepseek.com/v1"
+    # model: "deepseek-chat"
+
+    # --- OpenRouter example ---
+    # provider: openai
+    # api-key: "${OPENROUTER_API_KEY}"
+    # base-url: "https://openrouter.ai/api/v1"
+    # model: "anthropic/claude-sonnet-4"
+
+    # --- Local Ollama example (Chat Completions fallback, leave api-key blank) ---
+    # provider: openai-chat
+    # api-key: ""
+    # base-url: "http://host.docker.internal:11434/v1"
+    # model: "qwen2.5:14b"
+
+    # --- Google Gemini Developer API example ---
+    # provider: gemini
+    # api-key: "${GEMINI_API_KEY}"
+    # model: "gemini-2.5-flash"
+
+  agent:
+    # Defaults to app.llm.model; set separately to use a different model for agent runs.
+    model: "${app.llm.model}"
+    # Optional: Brave Search API key to enable the WebSearch tool. Leave blank to disable.
+    brave-api-key: ""
+    # claude.ai domain safety check on WebFetch; disabled by default in OSS.
+    web-fetch-safety-check: false
+    sandbox:
+      image: "${PUMPUP_SANDBOX_IMAGE:pumpupai/pumpup-sandbox:latest}"
+      # Use "runsc" in production if gVisor is installed on the Docker host.
+      runtime: runc
+      workspace-path: "/tmp/pumpup-work"
+      scratch-path: "/tmp/pumpup-scratch"
+      rpc-port: 8090
+
+  assistant:
+    # Defaults to app.llm.model; set separately to use a stronger model for the project assistant.
+    model: "${app.llm.model}"
+
+  oss:
+    storage:
+      path: "/var/app/uploads"
+    auth:
+      # Display name of the single workspace auto-created on first sign-in.
+      org-name: "My Organization"
+      # Lifetime of signed-in browser session JWTs.
+      token-ttl: "7d"
+    notifications:
+      # Sender address for SMTP notifications (requires spring.mail.* above).
+      mail-from: ""
+      # Optional global Slack incoming webhook URL for HITL requests and notices.
+      slack-webhook-url: ""
+    telemetry:
+      # Sends one anonymous daily heartbeat (version, LLM provider, aggregate counts — no PII). Set false to opt out.
+      enabled: true
+
+  third-party:
+    mongo:
+      kms-provider: local
+      # 96-byte base64 key for MongoDB field-level encryption (tokens & secrets).
+      # IMPORTANT: replace before production with:
+      #   openssl rand -base64 96 | tr -d '\n'
+      local-encryption-key: "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    # Optional: Cloudflare Turnstile bot protection on public forms. Leave blank to disable.
+    turnstile:
+      site-key: ""
+      secret-key: ""

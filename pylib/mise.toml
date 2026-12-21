@@ -1,0 +1,19 @@
+# Both tasks run on the sandbox image's pins (docker/sandbox/requirements.txt).
+
+# The report JSON Schema and the SPA's report types come from pumpup.report; the app chat's reference (ref/pumpup.md)
+# from every public module.
+[tasks.report-resources]
+description = "Regenerate the report schema, ref/pumpup.md and the SPA's reportTypes.ts from pumpup"
+run = '''
+mkdir -p ../backend/core/src/main/resources/report ../backend/core/src/main/resources/ref
+PYTHONPATH=. uv run --no-project --python 3.14 --with-requirements ../docker/sandbox/requirements.txt \
+  python -m pumpup.report schema > ../backend/core/src/main/resources/report/report.schema.json
+PYTHONPATH=. uv run --no-project --python 3.14 --with-requirements ../docker/sandbox/requirements.txt \
+  python -m pumpup reference > ../backend/core/src/main/resources/ref/pumpup.md
+(cd ../frontend && aube exec json2ts -i ../backend/core/src/main/resources/report/report.schema.json \
+  -o src/ui/common/components/report/reportTypes.ts --additionalProperties false)
+'''
+
+[tasks.test]
+description = "Run the pylib (pumpup) tests on the sandbox image's pins"
+run = 'PYTHONPATH=. uv run --no-project --python 3.14 --with-requirements ../docker/sandbox/requirements.txt --with pytest python -m pytest -p no:cacheprovider tests'

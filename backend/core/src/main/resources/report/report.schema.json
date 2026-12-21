@@ -1,0 +1,534 @@
+{
+  "$ref": "#/$defs/Report",
+  "$defs": {
+    "Report": {
+      "title": "Report",
+      "type": "object",
+      "properties": {
+        "version": {
+          "enum": [
+            1
+          ]
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "files": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {}
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Markdown"
+              },
+              {
+                "$ref": "#/$defs/Chart"
+              },
+              {
+                "$ref": "#/$defs/DataTable"
+              },
+              {
+                "$ref": "#/$defs/Metric"
+              },
+              {
+                "$ref": "#/$defs/Group"
+              },
+              {
+                "$ref": "#/$defs/Toggle"
+              },
+              {
+                "$ref": "#/$defs/Select"
+              },
+              {
+                "$ref": "#/$defs/Media"
+              }
+            ],
+            "discriminator": {
+              "propertyName": "type",
+              "mapping": {
+                "markdown": "#/$defs/Markdown",
+                "chart": "#/$defs/Chart",
+                "datatable": "#/$defs/DataTable",
+                "metric": "#/$defs/Metric",
+                "group": "#/$defs/Group",
+                "toggle": "#/$defs/Toggle",
+                "select": "#/$defs/Select",
+                "media": "#/$defs/Media"
+              }
+            }
+          }
+        }
+      },
+      "required": [
+        "version",
+        "blocks"
+      ],
+      "additionalProperties": false
+    },
+    "Markdown": {
+      "title": "Markdown",
+      "type": "object",
+      "properties": {
+        "type": {
+          "enum": [
+            "markdown"
+          ]
+        },
+        "text": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "type",
+        "text",
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "Chart": {
+      "title": "Chart",
+      "type": "object",
+      "properties": {
+        "type": {
+          "enum": [
+            "chart"
+          ]
+        },
+        "dataset": {
+          "type": "string"
+        },
+        "spec": {
+          "type": "object"
+        },
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "type",
+        "dataset",
+        "spec",
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "DataTable": {
+      "title": "DataTable",
+      "type": "object",
+      "properties": {
+        "type": {
+          "enum": [
+            "datatable"
+          ]
+        },
+        "dataset": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "type",
+        "dataset",
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "Metric": {
+      "title": "Metric",
+      "type": "object",
+      "properties": {
+        "type": {
+          "enum": [
+            "metric"
+          ]
+        },
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        },
+        "change": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "intent": {
+          "anyOf": [
+            {
+              "enum": [
+                "negative",
+                "neutral",
+                "positive"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "type",
+        "label",
+        "value",
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "Group": {
+      "title": "Group",
+      "type": "object",
+      "properties": {
+        "type": {
+          "enum": [
+            "group"
+          ]
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Markdown"
+              },
+              {
+                "$ref": "#/$defs/Chart"
+              },
+              {
+                "$ref": "#/$defs/DataTable"
+              },
+              {
+                "$ref": "#/$defs/Metric"
+              },
+              {
+                "$ref": "#/$defs/Group"
+              },
+              {
+                "$ref": "#/$defs/Toggle"
+              },
+              {
+                "$ref": "#/$defs/Select"
+              },
+              {
+                "$ref": "#/$defs/Media"
+              }
+            ],
+            "discriminator": {
+              "propertyName": "type",
+              "mapping": {
+                "markdown": "#/$defs/Markdown",
+                "chart": "#/$defs/Chart",
+                "datatable": "#/$defs/DataTable",
+                "metric": "#/$defs/Metric",
+                "group": "#/$defs/Group",
+                "toggle": "#/$defs/Toggle",
+                "select": "#/$defs/Select",
+                "media": "#/$defs/Media"
+              }
+            }
+          }
+        },
+        "columns": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "type",
+        "blocks",
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "Toggle": {
+      "title": "Toggle",
+      "type": "object",
+      "properties": {
+        "type": {
+          "enum": [
+            "toggle"
+          ]
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Markdown"
+              },
+              {
+                "$ref": "#/$defs/Chart"
+              },
+              {
+                "$ref": "#/$defs/DataTable"
+              },
+              {
+                "$ref": "#/$defs/Metric"
+              },
+              {
+                "$ref": "#/$defs/Group"
+              },
+              {
+                "$ref": "#/$defs/Toggle"
+              },
+              {
+                "$ref": "#/$defs/Select"
+              },
+              {
+                "$ref": "#/$defs/Media"
+              }
+            ],
+            "discriminator": {
+              "propertyName": "type",
+              "mapping": {
+                "markdown": "#/$defs/Markdown",
+                "chart": "#/$defs/Chart",
+                "datatable": "#/$defs/DataTable",
+                "metric": "#/$defs/Metric",
+                "group": "#/$defs/Group",
+                "toggle": "#/$defs/Toggle",
+                "select": "#/$defs/Select",
+                "media": "#/$defs/Media"
+              }
+            }
+          }
+        },
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "type",
+        "blocks",
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "Select": {
+      "title": "Select",
+      "type": "object",
+      "properties": {
+        "type": {
+          "enum": [
+            "select"
+          ]
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Markdown"
+              },
+              {
+                "$ref": "#/$defs/Chart"
+              },
+              {
+                "$ref": "#/$defs/DataTable"
+              },
+              {
+                "$ref": "#/$defs/Metric"
+              },
+              {
+                "$ref": "#/$defs/Group"
+              },
+              {
+                "$ref": "#/$defs/Toggle"
+              },
+              {
+                "$ref": "#/$defs/Select"
+              },
+              {
+                "$ref": "#/$defs/Media"
+              }
+            ],
+            "discriminator": {
+              "propertyName": "type",
+              "mapping": {
+                "markdown": "#/$defs/Markdown",
+                "chart": "#/$defs/Chart",
+                "datatable": "#/$defs/DataTable",
+                "metric": "#/$defs/Metric",
+                "group": "#/$defs/Group",
+                "toggle": "#/$defs/Toggle",
+                "select": "#/$defs/Select",
+                "media": "#/$defs/Media"
+              }
+            }
+          }
+        },
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "type",
+        "blocks",
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "Media": {
+      "title": "Media",
+      "type": "object",
+      "properties": {
+        "type": {
+          "enum": [
+            "media"
+          ]
+        },
+        "src": {
+          "type": "string"
+        },
+        "alt": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "type",
+        "src",
+        "id"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

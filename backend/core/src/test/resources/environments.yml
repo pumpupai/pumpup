@@ -1,0 +1,16 @@
+app:
+  llm:
+    provider: gemini
+  third-party:
+    mongo:
+      # Local dev/test 96-byte master key matching the local Mongo CSFLE key vault (same as cloud's local section).
+      local-encryption-key: zHyUfAL9tEGsxbTMQIS3pqHJrVl2QGmIH9ZqKDWbTB0QPE6g1az3W/ZFZjSFovP5I5GJm0vlAIaVYHJLxX24uAMuYqszLK8/mPAWWFwCFdqrNtQ8nSH+oZEiA/VZhKBz
+
+spring:
+  ai:
+    model:
+      chat: none
+      embedding: none
+  autoconfigure:
+    exclude:
+      - org.springframework.ai.model.google.genai.autoconfigure.chat.GoogleGenAiChatAutoConfiguration

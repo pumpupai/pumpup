@@ -1,0 +1,47 @@
+[tasks.dev]
+description = "Start development server"
+alias = ["serve", "default"]
+run = "aubr dev"
+
+[tasks.clean]
+run = "aubr clean"
+
+[tasks.install]
+run = "aube install"
+sources = ["package.json", "aube-lock.yaml"]
+outputs = ["node_modules"]
+
+[tasks.test]
+description = "Run the Vitest suite"
+depends = ["install"]
+run = "aubr test --"
+
+[tasks.build]
+description = "Build production bundle"
+depends = ["clean", "install"]
+run = "aubr build"
+
+[tasks."build:oss"]
+description = "Build Open Source production bundle"
+depends = ["clean", "install"]
+run = "aubr build:oss"
+
+[tasks."validate:oss"]
+description = "Typecheck, test, and build Open Source bundle"
+depends = ["install"]
+run = "aubr validate:oss"
+
+[tasks.check]
+description = "Lint & typecheck"
+run = [
+  "aubr typecheck",
+  "aubr format",
+  "aubr lint"
+]
+
+# POSTHOG_* pass through from the CI deploy step (absent locally → "" → sourcemap upload is a no-op).
+[tasks.build.env]
+GIT_SHA = "{{vars.GIT_SHA}}"
+BUILD_NUMBER = "{{vars.BUILD_NUMBER}}"
+POSTHOG_SOURCE_MAP_KEY = "{{ env.POSTHOG_SOURCE_MAP_KEY | default(value='') }}"
+POSTHOG_PROJECT_ID = "{{ env.POSTHOG_PROJECT_ID | default(value='') }}"

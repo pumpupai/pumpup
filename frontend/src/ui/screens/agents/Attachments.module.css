@@ -1,0 +1,4 @@
+/* The large gallery image opens full size, so it shows the zoom-in cursor; no Mantine prop for a cursor. */
+.zoom {
+  cursor: zoom-in;
+}

@@ -1,0 +1,17 @@
+/* ui.mantine.dev's UserButton row; hover has no style prop. */
+.row {
+  display: block;
+  width: 100%;
+  padding: calc(var(--mantine-spacing-xs) / 2) var(--mantine-spacing-xs);
+  border-radius: var(--mantine-radius-sm);
+
+  &:disabled {
+    cursor: default;
+  }
+
+  &:not(:disabled) {
+    @mixin hover {
+      background-color: light-dark(var(--mantine-color-paper-1), var(--mantine-color-dark-5));
+    }
+  }
+}

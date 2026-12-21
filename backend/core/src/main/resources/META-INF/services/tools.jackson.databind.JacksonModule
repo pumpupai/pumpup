@@ -1,0 +1,2 @@
+pumpup.infra.config.ObjectIdJacksonModule
+pumpup.infra.config.RequireNonNullRecordsModule

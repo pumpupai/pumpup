@@ -1,0 +1,61 @@
+/* SessionView layout — the page header over a two-column body: the
+   to-do + checklist (main) and the metadata/history rail (right). Section separators use the same
+   light shade as Mantine's <Divider> (gray-3 / dark-4), not the darker default-border. The
+   flex-column shell + min-width:0 body are plain Mantine (<Flex direction="column">, miw={0}); only
+   the single-side borders + container query below have no style prop. */
+
+/* The metadata + history context rail beside the main work column — wide enough for the timeline, but
+   it yields first (down to 300px) so a mid-width pane keeps the work column usable before stacking. */
+.sideRail {
+  width: clamp(rem(300px), 40%, rem(420px));
+  border-left: rem(1px) solid light-dark(var(--mantine-color-gray-3), var(--mantine-color-dark-4));
+}
+
+/* The same areas inside the work column, between the open request and Progress — narrow panes only. */
+.areasInline {
+  display: none;
+}
+
+/* When the detail pane (not the viewport) is narrow, the rail goes and the inline areas show. */
+@container detail (max-width: 40rem) {
+  .areasInline {
+    display: block;
+  }
+
+  .sideRail {
+    display: none;
+  }
+}
+
+/* The open request's handoff cue — a yellow left edge, squared on that side, with extra room after
+   it; the Paper's own default border stays on the other three sides (tint + shadow are props). */
+.handoff {
+  border-left: rem(3px) solid var(--mantine-color-yellow-6);
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  padding-left: var(--mantine-spacing-lg);
+}
+
+/* Timeline bullets — a body-coloured disc ringed and inked in the item's colour (Mantine fills a
+   bullet that holds an icon gray-3, which reads flat). `--tli-color` is the item's `color` prop. */
+.bullet {
+  background-color: var(--mantine-color-body);
+  border-color: var(--tli-color, var(--tl-color));
+  color: var(--tli-color, var(--tl-color));
+}
+
+/* A step's log, laid on the progress line under its step — smaller, quieter nodes. Timeline sets the bullet size
+   only for the whole timeline (`bulletSize`), so one item's needs its variable. */
+.logItem {
+  --tl-bullet-size: rem(16px);
+}
+
+/* A request's fold (the agent recommendation) clips its control's hover tint to its own radius. No Mantine prop. */
+.contextItem {
+  overflow: hidden;
+}
+
+/* A detail value with no spaces (a URL, an id) breaks inside its column rather than running past it. No prop. */
+.detailValue {
+  overflow-wrap: anywhere;
+}

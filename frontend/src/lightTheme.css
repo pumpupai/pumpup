@@ -1,0 +1,76 @@
+/* The light scheme's look, over the theme (theme.ts), which keeps Oatmeal for the dark scheme: greys with a breath of
+   warmth (between Tailwind's olive and zinc), white cards on a near-white page, small radii, hairlines in place of
+   shadows, a near-white selected nav item and tight semibold headings. It overrides the shared surface variables
+   (theme.ts `cssVariablesResolver`), the paper ramp that screens pick shades from, and Mantine's text, gray and primary
+   variables. `html:root` outranks Mantine's own per-scheme `:root` rules. */
+html:root[data-mantine-color-scheme="light"] {
+  /* The warm paper ramp (theme.ts) in these greys, step for step: 0 card, 1 page, 2 ground, 3 hover, 4 hairline,
+     5 card border, 7 muted text, 9 ink. Screens that pick paper shades directly follow the look. */
+  --mantine-color-paper-0: #ffffff;
+  --mantine-color-paper-1: #fbfbfa;
+  --mantine-color-paper-2: #f4f4f2;
+  --mantine-color-paper-3: #f0f0ee;
+  --mantine-color-paper-4: #eaeae8;
+  --mantine-color-paper-5: #e4e4e2;
+  --mantine-color-paper-6: #a6a6a3;
+  --mantine-color-paper-7: #70706b;
+  --mantine-color-paper-8: #434340;
+  --mantine-color-paper-9: #1b1b18;
+  --pu-ground: #f4f4f2;
+  --pu-page: #fbfbfa;
+  --pu-card: #ffffff;
+  /* The cards are white, so a sheet on one takes a faint tint to show. */
+  --pu-sheet: #fbfbfa;
+  --pu-card-border: #e1e1de;
+  --pu-hairline: #f0f0ee;
+  --pu-count-bg: #f0f0ee;
+  --pu-count-ink: #434340;
+  --mantine-color-body: #fbfbfa;
+  --mantine-color-text: #1b1b18;
+  --mantine-color-dimmed: #70706b;
+  --mantine-color-default-border: #eaeae8;
+  --mantine-color-default-hover: #f6f6f4;
+  --mantine-color-gray-1: #f8f8f6;
+  --mantine-color-gray-2: #f0f0ee;
+  --mantine-color-gray-3: #e4e4e2;
+  --mantine-color-gray-6: #777770;
+  --mantine-color-gray-7: #434340;
+  --mantine-primary-color-filled: #292926;
+  --mantine-primary-color-filled-hover: #1b1b18;
+  --mantine-primary-color-light: #f4f4f2;
+  --mantine-primary-color-light-hover: #ebebea;
+  --mantine-primary-color-light-color: #1b1b18;
+  --mantine-primary-color-contrast: #fff;
+  /* The `primary` colour by name (a filled Badge's default, say) is its own set of variables. */
+  --mantine-color-primary-filled: #292926;
+  --mantine-color-primary-filled-hover: #1b1b18;
+  --mantine-color-primary-light: #f4f4f2;
+  --mantine-color-primary-light-hover: #ebebea;
+  --mantine-color-primary-light-color: #1b1b18;
+  --mantine-color-primary-contrast: #fff;
+  --mantine-radius-sm: 4px;
+  --mantine-radius-md: 6px;
+  --mantine-radius-default: 6px;
+}
+
+[data-mantine-color-scheme="light"] {
+  & :is(.mantine-Card-root, .mantine-Paper-root):is([data-with-border], [data-variant="surface"], [data-variant="link"]) {
+    border-radius: 8px;
+  }
+
+  /* The selected item sits on its own background where it sets one (`--pu-nav-active`: the project pane's, the card
+     white), else on a grey a clear step darker than the ground. A keyboard focus ring sits inside its edge, so the
+     pane's scroll area doesn't clip its sides. */
+  & .mantine-NavLink-root[data-active] {
+    background: var(--pu-nav-active, #e6e6e3);
+  }
+
+  & .mantine-NavLink-root:focus-visible {
+    outline-offset: -2px;
+  }
+
+  & :is(h1, h2, h3, h4, .mantine-Title-root) {
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+}

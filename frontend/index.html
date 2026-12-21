@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link href="/favicon.ico" rel="icon" />
+    <meta content="width=device-width, initial-scale=1, interactive-widget=resizes-content" name="viewport" />
+    <link href="/manifest.webmanifest" rel="manifest" />
+    <link href="/icon-192.png" rel="apple-touch-icon" />
+    <meta content="Pump Up" name="apple-mobile-web-app-title" />
+    <meta content="#5b5b4b" name="theme-color" />
+    <title>Pump Up</title>
+    <script>
+      // Chrome's install prompt can fire during boot, before the install dialog mounts (infra/install.ts)
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        window.installPrompt = e;
+      });
+    </script>
+    <style>
+      html, body {
+        overscroll-behavior: none;
+      }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+        color: #1f2937;
+        background: #fafafa;
+      }
+      .boot { display: grid; grid-auto-flow: row; gap: 1.25rem; place-items: center; height: 100vh; }
+      .boot img { width: 96px; height: 96px; object-fit: contain; }
+      .boot .spinner {
+        width: 28px; height: 28px;
+        border: 2px solid rgba(0,0,0,0.1);
+        border-top-color: #5b5b4b;
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+      }
+      @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div class="boot">
+        <img alt="Pump Up" src="/logo.png" />
+        <div aria-label="Loading" class="spinner" role="status" ></div>
+      </div>
+    </div>
+    <script src="/src/main.tsx" type="module" ></script>
+  </body>
+</html>

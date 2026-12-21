@@ -1,0 +1,28 @@
+<!-- console json logging, for use when using an agent -->
+<!--
+<configuration>
+    <include resource="com/google/cloud/spring/logging/logback-json-appender.xml"/>
+    <root level="INFO">
+        <appender-ref ref="CONSOLE_JSON"/>
+    </root>
+</configuration>
+-->
+<configuration>
+  <include resource="com/google/cloud/spring/logging/logback-appender.xml"/>
+  <include resource="org/springframework/boot/logging/logback/defaults.xml"/>
+  <include resource="org/springframework/boot/logging/logback/console-appender.xml"/>
+
+  <!-- discardingThreshold=0 keeps INFO/DEBUG when full (default drops them at 80%); neverBlock=true
+       avoids stalling request threads on a Cloud Logging stall (CONSOLE still persists to journald). -->
+  <appender name="ASYNC_STACKDRIVER" class="ch.qos.logback.classic.AsyncAppender">
+    <queueSize>2048</queueSize>
+    <discardingThreshold>0</discardingThreshold>
+    <neverBlock>true</neverBlock>
+    <appender-ref ref="STACKDRIVER"/>
+  </appender>
+
+  <root level="INFO">
+    <appender-ref ref="CONSOLE"/>
+    <appender-ref ref="ASYNC_STACKDRIVER"/>
+  </root>
+</configuration>

@@ -1,0 +1,20 @@
+[tool.bumpversion]
+current_version = "0.1.0"
+commit = true
+tag = true
+tag_name = "v{new_version}"
+commit_args = "--no-verify"
+message = "[RELEASE]: bump {current_version} → {new_version}"
+
+[[tool.bumpversion.files]]
+filename = "VERSION"
+
+[[tool.bumpversion.files]]
+filename = "backend/pom.xml"
+search = "<revision>{current_version}</revision>"
+replace = "<revision>{new_version}</revision>"
+
+[[tool.bumpversion.files]]
+filename = "frontend/package.json"
+search = "\"version\": \"{current_version}\""
+replace = "\"version\": \"{new_version}\""

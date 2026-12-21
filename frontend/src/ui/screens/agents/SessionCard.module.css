@@ -1,0 +1,4 @@
+/* A name with no spaces (a list of part numbers) breaks inside the card rather than widening the column. No prop. */
+.name {
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,163 @@
+monorepo_root = true
+min_version = '2025.10.7'
+
+[monorepo]
+config_roots = ["backend", "frontend", "pylib", "docs"]
+
+[settings]
+experimental = true
+python.uv_venv_auto = "create|source"
+status.missing_tools = "always"
+status.show_env = true
+status.show_tools = true
+
+###############################################################################
+# Tools
+[tools]
+java = "openjdk-27"
+maven = "3"
+node = "24"
+usage = "latest"
+uv = "latest"
+jbang = "latest"
+# hk pre-commiter
+hk = "2"
+pkl = "latest"
+# hk tools
+actionlint = "latest"
+ruff = "latest"
+taplo = "latest"
+yamllint = "latest"
+hadolint = "latest"
+biome = "2.6.4"
+aube = "latest"
+
+[hooks]
+# Automatically install/update hooks when tools are installed
+postinstall = "hk install --mise"
+
+###############################################################################
+# Envs and Vars
+[env]
+HK_MISE = 1
+
+# Dev offset for ports and DB names, so several worktrees can run in parallel. The local-only Git worktree
+# config `pumpup.slot` holds it (scripts/worktree-slot.py sets it); 0 when it is not set.
+PU_SLOT = "{{ exec(command='git -C ' ~ config_root ~ ' config --get pumpup.slot || echo 0') }}"
+PORT = "{% set s = env.PU_SLOT | int %}{{ 8080 + s }}"
+PU_WEB_PORT = "{% set s = env.PU_SLOT | int %}{{ 5173 + s }}"
+# Loopback-bound JMX for the admin MBeans.
+PU_JMX_PORT = "{% set s = env.PU_SLOT | int %}{{ 9020 + s }}"
+PU_SANDBOX_RPC_PORT = "{% set s = env.PU_SLOT | int %}{{ 8090 + s }}"   # sandbox RPC connector
+PU_API_TARGET = "http://localhost:{{ env.PORT }}"              # Vite /rpc proxy -> this BE
+# SPA origin allow-list (CORS), comma-joined.
+APP_DOMAINS = "http://localhost:{{ env.PU_WEB_PORT }}"
+BACKEND_DOMAIN = "http://localhost:{{ env.PORT }}"
+# One mongod + rs0; isolated per slot by DB name (slot 0 keeps plain `pumpup`).
+PU_MONGO_DB = "{% set s = env.PU_SLOT | int %}{% if s == 0 %}pumpup{% else %}pumpup_dev{{ s }}{% endif %}"
+
+[vars]
+APP_VERSION = "{{exec(command='cat VERSION')}}"
+# Commits since the `v<APP_VERSION>` tag.
+BUILD_NUMBER = "{{exec(command='git rev-list --count v$(cat VERSION)..HEAD 2>/dev/null || echo 0')}}"
+GIT_SHA = "{{exec(command='git rev-parse --short=8 HEAD')}}"
+
+###############################################################################
+# Tasks - Misc
+[tasks]
+pre-commit = "hk run pre-commit"
+
+[tasks."dev:ports"]
+description = "Show the slot-derived ports and Mongo DB"
+run = '''
+printf 'slot=%s\n  BE PORT=%s  Vite=%s  proxy->%s  JMX=%s  sandbox RPC=%s\n  PU_MONGO_DB=%s\n  APP_DOMAINS=%s  BACKEND_DOMAIN=%s\n' \
+  "$PU_SLOT" "$PORT" "$PU_WEB_PORT" "$PU_API_TARGET" "$PU_JMX_PORT" "$PU_SANDBOX_RPC_PORT" "$PU_MONGO_DB" "$APP_DOMAINS" "$BACKEND_DOMAIN"
+'''
+
+[tasks."bump"]
+description = "Bump semver (patch|minor|major). Updates VERSION + backend pom + frontend package.json, commits + tags."
+usage = '''
+  arg "<part>" { choices "patch" "minor" "major" }
+'''
+run = "uvx bump-my-version bump {{usage.part}}"
+
+###############################################################################
+# Tasks - Building
+
+[tasks.build]
+description = "Build FE + BE and the local Docker image (pumpup-oss:local)"
+run = [
+  ## Compile the backend reactor (runs jrpc-codegen APT for frontend/src/rpc/generated/).
+  'mvn -f backend/pom.xml clean compile -pl oss -am -Dmaven.test.skip=true',
+  ## FE build (tsc + vite), outputs frontend/dist/.
+  { task = "//frontend:build:oss" },
+  ## Bake the FE bundle into backend/oss/target/classes/static directly.
+  'rm -rf backend/oss/target/classes/static && mkdir -p backend/oss/target/classes/static && cp -r frontend/dist/. backend/oss/target/classes/static/',
+  { task = "//backend:build-image" },
+]
+
+[tasks.build-cloud-jar]
+description = "Build the cloud app jar with the FE bundle in it (backend/cloud/target)"
+run = [
+  'mvn -f backend/pom.xml clean compile -pl cloud -am -Dmaven.test.skip=true',
+  { task = "//frontend:build" },
+  'rm -rf backend/cloud/target/classes/static && mkdir -p backend/cloud/target/classes/static && cp -r frontend/dist/. backend/cloud/target/classes/static/',
+  'mvn -f backend/pom.xml package -pl cloud -am -Dmaven.test.skip=true',
+]
+
+[tasks.build-cloud]
+description = "Build FE + the cloud app and its local Docker image (pumpup-cloud:local)"
+run = [
+  { task = "build-cloud-jar" },
+  { task = "//backend:cloud:build-image" },
+]
+
+# Local = host arch: the x86-64-v3 base cannot run under Rosetta.
+[tasks.build-local-sandbox]
+description = "Build the agent sandbox image (docker/sandbox/Dockerfile) as pumpup-sandbox:local"
+run = "docker buildx build --load --build-context pumpup=pylib -t pumpup-sandbox:local docker/sandbox"
+
+# Built-in defaults (local mongod, temp dirs) plus the demo users of docker/users.yaml. The gitignored local.env holds APP_LLM_API_KEY.
+[tasks."dev:server"]
+description = "Backend dev (Spring Boot + DevTools). Foreground."
+dir = "{{config_root}}/backend"
+run = [
+  "lsof -ti tcp:$PORT | xargs kill 2>/dev/null || true",
+  # -Pdev-server: heap cap + loopback JMX on $PU_JMX_PORT. Flags live in the pom profile.
+  "mvn -pl oss -am spring-boot:run -Dmaven.test.skip=true -Dspring-boot.run.skip=true -Pdev-server",
+]
+
+[tasks."dev:server".env]
+_.file = "{{config_root}}/local.env"
+MAVEN_OPTS = "-Xmx1g"
+SPRING_CONFIG_ADDITIONAL_LOCATION = "file:{{config_root}}/docker/users.yaml"
+APP_CORE_APP_DOMAINS = "{{ env.APP_DOMAINS }}"
+APP_CORE_BACKEND_DOMAIN = "{{ env.BACKEND_DOMAIN }}"
+APP_OSS_TELEMETRY_ENABLED = "false"
+
+[tasks."dev:cloud"]
+description = "Cloud backend dev (Spring Boot + DevTools). Foreground."
+run = { task = "//backend:cloud:run" }
+
+[tasks."dev:client"]
+description = "Frontend dev (Vite). Foreground."
+run = { task = "//frontend:dev" }
+
+###############################################################################
+# Tasks - Worktrees
+
+# Toolchain half of the worktree bootstrap. `scripts/worktree-slot.py create` + `mise trust` must already have run.
+[tasks."worktree:setup"]
+description = "Install a fresh worktree's toolchain and deps (after its slot is allocated)"
+run = '''
+mise install
+mise run //backend:update
+echo mise run //frontend:install
+'''
+
+[tasks."worktree:teardown"]
+description = "Release this worktree's slot and drop its local scratch dirs"
+run = '''
+uv run scripts/worktree-slot.py teardown
+rm -rf logs tmp .local
+'''

@@ -1,0 +1,16 @@
+.row {
+  border-bottom: rem(1px) solid light-dark(var(--mantine-color-gray-2), var(--mantine-color-dark-4));
+  border-left: rem(2px) solid transparent;
+
+  @mixin hover {
+    background-color: light-dark(var(--mantine-color-gray-0), var(--mantine-color-dark-6));
+  }
+}
+
+/* Selected row: a cool-neutral `mist` tint so it reads as grey against the warm olive background
+   (olive is the remapped `gray`, so the default `gray-light` highlight looks warm/olive). */
+.rowViewing,
+.rowViewing:hover {
+  background-color: light-dark(var(--mantine-color-mist-light), var(--mantine-color-dark-6));
+  border-left-color: var(--mantine-color-mist-filled);
+}

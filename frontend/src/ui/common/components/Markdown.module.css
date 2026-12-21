@@ -1,0 +1,95 @@
+/* Rendered Markdown (run areas, workflow notes, and documents) — body text at `sm`, headings stepped
+   down two levels (an authored "# Title" lands at h3 size, not the page-title size Typography gives
+   h1). Plain descendant selectors outrank Typography's `:where()` rules. */
+.markdown {
+  font-size: var(--mantine-font-size-sm);
+}
+
+.markdown h1 {
+  font-size: var(--mantine-h3-font-size);
+  line-height: var(--mantine-h3-line-height);
+}
+
+.markdown h2 {
+  font-size: var(--mantine-h4-font-size);
+  line-height: var(--mantine-h4-line-height);
+}
+
+.markdown h3 {
+  font-size: var(--mantine-h5-font-size);
+  line-height: var(--mantine-h5-line-height);
+}
+
+.markdown h4,
+.markdown h5,
+.markdown h6 {
+  font-size: var(--mantine-h6-font-size);
+  line-height: var(--mantine-h6-line-height);
+}
+
+/* A list's items sit a little apart, so a reply's bullets read one by one. Typography sets none; no Mantine prop. */
+.document li + li {
+  margin-top: var(--mantine-spacing-xxs);
+}
+
+/* A link to one of our pages as a chip, like a mention: a grey rounded ground set a little apart from the words around
+   it (the text's side bearing reads as padding, so the right side is a touch tighter). It stays inline, so a long one
+   wraps with the sentence, each line keeping its own ground (`box-decoration-break`). No Mantine prop for any of it. */
+.internalLink {
+  margin-inline: 0.15em;
+  padding: 0.1em 0.25em 0.1em 0.35em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  border-radius: var(--mantine-radius-sm);
+  background-color: light-dark(var(--mantine-color-gray-2), var(--mantine-color-dark-5));
+
+  @mixin hover {
+    background-color: light-dark(var(--mantine-color-gray-3), var(--mantine-color-dark-4));
+  }
+}
+
+/* Code in a link's text (`[run (`name`)](…)`) reads as the chip's own text: a box inside the chip's box looks broken. */
+.internalLink code {
+  padding: 0;
+  background: none;
+  font: inherit;
+}
+
+/* The mark a space from the chip's text, and inverted in dark mode like the sidebar's logo. No Mantine prop.
+   Typography gives every image a bottom margin, which would lift the mark above the line. */
+.linkLogo {
+  margin-inline-end: 0.3em;
+  margin-bottom: 0;
+}
+
+:where([data-mantine-color-scheme="dark"]) .linkLogo {
+  filter: invert(1);
+}
+
+/* The arrow after a link to another site, centred on the text's x-height. No Mantine prop. */
+.externalMark {
+  vertical-align: -0.1em;
+  margin-inline-start: 0.15em;
+}
+
+/* A document (`MarkdownDocument`) keeps its own font in headings too — Typography gives headings the theme's
+   heading font. */
+.document :is(h1, h2, h3, h4, h5, h6) {
+  font-family: inherit;
+}
+
+/* A folded document fades out over its last lines rather than cutting one in half. No Mantine prop; the Spoiler
+   marks only that it folds (`data-has-spoiler`), so the view adds `data-expanded`. */
+.fold:where([data-has-spoiler]:not([data-expanded])) .foldContent {
+  mask-image: linear-gradient(to bottom, black calc(100% - rem(64px)), transparent);
+}
+
+/* "Show more / less" sits a step below the text. Spoiler places its control under the content and keeps 24px for
+   it below the root; both move down by the same step. No Mantine prop. */
+.fold:where([data-has-spoiler]) {
+  margin-bottom: calc(rem(24px) + var(--mantine-spacing-xs));
+}
+
+.foldControl {
+  margin-top: var(--mantine-spacing-xs);
+}

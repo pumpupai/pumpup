@@ -1,0 +1,14 @@
+/* A recent run's row takes the paper page tone on hover, as the runs table's rows do. No Mantine prop for hover. */
+.runRow {
+  @mixin hover {
+    background-color: light-dark(var(--mantine-color-paper-1), var(--mantine-color-dark-5));
+  }
+}
+
+/* The tabs stay on one line and scroll sideways when they don't fit (a phone), with no scrollbar showing — Mantine's
+   tab list wraps instead. No Mantine prop. */
+.tabsList {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}

@@ -1,0 +1,11 @@
+/* Stripe-style quick fill-in on check — transition and the checked-state border have no Mantine
+   prop; radius/border/fill are the component's own props and defaults. */
+.tick {
+  transition:
+    background-color 100ms ease,
+    border-color 100ms ease;
+}
+
+.tick[data-checked] {
+  border-color: transparent;
+}

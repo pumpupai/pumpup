@@ -1,0 +1,196 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.4/schema.json",
+  "root": false,
+  "extends": "//",
+
+  "assist": {
+    "actions": {
+      "source": {
+        "organizeImports": "on",
+        "useSortedAttributes": "on",
+        "useSortedKeys": "off",
+        "useSortedProperties": "on"
+      }
+    }
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended",
+      "style": {
+        "useBlockStatements": "error",
+        "noParameterAssign": "error",
+        "useThrowOnlyError": "error",
+        "useExponentiationOperator": "error",
+        "useTemplate": "error",
+        "useSelfClosingElements": "error",
+        "useShorthandFunctionType": "error",
+        "useFragmentSyntax": "error",
+        "noDefaultExport": "error",
+        "useConsistentTypeDefinitions": {
+          "level": "error",
+          "options": { "style": "type" }
+        }
+      },
+      "suspicious": {
+        "noConsole": "error",
+        "noExplicitAny": "warn",
+        "noImportCycles": "error"
+      },
+      "complexity": {
+        "useArrowFunction": "error"
+      },
+      "correctness": {
+        "noUnusedImports": "error"
+      },
+      "a11y": {
+        "noAutofocus": "off",
+        "useAnchorContent": "off",
+        "useButtonType": "error"
+      }
+    }
+  },
+  "formatter": {
+    "enabled": true,
+    "formatWithErrors": true,
+    "lineWidth": 120,
+    "indentStyle": "space",
+    "indentWidth": 2
+  },
+  "javascript": {
+    "experimentalEmbeddedSnippetsEnabled": true,
+    "parser": {
+      "jsxEverywhere": false,
+      "unsafeParameterDecoratorsEnabled": true
+    },
+    "formatter": {
+      "bracketSameLine": false,
+      "bracketSpacing": true,
+      "semicolons": "always"
+    }
+  },
+  "json": {
+    "formatter": {
+      "trailingCommas": "none"
+    }
+  },
+  "css": {
+    "linter": { "enabled": false },
+    "formatter": { "enabled": false },
+    "parser": { "allowWrongLineComments": true, "cssModules": true }
+  },
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true,
+    "defaultBranch": "main"
+  },
+  "files": {
+    "maxSize": 1048576,
+    "ignoreUnknown": true,
+    "includes": [
+      "**",
+      "!!dist",
+      "!**/*.css",
+      "!**/*.md",
+      "!**/package.json",
+      "!aube-lock.yaml",
+      "!src/rpc/generated",
+      "!src/ui/common/components/report/reportTypes.ts"
+    ]
+  },
+  "overrides": [
+    {
+      "includes": ["**/*.story.tsx", "vite.config.*", ".storybook/**", "**/*.d.ts"],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noConsole": "off"
+          },
+          "style": {
+            "noDefaultExport": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/**", "!src/graphs/**", "!src/services/**", "!src/infra/**", "!**/*.test.*"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "@/rpc/client": "Take `rpc` or a service as a parameter; the graph injects it."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "src/ui/screens/**/*.tsx",
+        "src/ui/shell/**/*.tsx",
+        "!**/*ViewModel.tsx",
+        "!**/*.test.tsx",
+        "!**/*.story.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "@/rpc/client": "A view gets its data and actions from its view model.",
+                  "@tanstack/react-query": "Queries and mutations live in the view model.",
+                  "@mantine/form": "Forms live in the view model.",
+                  "@/ui/common/hooks/useQueryFilters": "Query params live in the view model.",
+                  "wouter": {
+                    "importNames": ["useLocation", "useRoute", "useSearch", "useParams", "useSearchParams"],
+                    "message": "Routing state lives in the view model."
+                  },
+                  "react-obsidian": {
+                    "importNames": ["useObserver", "Obsidian"],
+                    "message": "Observables are read in the view model."
+                  },
+                  "@clerk/react": {
+                    "importNames": ["useUser", "useClerk", "useOrganization", "useAuth", "useSession"],
+                    "message": "Auth state lives in the view model."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "src/hooks/**",
+        "src/graphs/**",
+        "src/services/**",
+        "src/models/**",
+        "src/**/*ViewModel.ts",
+        "src/**/*ViewModel.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "@platform/ui": "Views only — import @platform/hooks from ViewModels, hooks, and graphs to avoid circular imports."
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

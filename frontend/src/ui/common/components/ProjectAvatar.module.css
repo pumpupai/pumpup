@@ -1,0 +1,32 @@
+/* A project's button (and the new-project ghost key): one size always; the open project's shows by being pressed, its face sunk
+   into its side. Any other tilts back a little under the pointer and squashes as it's clicked. */
+.avatar {
+  --avatar-shadow: drop-shadow(0 1px 1px rgb(60 40 20 / 0.18));
+  filter: var(--avatar-shadow);
+  overflow: visible;
+  transition:
+    transform 200ms cubic-bezier(0.3, 1.6, 0.5, 1),
+    filter 160ms ease;
+}
+
+/* A project that isn't open: a slight desaturation, no fade; with its slightly lighter colours (`buttonLook` in
+   ProjectAvatar.tsx), it steps back. */
+.avatar[data-dim] {
+  filter: var(--avatar-shadow) saturate(0.8);
+}
+
+.avatar:hover {
+  transform: perspective(120px) rotateX(10deg) rotateY(-6deg);
+}
+
+.avatar:active {
+  transform: perspective(120px) rotateX(10deg) rotateY(-6deg) scale(0.96, 0.92);
+}
+
+.buttonFace {
+  transition: transform 160ms cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.buttonFace[data-pressed] {
+  transform: translateY(4px);
+}

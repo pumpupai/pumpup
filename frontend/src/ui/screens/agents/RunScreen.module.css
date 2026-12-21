@@ -1,0 +1,5 @@
+/* The same `detail` query container as the Inbox pane, so SessionView stacks its rail when the page is narrow. */
+.detail {
+  overflow: hidden;
+  container: detail / inline-size;
+}

@@ -1,0 +1,10 @@
+# Featurebase help center, and the collection each docs folder syncs to.
+help_center: x52qr137qeymk4i4
+collections:
+  get-started: "6445170"
+  build: "4980051"
+  runs: "3264184"
+  connections: "3701273"
+  workspace: "8580268"
+  help: "7596770"
+  reference: "4089097"

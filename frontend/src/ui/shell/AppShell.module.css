@@ -1,0 +1,36 @@
+/* The mock's frame: the sidebar on a warm ground, and the page flush beside it on the paper colour. The
+   sections' own borders (`withBorder`) take the hairline; Mantine sets their colour per scheme, so this
+   matches that selector to win. No prop for the border colour. */
+.root {
+  background-color: var(--pu-ground);
+
+  /* Every scroll area inside inherits this: a muted thumb on a clear track, so a kept gutter takes the surface's own
+     colour rather than the browser's white. No Mantine prop for it. */
+  scrollbar-color: light-dark(rgb(0 0 0 / 22%), rgb(255 255 255 / 22%)) transparent;
+
+  @mixin light {
+    --app-shell-border-color: var(--pu-hairline);
+  }
+
+  @mixin dark {
+    --app-shell-border-color: var(--pu-hairline);
+  }
+}
+
+/* The scrollbar's space is always kept, so a page doesn't shift sideways when it grows long enough to
+   scroll (e.g. switching to a longer tab). No Mantine prop for either. */
+.content {
+  overflow: auto;
+  scrollbar-gutter: stable;
+}
+
+/* A full-height page (`Page fill`) scrolls inside itself, never the shell, so the kept space would be an empty strip
+   between its own scrollbar and the window's edge. */
+.content:has(> [data-page-fill]) {
+  scrollbar-gutter: auto;
+}
+
+/* The app's chrome (rail, pane, phone bars) doesn't select as text when dragged or double-clicked. No Mantine prop. */
+.chrome {
+  user-select: none;
+}

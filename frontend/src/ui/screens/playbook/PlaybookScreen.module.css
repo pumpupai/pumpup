@@ -1,0 +1,21 @@
+/* A form's badge is a link: the pointer, and a shade on hover. Mantine's Badge sets a default cursor and has no
+   prop for either. */
+.badge[href] {
+  cursor: pointer;
+
+  &:hover {
+    background-color: light-dark(var(--mantine-color-gray-2), var(--mantine-color-dark-4));
+  }
+}
+
+/* A card's footer link: dimmed, with a shade and darker text on hover. No Mantine prop for a hover state, and
+   a `c` prop is an inline style the hover can't override, so the colour stays here too. */
+.footer {
+  color: var(--mantine-color-dimmed);
+  transition: background-color 120ms ease;
+
+  &:hover {
+    background-color: light-dark(var(--mantine-color-gray-0), var(--mantine-color-dark-6));
+    color: var(--mantine-color-text);
+  }
+}

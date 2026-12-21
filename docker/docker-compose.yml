@@ -1,0 +1,76 @@
+# Pump Up Open Source — 2-minute Docker Compose stack.
+# Quickstart:
+#   cp pumpup.example.yaml pumpup.yaml   # add your LLM API key
+#   docker compose up -d
+#   open http://localhost:8080           # login: admin@pumpup.local / password
+services:
+  mongo:
+    image: mongo:8
+    command: ["--replSet", "rs0", "--bind_ip_all"]
+    volumes:
+      - pumpup-mongo:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+      start_period: 5s
+
+  mongo-init:
+    image: mongo:8
+    restart: "no"
+    depends_on:
+      mongo:
+        condition: service_healthy
+    entrypoint:
+      - mongosh
+      - mongodb://mongo:27017
+      - --quiet
+      - --eval
+      - >-
+        try { rs.status(); }
+        catch (e) { rs.initiate({ _id: "rs0", members: [{ _id: 0, host: "mongo:27017" }] }); }
+        for (let i = 0; i < 60; i++) {
+          if (db.hello().isWritablePrimary) quit(0);
+          sleep(500);
+        }
+        quit(1);
+
+  pumpup:
+    image: ${PUMPUP_IMAGE:-pumpupai/pumpup:latest}
+    mem_limit: 2g
+    # Runs as root in the demo stack so named volumes and /var/run/docker.sock work out of the box.
+    # For production, drop to `user: "1000:1000"` with `group_add: ["${DOCKER_GID}"]` and chowned host dirs.
+    user: "0:0"
+    depends_on:
+      mongo-init:
+        condition: service_completed_successfully
+    ports:
+      - "8080:8080"
+      # Sandbox RPC connector reached by sibling sandbox containers via host.docker.internal:8090.
+      - "8090:8090"
+    environment:
+      SPRING_CONFIG_ADDITIONAL_LOCATION: file:/config/pumpup.yaml,file:/config/users.yaml
+      PUMPUP_SANDBOX_IMAGE: ${PUMPUP_SANDBOX_IMAGE:-pumpupai/pumpup-sandbox:latest}
+    volumes:
+      - ./pumpup.yaml:/config/pumpup.yaml:ro
+      - ./users.yaml:/config/users.yaml:ro
+      - /var/run/docker.sock:/var/run/docker.sock
+      - pumpup-uploads:/var/app/uploads
+      - pumpup-data:/var/app/data
+      - pumpup-cache:/var/app/cache
+      # Same path inside the container and on the host so sibling sandbox bind-mounts resolve cleanly.
+      - /tmp/pumpup-work:/tmp/pumpup-work
+      - /tmp/pumpup-scratch:/tmp/pumpup-scratch
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/actuator/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 20s
+
+volumes:
+  pumpup-mongo:
+  pumpup-uploads:
+  pumpup-data:
+  pumpup-cache:

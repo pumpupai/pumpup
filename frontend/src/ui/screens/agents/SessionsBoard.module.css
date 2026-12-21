@@ -1,0 +1,20 @@
+/* Board scrolls horizontally when the columns overflow; flex/gap/padding live on the Flex props. */
+.board {
+  overflow-x: auto;
+}
+
+/* The mock's column — a recessed warm track with a hairline edge (darker than the card in both
+   schemes), so the cards read as the raised element. Shade tokens aren't scheme-adaptive, so this stays
+   CSS. Square on top so the step-coloured rule reads as a straight cap; rounded below. */
+.column {
+  background-color: light-dark(var(--mantine-color-paper-2), var(--mantine-color-dark-8));
+  border: rem(1px) solid light-dark(var(--mantine-color-paper-5), var(--mantine-color-dark-5));
+  border-top: 0;
+  border-radius: 0 0 var(--mantine-radius-sm) var(--mantine-radius-sm);
+}
+
+/* The column an Agents page step tag linked to (`?step=`): a faint ring inside its edge (so the board's scroll
+   doesn't clip it), a touch darker than the column's own hairline. */
+.column[data-focused] {
+  box-shadow: inset 0 0 0 rem(1px) light-dark(var(--mantine-color-paper-6), var(--mantine-color-dark-3));
+}
