@@ -3,7 +3,7 @@ import type { PublicConfig } from "@/platform/types";
 declare const __APP_TARGET__: "cloud" | "ce";
 
 const FALLBACK_CONFIG: PublicConfig = {
-  target: __APP_TARGET__ === "ce" ? "oss" : "cloud",
+  target: __APP_TARGET__,
   features:
     __APP_TARGET__ === "ce"
       ? { billing: false, notifications: false, push: false }

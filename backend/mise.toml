@@ -1,6 +1,6 @@
 [tasks.build]
 description = "Compile the backend"
-run = "mvn -Dmaven.test.skip=true -pl oss -am compile"
+run = "mvn -Dmaven.test.skip=true -pl ce -am compile"
 
 [tasks.templates]
 description = "Regenerate and compile the JTE templates (prompts and web pages)"
@@ -22,34 +22,34 @@ run = [
 [tasks.test]
 description = "Run the backend tests against the slot-scoped Mongo test DB"
 env.SPRING_PROFILES_ACTIVE = "test"
-run = "mvn test -pl oss -am"
+run = "mvn test -pl ce -am"
 
 [tasks.build-image]
-description = "Build the container image: pumpup-oss:local, or --push-digest to Docker Hub (pumpupai/pumpup)"
+description = "Build the container image: pumpup-ce:local, or --push-digest to Docker Hub (pumpupai/pumpup)"
 raw = true
 usage = '''
   flag "--push-digest" help="Push arch digest to Docker Hub and write /tmp/digests/<sha256>"
   flag "--platform <platform>" help="Target platform (e.g. linux/amd64, linux/arm64)"
 '''
 run = """
-mvn -Dmaven.test.skip=true -pl oss -am package
+mvn -Dmaven.test.skip=true -pl ce -am package
 docker buildx build --progress=plain \
   {% if usage.push_digest %}--platform {{usage.platform}} --provenance=false \
-  {% if env.ACTIONS_CACHE_URL is defined %}--cache-from type=gha,scope=oss-app-{{usage.platform | replace(from='/', to='-')}} --cache-to type=gha,mode=min,scope=oss-app-{{usage.platform | replace(from='/', to='-')}} {% endif %}\
+  {% if env.ACTIONS_CACHE_URL is defined %}--cache-from type=gha,scope=ce-app-{{usage.platform | replace(from='/', to='-')}} --cache-to type=gha,mode=min,scope=ce-app-{{usage.platform | replace(from='/', to='-')}} {% endif %}\
   --output type=image,name=pumpupai/pumpup,push-by-digest=true,name-canonical=true,push=true \
-  --metadata-file oss/target/oss-build.json \
-  {% else %}--load -t pumpup-oss:local {% endif %}\
+  --metadata-file ce/target/ce-build.json \
+  {% else %}--load -t pumpup-ce:local {% endif %}\
   -f ../docker/app.Dockerfile \
-  --build-arg JAR_PATH="backend-oss-{{vars.APP_VERSION}}.jar" \
+  --build-arg JAR_PATH="backend-ce-{{vars.APP_VERSION}}.jar" \
   --build-arg AOT_PROFILE="aot" \
   --build-arg DEFAULT_JAVA_TOOL_OPTIONS="-Dpu.cache.dir=/var/app/cache" \
-  --build-arg OCI_TITLE="pumpup-oss" \
+  --build-arg OCI_TITLE="pumpup-ce" \
   --build-arg OCI_SOURCE="https://github.com/pumpupai/pumpup" \
   --build-arg OCI_REVISION="$(git rev-parse HEAD)" \
   --build-arg OCI_VERSION="{{vars.APP_VERSION}}+{{vars.BUILD_NUMBER}}" \
   --build-arg OCI_CREATED="$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
-  oss/target
-{% if usage.push_digest %}mkdir -p /tmp/digests && touch "/tmp/digests/$(jq -re '."containerimage.digest" | sub("^sha256:"; "")' oss/target/oss-build.json)"{% endif %}
+  ce/target
+{% if usage.push_digest %}mkdir -p /tmp/digests && touch "/tmp/digests/$(jq -re '."containerimage.digest" | sub("^sha256:"; "")' ce/target/ce-build.json)"{% endif %}
 """
 
 # Invoke the Seeder admin MBean on the *running* dev server over the loopback JMX port. (jmxterm's
@@ -141,7 +141,7 @@ run = "mvn test -pl cloud -am"
 
 # CI runs this: one Maven run, so the core tests run once. It needs the same dev files as cloud:test.
 [tasks."test:all"]
-description = "Run every backend suite (common, core, oss, cloud-common, cloud) in one Maven run"
+description = "Run every backend suite (common, core, ce, cloud-common, cloud) in one Maven run"
 env.SPRING_PROFILES_ACTIVE = "test,local"
 env.GOOGLE_APPLICATION_CREDENTIALS = "{{config_root}}/cloud/src/main/resources/local-dev-service-account.json"
 run = "mvn test"

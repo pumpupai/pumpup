@@ -1,4 +1,4 @@
-# Pump Up Open Source users.
+# Pump Up Community Edition users.
 # Mounted into the container at /config/users.yaml. Restart `pumpup` after editing.
 # At least one user must have role: ADMIN.
 #

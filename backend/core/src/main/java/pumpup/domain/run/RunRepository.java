@@ -34,7 +34,7 @@ public interface RunRepository extends PUMongoRepository<Run, ObjectId> {
   @Query("{'agentId': ?0, 'origin.idempotencyKey': ?1}")
   Optional<Run> findByAgentIdAndOriginIdempotencyKey(ObjectId agentId, String idempotencyKey);
 
-  /// Runs created at or after `since` — cross-tenant when called with no principal (OSS telemetry).
+  /// Runs created at or after `since` — cross-tenant when called with no principal (CE telemetry).
   @Query(value = "{'_audit.createdAt': {$gte: ?0}}", count = true)
   long countCreatedSince(Instant since);
 }

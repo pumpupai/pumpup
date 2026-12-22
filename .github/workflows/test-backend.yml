@@ -52,7 +52,7 @@ jobs:
           mongodb-version: 8-noble
           mongodb-replica-set: rs0
           mongodb-extra-env: GLIBC_TUNABLES=glibc.pthread.rseq=1
-      # A pull request from a fork gets no secrets: it runs the common, core and oss tests only.
+      # A pull request from a fork gets no secrets: it runs the common, core and ce tests only.
       - name: Run backend tests (no cloud app)
         if: github.event.pull_request.head.repo.fork == true
         run: mise run //backend:test

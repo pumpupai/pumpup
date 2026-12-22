@@ -10,8 +10,8 @@ Pump Up is an AI SaaS providing a human-in-the-loop control panel for ops teams 
 
 ## Layout
 
-- `backend` — Spring Boot 4 / Java 27, one Maven reactor: `common`, `core` (the engine), `oss` (the open source app), `cloud` (the cloud app: GCP, Clerk, Knock, PostHog, K8s sandbox), `cloud-common` (code shared by `cloud` and the Control Plane)
-- `frontend` — React SPA (Mantine, Vite), open source and cloud targets
+- `backend` — Spring Boot 4 / Java 27, one Maven reactor: `common`, `core` (the engine), `ce` (the community edition app), `cloud` (the cloud app: GCP, Clerk, Knock, PostHog, K8s sandbox), `cloud-common` (code shared by `cloud` and the Control Plane)
+- `frontend` — React SPA (Mantine, Vite), community edition and cloud targets
 - `docs` — help center pages and changelog entries as markdown, moving to Mintlify (help.pumpup.com); see its `README.md`
 - `pylib` — the `pumpup` Python library that agents use in the sandbox (`pumpup.report` first); installed into the sandbox image
 - `tech-docs`, `docker`, `skills`, `.claude` and `.agents` (skills, agents and rules)
@@ -33,9 +33,9 @@ Subsystem current-state records live in `tech-docs/current/` (RPC framework spec
 
 **Run everything through mise tasks** — they inject the per-worktree slot env (`PU_SLOT` → ports + Mongo DBs), which a bare `mvn`/`aubr` misses.
 
-- `mise run //:dev:server` — the open source backend with hot reload (`//:dev:cloud` is the cloud backend; it needs a `local.env`)
+- `mise run //:dev:server` — the community edition backend with hot reload (`//:dev:cloud` is the cloud backend; it needs a `local.env`)
 - `mise run //:dev:client` — vite dev server
-- `mise run //backend:test` — backend suite (`common`, `core`, `oss`), isolated per-worktree DB; `//backend:cloud:test` is `common`, `core`, `cloud`
+- `mise run //backend:test` — backend suite (`common`, `core`, `ce`), isolated per-worktree DB; `//backend:cloud:test` is `common`, `core`, `cloud`
 
 Redirect to `logs/server.log` / `logs/client.log` when you start one. I'll tell you if they're already running in separate shells.
 

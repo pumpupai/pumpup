@@ -20,11 +20,11 @@ The SPA shell chain is last and exists for the security headers: HSTS, `nosniff`
 - **Identity comes from our database, cached.** `AuthService.findCreateAuthUser` returns an `AuthUser` (ids, timezone, locale) from a Caffeine cache keyed by Clerk user id (30 minutes). A miss finds or creates the user and singleton `Tenant` (held in `TenantStore`, volatile-cached in memory and refreshed in place on `save()`). The entry is evicted on user delete and settings change.
 - A bad or stale token (missing claim, `azp` not an app domain, inactive session) is a 401, not a 500. On `k8s`, `SpaUserHandler` also rejects tokens whose `o.id` does not match `app.control-plane.clerk-org-id` (`known-issues.md`). Stateless JWT validation uses `ClerkJwtSupport` (`backend/common`) against Clerk's JWKS (`spring.security.oauth2.resourceserver.jwt`).
 
-## OSS — `users.yaml` password auth
+## CE — `users.yaml` password auth
 
-- **Users file**: `OssUsersProps` binds top-level `users:` from `users.yaml` (loaded via `SPRING_CONFIG_ADDITIONAL_LOCATION`), validated at boot for non-empty users, unique case-insensitive emails, and at least one `ADMIN`. `OssUsersStore` indexes users by email and supplies `FileOrgDirectory`.
-- **Self-issued HS256 JWTs**: `POST /public/auth/login` (`PasswordAuthController`, `Cache-Control: no-store`) checks bcrypt hashes and returns a JWT signed by `OssJwtService` using a persisted 256-bit HMAC key at `<app.core.data-path>/jwt.key`.
-- **Shared SPA chain**: `PasswordAuthConfigurer` supplies `SpaAuthConfigurer` (`OssJwtService.jwtDecoder()` + `PasswordUserHandler`) to `AuthConfig`, building the same `SpaUserPrincipal` (`infra.auth`). The OSS SPA (`PasswordAuthService` + `OssLoginScreen`) stores the JWT in `localStorage` and reloads to login on `401`.
+- **Users file**: `CeUsersProps` binds top-level `users:` from `users.yaml` (loaded via `SPRING_CONFIG_ADDITIONAL_LOCATION`), validated at boot for non-empty users, unique case-insensitive emails, and at least one `ADMIN`. `CeUsersStore` indexes users by email and supplies `FileOrgDirectory`.
+- **Self-issued HS256 JWTs**: `POST /public/auth/login` (`PasswordAuthController`, `Cache-Control: no-store`) checks bcrypt hashes and returns a JWT signed by `CeJwtService` using a persisted 256-bit HMAC key at `<app.core.data-path>/jwt.key`.
+- **Shared SPA chain**: `PasswordAuthConfigurer` supplies `SpaAuthConfigurer` (`CeJwtService.jwtDecoder()` + `PasswordUserHandler`) to `AuthConfig`, building the same `SpaUserPrincipal` (`infra.auth`). The CE SPA (`PasswordAuthService` + `CeLoginScreen`) stores the JWT in `localStorage` and reloads to login on `401`.
 
 ## Roles and permissions
 

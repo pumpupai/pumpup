@@ -6,7 +6,7 @@ import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.oauth2.jwt.JwtDecoder;
 
 /// Supplies the SPA JWT decoder and principal converter (an external auth provider, or `users.yaml` password auth
-/// in OSS).
+/// in CE).
 public interface SpaAuthConfigurer {
 
   /// Decoder that verifies SPA session JWTs.

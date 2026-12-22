@@ -78,14 +78,14 @@ printf 'slot=%s\n  BE PORT=%s  Vite=%s  proxy->%s  JMX=%s  sandbox RPC=%s\n  PU_
 # Tasks - Building
 
 [tasks.build]
-description = "Build FE + BE and the local Docker image (pumpup-oss:local)"
+description = "Build FE + BE and the local Docker image (pumpup-ce:local)"
 run = [
   ## Compile the backend reactor (runs jrpc-codegen APT for frontend/src/rpc/generated/).
-  'mvn -f backend/pom.xml clean compile -pl oss -am -Dmaven.test.skip=true',
+  'mvn -f backend/pom.xml clean compile -pl ce -am -Dmaven.test.skip=true',
   ## FE build (tsc + vite), outputs frontend/dist/.
-  { task = "//frontend:build:oss" },
-  ## Bake the FE bundle into backend/oss/target/classes/static directly.
-  'rm -rf backend/oss/target/classes/static && mkdir -p backend/oss/target/classes/static && cp -r frontend/dist/. backend/oss/target/classes/static/',
+  { task = "//frontend:build:ce" },
+  ## Bake the FE bundle into backend/ce/target/classes/static directly.
+  'rm -rf backend/ce/target/classes/static && mkdir -p backend/ce/target/classes/static && cp -r frontend/dist/. backend/ce/target/classes/static/',
   { task = "//backend:build-image" },
 ]
 
@@ -117,7 +117,7 @@ dir = "{{config_root}}/backend"
 run = [
   "lsof -ti tcp:$PORT | xargs kill 2>/dev/null || true",
   # -Pdev-server: heap cap + loopback JMX on $PU_JMX_PORT. Flags live in the pom profile.
-  "mvn -pl oss -am spring-boot:run -Dmaven.test.skip=true -Dspring-boot.run.skip=true -Pdev-server",
+  "mvn -pl ce -am spring-boot:run -Dmaven.test.skip=true -Dspring-boot.run.skip=true -Pdev-server",
 ]
 
 [tasks."dev:server".env]
@@ -126,7 +126,7 @@ MAVEN_OPTS = "-Xmx1g"
 SPRING_CONFIG_ADDITIONAL_LOCATION = "file:{{config_root}}/docker/users.yaml"
 APP_CORE_APP_DOMAINS = "{{ env.APP_DOMAINS }}"
 APP_CORE_BACKEND_DOMAIN = "{{ env.BACKEND_DOMAIN }}"
-APP_OSS_TELEMETRY_ENABLED = "false"
+APP_CE_TELEMETRY_ENABLED = "false"
 
 [tasks."dev:cloud"]
 description = "Cloud backend dev (Spring Boot + DevTools). Foreground."

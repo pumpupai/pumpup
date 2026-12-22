@@ -58,11 +58,11 @@ jobs:
         env:
           MAVEN_ARGS: "--batch-mode --no-transfer-progress --errors --fail-at-end --show-version"
         run: |
-          mvn -f backend/pom.xml clean compile -pl oss -am -Dmaven.test.skip=true
-          mise run //frontend:build:oss
-          rm -rf backend/oss/target/classes/static
-          mkdir -p backend/oss/target/classes/static
-          cp -r frontend/dist/. backend/oss/target/classes/static/
+          mvn -f backend/pom.xml clean compile -pl ce -am -Dmaven.test.skip=true
+          mise run //frontend:build:ce
+          rm -rf backend/ce/target/classes/static
+          mkdir -p backend/ce/target/classes/static
+          cp -r frontend/dist/. backend/ce/target/classes/static/
 
       - name: Build and push arch digest
         env:

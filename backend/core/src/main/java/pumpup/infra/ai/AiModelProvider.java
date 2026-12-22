@@ -5,7 +5,7 @@ import module java.base;
 import org.springframework.ai.chat.prompt.ChatOptions;
 import org.springframework.ai.tool.ToolCallback;
 
-/// Provider-specific LLM configuration seam (Vertex Gemini in cloud, BYO-LLM in OSS).
+/// Provider-specific LLM configuration seam (Vertex Gemini in cloud, BYO-LLM in CE).
 public interface AiModelProvider {
 
   /// Metadata key carrying a model's abnormal finish reason message on the reply.

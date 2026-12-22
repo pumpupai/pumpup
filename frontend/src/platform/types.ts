@@ -3,7 +3,7 @@ import type { Observable } from "react-obsidian";
 import type { Rpc } from "@/graphs/ApplicationGraph";
 import type { Info, ProjectDetail } from "@/rpc/types";
 
-/// Shared platform contracts implemented by `src/platform/cloud/*` and `src/platform/oss/*`.
+/// Shared platform contracts implemented by `src/platform/cloud/*` and `src/platform/ce/*`.
 
 export type PublicFeatures = {
   billing: boolean;
@@ -12,7 +12,7 @@ export type PublicFeatures = {
 };
 
 export type PublicConfig = {
-  target: "cloud" | "oss";
+  target: "cloud" | "ce";
   features: PublicFeatures;
 };
 

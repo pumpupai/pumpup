@@ -2,7 +2,7 @@ package pumpup.external;
 
 import module java.base;
 
-/// Public-form bot protection seam (Cloudflare Turnstile in cloud, no-op/optional in OSS).
+/// Public-form bot protection seam (Cloudflare Turnstile in cloud, no-op/optional in CE).
 public interface BotProtectionService {
 
   /// Verification verdict for a submitted widget token.

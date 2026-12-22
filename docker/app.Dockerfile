@@ -1,4 +1,4 @@
-# Shared multi-stage Dockerfile for Pump Up JVM services (backend/oss, backend/cloud).
+# Shared multi-stage Dockerfile for Pump Up JVM services (backend/ce, backend/cloud).
 # Build context: the module's target/ directory (filtered by app.Dockerfile.dockerignore); JAR_PATH is the jar's file name.
 
 FROM bellsoft/liberica-runtime-container:jdk-all-27-slim-stream-glibc AS builder

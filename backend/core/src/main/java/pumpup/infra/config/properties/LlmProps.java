@@ -13,7 +13,7 @@ import org.springframework.validation.annotation.Validated;
 /// @param provider Active LLM provider (`VERTEX` in cloud; `OPENAI`, `OPENAI_CHAT`, or `GEMINI` for BYO-LLM).
 /// @param apiKey Provider API key (optional for local Ollama or Vertex ADC).
 /// @param baseUrl OpenAI-compatible API base URL (OpenAI, DeepSeek, OpenRouter, Ollama).
-/// @param model Default model id; OSS derives `app.agent.model`, `app.assistant.model`, and `summaryModel` from it.
+/// @param model Default model id; CE derives `app.agent.model`, `app.assistant.model`, and `summaryModel` from it.
 /// @param summaryModel Lightweight model id for structured output, summaries, compaction, and `WebFetch`.
 @Validated
 @ConfigurationProperties(prefix = "app.llm")

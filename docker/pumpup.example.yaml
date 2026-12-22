@@ -1,4 +1,4 @@
-# Pump Up Open Source configuration.
+# Pump Up Community Edition configuration.
 # Copy to `pumpup.yaml`, add your LLM API key, and run `docker compose up -d`.
 # Secrets can be written inline or injected via Spring placeholders like `${OPENAI_API_KEY}`.
 
@@ -64,7 +64,7 @@ app:
     model: "${app.llm.model}"
     # Optional: Brave Search API key to enable the WebSearch tool. Leave blank to disable.
     brave-api-key: ""
-    # claude.ai domain safety check on WebFetch; disabled by default in OSS.
+    # claude.ai domain safety check on WebFetch; disabled by default in CE.
     web-fetch-safety-check: false
     sandbox:
       image: "${PUMPUP_SANDBOX_IMAGE:pumpupai/pumpup-sandbox:latest}"
@@ -78,7 +78,7 @@ app:
     # Defaults to app.llm.model; set separately to use a stronger model for the project assistant.
     model: "${app.llm.model}"
 
-  oss:
+  ce:
     storage:
       path: "/var/app/uploads"
     auth:

@@ -1,4 +1,4 @@
-# Automatic HTTPS reverse proxy for Pump Up Open Source.
+# Automatic HTTPS reverse proxy for Pump Up Community Edition.
 # Set PUMPUP_DOMAIN (e.g. pumpup.example.com) when starting with docker-compose.caddy.yml.
 {$PUMPUP_DOMAIN} {
 	reverse_proxy pumpup:8080 {

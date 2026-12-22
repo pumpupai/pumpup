@@ -1,4 +1,4 @@
-# Pump Up Open Source — 2-minute Docker Compose stack.
+# Pump Up Community Edition — 2-minute Docker Compose stack.
 # Quickstart:
 #   cp pumpup.example.yaml pumpup.yaml   # add your LLM API key
 #   docker compose up -d

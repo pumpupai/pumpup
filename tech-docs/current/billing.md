@@ -10,7 +10,7 @@ Usage billing on credits. A monthly plan buys a block of credits, and agent LLM 
 
 - `Plan` (`FREE` / `PRO` / `MAX`), `Feature`, `Role`, and `PlanProps` live in `backend/common`.
 - `BillingOperations` (`backend/core`) is the platform seam (`assertCanStartRun`, `recordTurn`, `getStatus`). Its inner `BillingOperations.BillingStatus` record is also the `billing.status` RPC wire type.
-- `NoOpBillingOperations` (`backend/oss`) allows all runs, drops turns, and returns `FREE` with `portalUrl = null`.
+- `NoOpBillingOperations` (`backend/ce`) allows all runs, drops turns, and returns `FREE` with `portalUrl = null`.
 
 ## Cloud proxy (`backend/cloud`)
 

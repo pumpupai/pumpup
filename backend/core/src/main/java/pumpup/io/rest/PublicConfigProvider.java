@@ -10,7 +10,7 @@ public interface PublicConfigProvider {
 
   /// Runtime config payload read by the SPA at boot.
   ///
-  /// @param target `"cloud"` or `"oss"`
+  /// @param target `"cloud"` or `"ce"`
   /// @param features feature flags for optional integrations
   record PublicConfig(String target, Features features) {
   }

@@ -21,15 +21,15 @@ description = "Build production bundle"
 depends = ["clean", "install"]
 run = "aubr build"
 
-[tasks."build:oss"]
-description = "Build Open Source production bundle"
+[tasks."build:ce"]
+description = "Build Community Edition production bundle"
 depends = ["clean", "install"]
-run = "aubr build:oss"
+run = "aubr build:ce"
 
-[tasks."validate:oss"]
-description = "Typecheck, test, and build Open Source bundle"
+[tasks."validate:ce"]
+description = "Typecheck, test, and build Community Edition bundle"
 depends = ["install"]
-run = "aubr validate:oss"
+run = "aubr validate:ce"
 
 [tasks.check]
 description = "Lint & typecheck"

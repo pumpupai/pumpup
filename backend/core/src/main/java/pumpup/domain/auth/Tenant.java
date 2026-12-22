@@ -21,7 +21,7 @@ import static pumpup.common.Utils.toNonNull;
 /// via `extId`. Not a [pumpup.domain.common.PUDocument] — Tenant *is* the tenant.
 /// Indexes: see _0001 migration.
 ///
-/// @param extId External org id (the auth provider's org id, `"default"` in OSS).
+/// @param extId External org id (the auth provider's org id, `"default"` in CE).
 @With
 @Document
 public record Tenant(

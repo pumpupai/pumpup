@@ -36,4 +36,4 @@ jobs:
       - name: Run frontend tests
         run: mise run //frontend:test
       - name: Typecheck and build
-        run: mise run //frontend:build:oss
+        run: mise run //frontend:build:ce

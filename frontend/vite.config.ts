@@ -19,12 +19,12 @@ function hashSrcTree(): string {
 }
 
 export default defineConfig(({ command }) => {
-  const target = process.env.VITE_TARGET === "oss" ? "oss" : "cloud";
+  const target = process.env.VITE_TARGET === "ce" ? "ce" : "cloud";
   const isCloud = target === "cloud";
   const buildHash = command === "build" ? hashSrcTree() : "dev";
   const appVersion = pkg.version;
   /// clerk-js loads from Clerk's CDN pinned to the installed version, so an `aube` upgrade moves both.
-  /// Skipped on OSS builds so the OSS bundle does not require `@clerk/clerk-js` in node_modules.
+  /// Skipped on CE builds so the CE bundle does not require `@clerk/clerk-js` in node_modules.
   const clerkJsVersion = isCloud
     ? JSON.parse(fs.readFileSync("node_modules/@clerk/clerk-js/package.json", "utf-8")).version
     : "";

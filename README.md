@@ -1,6 +1,6 @@
 <div align="center">
 
-# Pump Up Open Source
+# Pump Up Community Edition
 
 **The operations workspace for AI-native teams.**
 
@@ -16,7 +16,7 @@ Pump Up runs repeatable business processes with an AI agent and keeps a person i
 
 ## Quickstart (Docker Compose)
 
-Start Pump Up Open Source locally in two minutes with MongoDB 8 included:
+Start Pump Up Community Edition locally in two minutes with MongoDB 8 included:
 
 ```bash
 cd docker
@@ -35,7 +35,7 @@ You need [mise](https://mise.jdx.dev), Docker and a local MongoDB 8 replica set.
 
 ```bash
 mise install
-mise run //:build              # frontend, backend and the local image pumpup-oss:local
+mise run //:build              # frontend, backend and the local image pumpup-ce:local
 echo 'APP_LLM_API_KEY=...' > local.env   # your LLM key (OpenAI by default); gitignored, read by dev:server
 mise run //:dev:server         # backend with hot reload
 mise run //:dev:client         # Vite dev server

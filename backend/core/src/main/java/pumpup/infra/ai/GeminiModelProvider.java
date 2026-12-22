@@ -10,7 +10,7 @@ import org.springframework.ai.google.genai.GoogleGenAiChatOptions.ToolChoice.Mod
 import org.springframework.ai.google.genai.common.GoogleGenAiThinkingLevel;
 import org.springframework.ai.tool.ToolCallback;
 
-/// Shared Gemini [AiModelProvider] for Vertex AI (cloud) and Google AI Developer API (OSS).
+/// Shared Gemini [AiModelProvider] for Vertex AI (cloud) and Google AI Developer API (CE).
 ///
 /// @param summaryModel Lightweight model id for summaries, compaction, `WebFetch`, and structured defaults.
 public record GeminiModelProvider(String summaryModel) implements AiModelProvider {

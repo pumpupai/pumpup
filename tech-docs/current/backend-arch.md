@@ -6,15 +6,15 @@ A Spring Boot 4 / Java 27 monolith split across Maven modules under `backend/`. 
 
 - `backend/common` — shared library (`com.pumpup:backend-common`) consumed by `backend/core`, `backend/cloud`, and the Control Plane (`WebhookHelpers`, `Exceptions`, `Utils`, `Plan`/`Feature`/`Role`, `PlanProps`, `ClerkJwtSupport`).
 - `backend/core` — shared domain, core, IO, and platform interfaces (zero cloud SDKs). Owns the core integration test suite (`CoreTestConfig`, `InMemoryObjectStore`).
-- `backend/oss` — open-source runnable app (`LocalObjectStore`, `users.yaml` password auth, BYO-LLM, SMTP/Slack notifications).
+- `backend/ce` — community edition runnable app (`LocalObjectStore`, `users.yaml` password auth, BYO-LLM, SMTP/Slack notifications).
 - `backend/cloud-common` (`com.pumpup:backend-cloud-common`) — HTTP contract (`ControlPlaneApi`, `ControlPlaneTypes`, `ControlPlaneClientFactory`) shared between tenant pods and the private Control Plane. Uses Spring `@HttpExchange` over `/internal/tenant/{entitlements,admins,usage/turns,auth/verify-api-key}` with per-tenant `Authorization: Bearer` tokens, `X-Request-Id`, single-event sync calls, and additive rollouts (no URL versioning).
 - `backend/cloud` (`com.pumpup:backend-cloud`) — thin hosted-cloud runnable app (GCP, Clerk JWT validation, Knock, PostHog, and Control Plane proxy adapters; no direct Stripe, Metronome, or Clerk Admin SDKs).
 - The Control Plane (private repo) — standalone service and customer billing portal. Implements `ControlPlaneApi` and owns Stripe, Metronome, Clerk admin, and billing portal SSR.
 
 ## Config and profiles
 
-- Each build loads two files: core `application.yml` (defaults for every build, plus the shared `test` and `aot` sections), then its own `environments.yml` (cloud, OSS, or core's tests), whose values win.
-- Profiles: `local` (dev server, cloud tests), `cloud` (deployed tenant pod), `test` (added by test runs), `aot` (image-build training run). The OSS build uses no profile.
+- Each build loads two files: core `application.yml` (defaults for every build, plus the shared `test` and `aot` sections), then its own `environments.yml` (cloud, CE, or core's tests), whose values win.
+- Profiles: `local` (dev server, cloud tests), `cloud` (deployed tenant pod), `test` (added by test runs), `aot` (image-build training run). The CE build uses no profile.
 
 ## Packages
 

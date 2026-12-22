@@ -32,8 +32,8 @@ Same Backend run config the user sees in the IDE gutter, structured error output
 
 ### Fallback: mise / mvn
 
-- `mise run //:dev:server` — open source app dev server with DevTools (foreground; redirect to `logs/server.log` at the call site); `mise run //:dev:cloud` — the cloud app (needs the gitignored dev files in `cloud/src/main/resources`)
-- `mise run //backend:test` — `common`, `core` and `oss` suites on this checkout's slot DB (`PU_SLOT`); `mise run //backend:cloud:test` — `common`, `core` and `cloud`; `mise run //backend:test:all` — all five modules in one Maven run (CI uses it)
+- `mise run //:dev:server` — community edition app dev server with DevTools (foreground; redirect to `logs/server.log` at the call site); `mise run //:dev:cloud` — the cloud app (needs the gitignored dev files in `cloud/src/main/resources`)
+- `mise run //backend:test` — `common`, `core` and `ce` suites on this checkout's slot DB (`PU_SLOT`); `mise run //backend:cloud:test` — `common`, `core` and `cloud`; `mise run //backend:test:all` — all five modules in one Maven run (CI uses it)
 - `mise run //backend:build` (fat jar) · `//backend:build-image [--push]` (`docker buildx`, `--push` is CD path) · `//backend:seed [-- org_xxx [true]]` (dev fixtures via the Seeder admin MBean — dev server must be running; pick the tenant by Clerk org id when there are several) · `//backend:clean` (drops the dev `pumpup` DB via mongosh, clears app state, `mvn clean`)
 - **Backend is a single Maven module** — `mvn ... -pl backend -am` is correct and must run **from the repo root**; from `backend/` it errors `Could not find the selected project in the reactor`
 

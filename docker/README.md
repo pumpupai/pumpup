@@ -1,6 +1,6 @@
-# Running Pump Up Open Source
+# Running Pump Up Community Edition
 
-Pump Up Open Source is licensed under the [Business Source License 1.1](../LICENSE). It ships as a single Docker Compose stack: the Pump Up server (with the SPA baked in) and MongoDB 8 (`rs0`).
+Pump Up Community Edition is licensed under the [Business Source License 1.1](../LICENSE). It ships as a single Docker Compose stack: the Pump Up server (with the SPA baked in) and MongoDB 8 (`rs0`).
 
 ## 2-Minute Quickstart
 
@@ -21,7 +21,7 @@ Pump Up Open Source is licensed under the [Business Source License 1.1](../LICEN
    ```bash
    docker compose up -d
    ```
-   This pulls `pumpupai/pumpup:latest` and `pumpupai/pumpup-sandbox:latest` from Docker Hub (`linux/amd64` and `linux/arm64`). To run locally built images instead, build them (`mise run //:build && mise run //:build-local-sandbox`) and run `PUMPUP_IMAGE=pumpup-oss:local PUMPUP_SANDBOX_IMAGE=pumpup-sandbox:local docker compose up -d`.
+   This pulls `pumpupai/pumpup:latest` and `pumpupai/pumpup-sandbox:latest` from Docker Hub (`linux/amd64` and `linux/arm64`). To run locally built images instead, build them (`mise run //:build && mise run //:build-local-sandbox`) and run `PUMPUP_IMAGE=pumpup-ce:local PUMPUP_SANDBOX_IMAGE=pumpup-sandbox:local docker compose up -d`.
 
 3. **Sign in**:
    Open <http://localhost:8080> and sign in with the demo account in `docker/users.yaml`:
@@ -96,8 +96,8 @@ The `pumpup` server container itself stays on `runc`; only ephemeral agent sandb
 
 ## Anonymous Telemetry
 
-Pump Up Open Source sends one anonymous heartbeat on startup and once every 24 hours to `https://numbers.pumpup.com/capture/`. Each instance generates a random UUID stored at `${app.core.data-path}/instance-id`.
+Pump Up Community Edition sends one anonymous heartbeat on startup and once every 24 hours to `https://numbers.pumpup.com/capture/`. Each instance generates a random UUID stored at `${app.core.data-path}/instance-id`.
 
 **Data sent**: Pump Up version, OS/architecture, configured LLM provider (`openai`/`openai_chat`/`gemini`), and aggregate counts (`users`, `active_users_24h`, `projects`, `agents`, `runs`, `runs_24h`, `forms`, `tables`). No emails, names, domains, prompts, or secrets are sent.
 
-To opt out, set `app.oss.telemetry.enabled: false` in `docker/pumpup.yaml`.
+To opt out, set `app.ce.telemetry.enabled: false` in `docker/pumpup.yaml`.

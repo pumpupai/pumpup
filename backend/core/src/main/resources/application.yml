@@ -55,7 +55,7 @@ app:
     brave-api-key: ${BRAVE_API_KEY:}   # WebSearch tool; Cloud envs resolve it from Secret Manager.
     # Empty default on purpose: the binder ignores unresolvable placeholders, so an unset var would bind the
     # literal `${BRAVE_API_KEY}` and sail through @NotBlank. Blank makes AgentProps validation fail at startup.
-    web-fetch-safety-check: true   # claude.ai domain check on WebFetch; disabled in OSS (its environments.yml)
+    web-fetch-safety-check: true   # claude.ai domain check on WebFetch; disabled in CE (its environments.yml)
     workspace-ttl: P3D   # finished runs keep their workspace dir this long past the last change
     sandbox:
       # The Bash tool's one-shot container — see pumpup.core.agent.sandbox.DockerRunExecBackend. Build locally with
@@ -299,7 +299,7 @@ spring:
   config:
     import:
       # - "sm@"
-      # the build's own config (cloud, OSS, or core's tests); its values win over these defaults
+      # the build's own config (cloud, CE, or core's tests); its values win over these defaults
       - classpath:environments.yml
       # ./config/* in cwd is also used
   application:
