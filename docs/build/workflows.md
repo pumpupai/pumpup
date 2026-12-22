@@ -23,7 +23,7 @@ A step can have its own instructions and a checklist. The agent marks items as i
 2. Hover over a step to see its checklist. Select the step to open that column on the **Progress** board.
 3. To see the full workflow, return to the card and select **Full instructions and runs** > **Instructions**. Under **Workflow**, check who owns each step, what to do, and which steps can follow it.
 
-![HackerNews Scout agent card with its schedule, workflow steps, and Full instructions and runs link](/images/agent-workflow.jpg)
+![HackerNews Scout agent card with its schedule, workflow steps, and Full instructions and runs link](../images/agent-workflow.jpg)
 
 ## Step groups and endings
 

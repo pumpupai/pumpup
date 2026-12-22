@@ -19,7 +19,7 @@ Use a schedule for work that repeats, such as checking PostHog every six hours o
 
 Check active and paused schedules under **Triggers** > **Schedules** or on the agent's **Settings** tab under **Triggers**. The project sidebar shows when the next run is due.
 
-![Schedules for HackerNews Scout and Reddit Scout on the Triggers page](/images/triggers.jpg)
+![Schedules for HackerNews Scout and Reddit Scout on the Triggers page](../images/triggers.jpg)
 
 To skip items the agent checked earlier, ask it to record their IDs in a [table](../build/tables.md). For a search by date, save the time of the last check in the [scratch pad](../build/context.md#metadata-and-scratch-pad).
 

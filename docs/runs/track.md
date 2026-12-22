@@ -6,7 +6,7 @@ description: "Find a run, check its status, and see the actions and files behind
 
 To check one run, open **Agents**, select **Full instructions and runs**, and open **Progress**. Select **Board** to see runs by step or **List** to scan them in a list. Select a run to open its history.
 
-![HackerNews Scout progress board showing finished runs in Scan complete](/images/progress-board.jpg)
+![HackerNews Scout progress board showing finished runs in Scan complete](../images/progress-board.jpg)
 
 ## Where to monitor workflows
 
@@ -46,7 +46,7 @@ The header shows when and how the run started, its status, and the actions menu 
 
 In this test run, expand **Request approval** to see what the agent asked. **Output** shows the decision and the note submitted earlier in the run.
 
-![A completed test run with Request approval expanded and the decision Approved in Output](/images/approval-history.jpg)
+![A completed test run with Request approval expanded and the decision Approved in Output](../images/approval-history.jpg)
 
 ## Open reports and Markdown files
 

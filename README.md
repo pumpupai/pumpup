@@ -11,7 +11,7 @@
 
 [![License: BSL 1.1](https://img.shields.io/badge/license-BSL%201.1-blue.svg)](./LICENSE) [![GitHub stars](https://img.shields.io/github/stars/pumpupai/pumpup?logo=github&logoColor=white&label=stars)](https://github.com/pumpupai/pumpup/stargazers)
 
-[Run with Docker](#run-with-docker) · [Try Pump Up Cloud](https://app.pumpup.com) · [Product tour](https://pumpup.com/product) · [Skills](#skills) · [Docs](https://docs.pumpup.com)
+[Run with Docker](#run-with-docker) · [Try Pump Up Cloud](https://app.pumpup.com) · [Product tour](https://pumpup.com/product) · [Skills](#skills) · [Docs](https://docs.pumpup.com) · [Docs on GitHub](./docs/get-started/introduction.md)
 
 
 </div>
@@ -71,47 +71,47 @@ Result: build personalized agentic software which replaces workflow builders (n8
 
 ### Agent harness
 
-- [x] [Skills](./docs/workspace/skills.md), [AI agents](./docs/build/instructions.md) and [workflows](./docs/build/workflows.md)
-- [x] [Skill self-improvement](./docs/build/projects.md#improve-and-change-a-workflow)
-- [x] [Webhooks](./docs/reference/webhooks.md), [schedules](./docs/runs/schedules.md), [forms](./docs/runs/forms.md) and [agent triggers](./docs/runs/start.md#start-from-another-agent)
-- [x] [Durable execution](./docs/reference/architecture.md#durable-execution) and [automatic retries](./docs/reference/architecture.md#durable-execution)
-- [x] [One context per run](./docs/reference/architecture.md#one-context-per-run) with automatic compaction
-- [x] [Parallel runs](./docs/runs/parallel-runs.md) and [structured concurrency](./docs/reference/architecture.md#structured-concurrency)
-- [x] [Stop, resume](./docs/runs/stop-resume.md) and [auto-resume on reconnect](./docs/connections/services.md#reconnect-a-service)
-- [x] [Live workflow updates](./docs/build/workflows.md#change-steps)
+- [x] [Skills](https://docs.pumpup.com/workspace/skills), [AI agents](https://docs.pumpup.com/build/instructions) and [workflows](https://docs.pumpup.com/build/workflows)
+- [x] [Skill self-improvement](https://docs.pumpup.com/build/projects#improve-and-change-a-workflow)
+- [x] [Webhooks](https://docs.pumpup.com/reference/webhooks), [schedules](https://docs.pumpup.com/runs/schedules), [forms](https://docs.pumpup.com/runs/forms) and [agent triggers](https://docs.pumpup.com/runs/start#start-from-another-agent)
+- [x] [Durable execution](https://docs.pumpup.com/reference/architecture#durable-execution) and [automatic retries](https://docs.pumpup.com/reference/architecture#durable-execution)
+- [x] [One context per run](https://docs.pumpup.com/reference/architecture#one-context-per-run) with automatic compaction
+- [x] [Parallel runs](https://docs.pumpup.com/runs/parallel-runs) and [structured concurrency](https://docs.pumpup.com/reference/architecture#structured-concurrency)
+- [x] [Stop, resume](https://docs.pumpup.com/runs/stop-resume) and [auto-resume on reconnect](https://docs.pumpup.com/connections/services#reconnect-a-service)
+- [x] [Live workflow updates](https://docs.pumpup.com/build/workflows#change-steps)
 
 ### Tools and data
 
-- [x] [Built-in integrations and custom MCP servers](./docs/connections/services.md)
-- [x] Web search and URL reading
-- [x] [Context files](./docs/build/context.md) and document extraction
-- [x] [Shared database tables](./docs/build/tables.md) and [scratch pad](./docs/build/context.md#metadata-and-scratch-pad)
-- [x] [In-memory SQL with DuckDB](./docs/reference/architecture.md#python-sandbox)
-- [x] [Sandboxed Python](./docs/build/python-sandbox.md)
-- [x] [Encrypted secrets and output redaction](./docs/connections/secrets.md)
+- [x] [Built-in integrations](https://docs.pumpup.com/connections/services) and [custom MCP servers](https://docs.pumpup.com/connections/mcp)
+- [x] [Web search and URL reading](https://docs.pumpup.com/get-started/features#tools-and-data)
+- [x] [Context files](https://docs.pumpup.com/build/context) and document extraction
+- [x] [Shared database tables](https://docs.pumpup.com/build/tables) and [scratch pad](https://docs.pumpup.com/build/context#metadata-and-scratch-pad)
+- [x] [In-memory SQL with DuckDB](https://docs.pumpup.com/reference/architecture#python-sandbox)
+- [x] [Sandboxed Python](https://docs.pumpup.com/build/python-sandbox)
+- [x] [Encrypted secrets and output redaction](https://docs.pumpup.com/connections/secrets)
 
 ### User interfaces
 
-- [x] [Shareable and embeddable forms](./docs/runs/forms.md)
-- [x] [Table views](./docs/build/tables.md#view-tables)
-- [x] [Interactive reports](./docs/build/reports.md)
-- [x] [Progress boards](./docs/runs/track.md)
-- [x] [Shared inbox](./docs/runs/inbox.md)
+- [x] [Shareable and embeddable forms](https://docs.pumpup.com/runs/forms)
+- [x] [Table views](https://docs.pumpup.com/build/tables#view-tables)
+- [x] [Interactive reports](https://docs.pumpup.com/build/reports)
+- [x] [Progress boards](https://docs.pumpup.com/runs/track)
+- [x] [Shared inbox](https://docs.pumpup.com/runs/inbox)
 
 ### Collaboration
 
-- [x] [Approvals](./docs/runs/inbox.md#handle-an-approval-checkpoint) and [information requests](./docs/runs/inbox.md#answer-an-information-request)
-- [x] [Slack integration for agents](./docs/connections/services.md#connect-slack-for-agents)
-- [x] [Slack and email notifications](./docs/workspace/notifications.md), plus web push (Cloud)
-- [x] [Team access and project permissions](./docs/workspace/team.md)
+- [x] [Approvals](https://docs.pumpup.com/runs/inbox#handle-an-approval-checkpoint) and [information requests](https://docs.pumpup.com/runs/inbox#answer-an-information-request)
+- [x] [Slack integration for agents](https://docs.pumpup.com/connections/services#connect-slack-for-agents)
+- [x] [Slack and email notifications](https://docs.pumpup.com/workspace/notifications), plus web push (Cloud)
+- [x] [Team access and project permissions](https://docs.pumpup.com/workspace/team)
 
 ### Observability
 
-- [x] [Run timelines and step history](./docs/runs/track.md#inspect-a-run)
-- [x] [Workspace audit logs](./docs/runs/track.md#where-to-monitor-workflows)
-- [x] [Live status and active runs](./docs/runs/track.md#where-to-monitor-workflows)
-- [x] [Error and exception alerts](./docs/workspace/notifications.md#what-triggers-notifications)
-- [x] [Run analysis and suggested fixes](./docs/build/projects.md) with Assistant
+- [x] [Run timelines and step history](https://docs.pumpup.com/runs/track#inspect-a-run)
+- [x] [Workspace audit logs](https://docs.pumpup.com/runs/track#where-to-monitor-workflows)
+- [x] [Live status and active runs](https://docs.pumpup.com/runs/track#where-to-monitor-workflows)
+- [x] [Error and exception alerts](https://docs.pumpup.com/workspace/notifications#what-triggers-notifications)
+- [x] [Run analysis and suggested fixes](https://docs.pumpup.com/build/projects#improve-and-change-a-workflow) with Assistant
 
 ## Quickstart
 
@@ -119,7 +119,7 @@ Result: build personalized agentic software which replaces workflow builders (n8
 
 ### Run with Docker
 
-Install Pump Up Community Edition with Docker Compose v2.
+[Install Pump Up Community Edition](https://docs.pumpup.com/self-hosting/docker) with Docker Compose v2.
 
 ```bash
 curl -fsSL https://github.com/pumpupai/pumpup/releases/latest/download/install.sh | bash
@@ -131,7 +131,7 @@ Edit `pumpup/pumpup.yaml` and set `app.llm.api-key` to your LLM API key. Then st
 cd pumpup && docker compose up -d
 ```
 
-Open <http://localhost:8080> and sign in as `admin@pumpup.local` with the password `password`. Before deploying to production, follow the [self-hosting guide](./docker/README.md#production-hardening).
+Open <http://localhost:8080> and sign in as `admin@pumpup.local` with the password `password`. Before deploying to production, follow the [production checklist](https://docs.pumpup.com/self-hosting/production).
 
 ## Skills
 
@@ -145,7 +145,7 @@ When you create a project, choose a skill under **Start from a skill**. Assistan
 
 [Browse Pump Up skills](https://github.com/pumpupai/agentic-company-skills) · [Explore community skills](https://github.com/pumpupai/awesome-company-skills)
 
-You can also [import custom skills](./docs/workspace/skills.md) from any GitHub repository (`SKILL.md` plus optional `scripts/`).
+You can also [import custom skills](https://docs.pumpup.com/workspace/skills#add-a-custom-skill-from-github) from any GitHub repository (`SKILL.md` plus optional `scripts/`).
 
 ## Community or Cloud
 
@@ -170,7 +170,7 @@ Self-host Pump Up under the [Business Source License](#license) or use Pump Up C
 - **Append-only history**: Every action, step change and human decision is recorded as an event. Stopped, failed or disconnected runs resume from the same step.
 - **Live updates**: Edits to instructions or workflow steps apply on the next turn without restarting active runs.
 
-See the [technical reference](./docs/reference/architecture.md) for sandbox isolation, secret redaction and platform limits.
+See the [technical reference](https://docs.pumpup.com/reference/architecture) for sandbox isolation, secret redaction and platform limits.
 
 ## Build from source
 

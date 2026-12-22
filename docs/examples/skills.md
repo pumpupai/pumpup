@@ -5,7 +5,7 @@ description: "Start from an open-source skill on GitHub and adapt it to your too
 
 Select **Build new project**. Under **Start from a skill**, choose any enabled skill. **Assistant** reads its `SKILL.md` instructions and copies any supporting Python scripts into your project, adapting the workflow to your tools and approval rules.
 
-![The Start from a skill cards and the message box on the new project page](/images/start-from-a-skill.jpg)
+![The Start from a skill cards and the message box on the new project page](../images/start-from-a-skill.jpg)
 
 ## Pump Up skills
 

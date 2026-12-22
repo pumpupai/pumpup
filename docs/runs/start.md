@@ -23,7 +23,7 @@ Project members and owners can start runs. A manual run uses the same connection
 4. Fill in any of the optional fields below.
 5. Select **Create run**. Pump Up opens the run page.
 
-![HackerNews Scout overview with Create manual run above the list of recent runs](/images/run-overview.jpg)
+![HackerNews Scout overview with Create manual run above the list of recent runs](../images/run-overview.jpg)
 
 | Field | What to enter |
 | --- | --- |

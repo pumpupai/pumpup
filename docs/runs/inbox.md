@@ -33,7 +33,7 @@ Check any values the agent filled in. Enter the missing details, attach any requ
 
 In this test project, **Test Note** is required. You can leave **Priority** blank.
 
-![Inbox request with a required note, optional priority, and Submit and Decline buttons](/images/inbox-request.jpg)
+![Inbox request with a required note, optional priority, and Submit and Decline buttons](../images/inbox-request.jpg)
 
 If someone already handled the step elsewhere, select **Decline**. You can explain what happened in **Note for the agent**. Select **Confirm decline** to continue the run.
 

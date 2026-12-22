@@ -20,7 +20,7 @@ Open the project that ran the job. If you can't see it, [ask a project owner for
 
 In this run, HackerNews Scout scanned 29 items. Open the report in **Output** to read the summary, or download the Parquet files to inspect individual items.
 
-![HackerNews Scout run with a report and two Parquet files in Output](/images/run-output.jpg)
+![HackerNews Scout run with a report and two Parquet files in Output](../images/run-output.jpg)
 
 ## Find a missing result
 
