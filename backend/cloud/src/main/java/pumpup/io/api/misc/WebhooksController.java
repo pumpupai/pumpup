@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class WebhooksController {
 
   /// The Slack app's Interactivity Request URL. Our Slack buttons are only links, but Slack posts each click here
-  /// and warns on the button without a 2xx, so every click is acked unread, with no signature check.
+  /// and warns on the button without a 2xx, so every click is acked unread.
   @PostMapping("/webhooks/slack")
   @ResponseStatus(HttpStatus.NO_CONTENT)
   public void ackSlackClick() {

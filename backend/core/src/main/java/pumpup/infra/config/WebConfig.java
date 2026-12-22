@@ -49,8 +49,8 @@ public class WebConfig implements WebMvcConfigurer {
 
   private static final CacheControl IMMUTABLE = CacheControl.maxAge(Duration.ofDays(365)).cachePublic().immutable();
   private static final CacheControl SEMI_STATIC = CacheControl.maxAge(Duration.ofDays(7)).cachePublic();
-  /// Shell is `no-cache` (cache + always-revalidate, not no-store): the ETag 304 keeps load low while
-  /// guaranteeing a reload picks up a new deploy — a `max-age` window serves the stale shell un-revalidated.
+  /// Shell is `no-cache` and carries no validator, so every load fetches it in full and a reload picks up a new
+  /// deploy — a `max-age` window serves the stale shell un-revalidated.
   private static final CacheControl SHELL = CacheControl.noCache().cachePublic();
   /// RPC queries whose answer is the same for every caller until a deploy; public, so Cloud CDN serves them too.
   private static final CacheControl RPC_SHARED = CacheControl.maxAge(Duration.ofHours(6)).cachePublic();
@@ -112,6 +112,8 @@ public class WebConfig implements WebMvcConfigurer {
     r.addResourceHandler("/**")
         .addResourceLocations("classpath:/static/")
         .setCacheControl(SHELL)
+        // the image gives every file one fixed date, so a `Last-Modified` check would answer 304 after a deploy
+        .setUseLastModified(false)
         .resourceChain(true)
         .addResolver(new PathResourceResolver() {
           @Override

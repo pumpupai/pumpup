@@ -44,7 +44,7 @@ spring:
       # `core/project`, pointing the {projectId}-files bucket at the wrong project
       project-id: pumpup-1-local
       credentials:
-        # uses ci-bot account for pumpup-local
+        # the local dev service account
         # encoded-key: ${GCP_SA_KEY}
         location: "classpath:local-dev-service-account.json"
   mvc:

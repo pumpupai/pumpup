@@ -97,9 +97,9 @@ public final class K8sRunExecBackend extends RunExecBackend {
   /// JSON payload written to the wrapper's stdin.
   ///
   /// @param command Shell command passed to `/bin/bash -c`.
-  /// @param cwd Run workspace root, bind-mounted read-write at the same path.
-  /// @param scratch Run scratch dir, bind-mounted as `/tmp`.
-  /// @param roDirs Workspace subdirectories re-mounted read-only over `cwd`.
+  /// @param cwd Run workspace root.
+  /// @param scratch Run scratch dir.
+  /// @param roDirs Workspace subdirectories that are read-only for the command.
   /// @param env Layered env vars (container image vars stay untouched by the wrapper).
   record SandboxExecReq(
       String command,

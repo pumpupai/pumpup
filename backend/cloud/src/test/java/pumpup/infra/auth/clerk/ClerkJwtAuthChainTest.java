@@ -27,7 +27,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-/// A bad/stale Clerk JWT on the SPA chain must return 401, not an unhandled 500 (issue #63): the
+/// A bad/stale Clerk JWT on the SPA chain must return 401, not an unhandled 500 (pumpupai/monorepo#63): the
 /// [SpaUserHandler] claim checks throw a Spring Security `AuthenticationException`. A valid one resolves its
 /// identity from our DB (no env-specific claims), cached by subject — each test uses its own subject.
 /// Drives the real filter chain with a stubbed [JwtDecoder] so we control the claims post-signature;

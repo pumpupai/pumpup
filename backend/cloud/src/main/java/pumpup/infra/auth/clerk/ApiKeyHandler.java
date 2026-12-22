@@ -29,7 +29,7 @@ public class ApiKeyHandler implements ApiKeyVerifier {
   private final ControlPlaneProps controlPlaneProps;
   private final TenantStore tenantStore;
 
-  /// Cache verified keys for 30m — a revoked key stays usable until its entry expires (acceptable for v1).
+  /// Cache verified keys for 30m.
   private final Cache<String, Optional<ApiKeyPrincipal>> cache = Caffeine.newBuilder()
       .expireAfterWrite(Duration.ofMinutes(30))
       .maximumSize(10_000)
