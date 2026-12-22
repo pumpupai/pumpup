@@ -1,10 +1,8 @@
 <div align="center">
 
 <h1>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./docs/logo/dark.svg">
-    <img src="./docs/logo/light.svg" alt="Pump Up" height="64">
-  </picture>
+  <a href="./docs/logo/light.svg#gh-light-mode-only"><img src="./docs/logo/light.svg#gh-light-mode-only" alt="Pump Up" height="64"></a>
+  <a href="./docs/logo/dark.svg#gh-dark-mode-only"><img src="./docs/logo/dark.svg#gh-dark-mode-only" alt="Pump Up" height="64"></a>
 </h1>
 
 **Vibe code agentic workflows and apps**
