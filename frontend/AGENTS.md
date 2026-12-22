@@ -32,7 +32,7 @@ The web UI for the Pump Up product — a React dashboard built with Mantine, Vit
 
 Run `typecheck` and `lint` from `frontend/` — they cover the whole codebase, which is correct; don't try to scope them to one file. Also available as `mise run //frontend:<task>` for `dev`, `build`, `install`, `clean`, `test`.
 
-Vitest runs in CI on every `frontend/**` push (`.github/workflows/test-frontend.yml`, via `mise run //frontend:test`).
+Vitest runs in CI on every push or pull request that changes `frontend/**` (`.github/workflows/test-frontend.yml`, via `mise run //frontend:test`).
 
 ## Auth (Clerk)
 

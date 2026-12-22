@@ -4,7 +4,13 @@ on:
   push:
     branches:
       - main
+    paths: &paths
+      - 'frontend/**'
+      - 'mise.toml'
+      - '.github/workflows/test-frontend.yml'
+      - '.github/actions/**'
   pull_request:
+    paths: *paths
 
 concurrency:
   group: test-frontend-${{ github.ref }}

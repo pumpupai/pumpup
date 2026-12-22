@@ -39,11 +39,11 @@ allocation can't run through mise, which needs the slot to resolve its own env.
 
 ## CI
 
-`test-backend.yml` starts an rs0 Mongo replica set, writes the `TEST_GCP_CREDENTIALS` and `TEST_LOCAL_ENV` secrets to the ignored dev files, then runs `//backend:test:all` (all five modules in one Maven run). A pull request from a fork gets no secrets and runs `//backend:test`.
+`test-backend.yml` starts an rs0 Mongo replica set, writes the `TEST_GCP_CREDENTIALS` and `TEST_LOCAL_ENV` secrets to the ignored dev files, then runs `//backend:test:all` (all five modules in one Maven run). A pull request from a fork gets no secrets and runs `//backend:test`. It runs when `backend/**`, `docker/sandbox/**`, `pylib/**`, the root `mise.toml` or the CI files change.
 
 The workflow also fails when the generated RPC stubs differ from the committed files.
 
-`test-frontend.yml` runs `//frontend:test` (Vitest) on `frontend/**` pushes, with a JUnit report.
+`test-frontend.yml` runs `//frontend:test` (Vitest) when `frontend/**`, the root `mise.toml` or the CI files change, with a JUnit report. `lint.yml` runs on every push and pull request. No check is required by the `main` ruleset: the person who merges reads them.
 
 Workflows: `lint.yml`, `test-backend.yml`, `test-frontend.yml` and `release-images.yml`. The deploy workflow is in the private repo.
 

@@ -23,7 +23,7 @@ mise run //frontend:test
 
 ## Pull requests
 
-- CI must be green. Pull requests from forks run the core and open source tests only.
+- CI must be green before we merge. The backend and frontend tests run only when their files change. Pull requests from forks run the core and open source tests only.
 - We squash-merge.
 - You must sign the [Contributor License Agreement](./CLA.md). A bot asks for it on your first pull request.
 
