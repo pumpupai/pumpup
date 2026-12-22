@@ -26,7 +26,7 @@
   </modules>
 
   <properties>
-    <!-- Product semver — bumped via `mise run bump <part>` (bump-my-version, .bumpversion.toml). -->
+    <!-- Product semver — set by a release (bump-my-version, .bumpversion.toml). -->
     <revision>0.1.0</revision>
 
     <!-- The plugin's own user property rather than <configuration><jvmArguments>, which would shadow it

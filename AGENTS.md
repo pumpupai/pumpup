@@ -100,7 +100,7 @@ Experienced programmer — OCaml background, comfortable in modern Python/Django
 - Python `uv` scripts over shell for repo automation — declare dependencies inline with PEP 723 metadata
 - In build configs (vite.config.ts, pom plugins, mise tasks) prefer shelling out to `find`/`xargs`/`sha256sum`/`sort` over reimplementing in TS or Java
 - macOS has no `timeout` — use `gtimeout` (brew coreutils)
-- `mise run bump <patch|minor|major>` — not used regularly (deploys do not bump); touches `VERSION`, `backend/pom.xml`, `frontend/package.json`; commits and tags `v<semver>`. Dry-run with `uvx bump-my-version bump --dry-run --allow-dirty <part>`
+- The version (`VERSION`, `backend/pom.xml`, `frontend/package.json`) is set by a release: one commit and a `v<semver>` tag, made with bump-my-version (`.bumpversion.toml`). Never edit it by hand. Dry-run with `uvx bump-my-version bump --dry-run --allow-dirty <part>`
 - **JDK/stdlib API questions (including preview)** — the hosted javadocs first: `https://docs.oracle.com/en/java/javase/<ver>/docs/api/java.base/<pkg path>/<Class>.html`. `jimage extract` + `javap` only for bytecode-level questions the docs can't answer
 - **Maven artifact existence probe**: `curl -sI https://repo1.maven.org/maven2/<group>/<artifact>/<ver>/<artifact>-<ver>.jar | head -1`; list versions with `curl -s https://repo1.maven.org/maven2/<group>/<artifact>/`
 - Lint and typecheck run through the `hk` pre-commit hook. When a commit is requested, commit directly and let `hk` run them; run them manually only for an uncommitted handoff or to diagnose a hook failure. **If a validation tool is unavailable or won't start, report it and stop** — never install it or escalate permissions to work around it without asking

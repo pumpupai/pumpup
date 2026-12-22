@@ -54,10 +54,6 @@ jobs:
           username: pumpupai
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-      # An auto patch release is a tag only: the files still hold the last committed version.
-      - name: Write the tag version into the files
-        run: uvx bump-my-version bump --new-version "${GITHUB_REF_NAME#v}" --no-commit --no-tag --allow-dirty patch
-
       - name: Build frontend and backend
         env:
           MAVEN_ARGS: "--batch-mode --no-transfer-progress --errors --fail-at-end --show-version"

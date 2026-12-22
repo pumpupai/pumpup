@@ -74,13 +74,6 @@ printf 'slot=%s\n  BE PORT=%s  Vite=%s  proxy->%s  JMX=%s  sandbox RPC=%s\n  PU_
   "$PU_SLOT" "$PORT" "$PU_WEB_PORT" "$PU_API_TARGET" "$PU_JMX_PORT" "$PU_SANDBOX_RPC_PORT" "$PU_MONGO_DB" "$APP_DOMAINS" "$BACKEND_DOMAIN"
 '''
 
-[tasks."bump"]
-description = "Bump semver (patch|minor|major). Updates VERSION + backend pom + frontend package.json, commits + tags."
-usage = '''
-  arg "<part>" { choices "patch" "minor" "major" }
-'''
-run = "uvx bump-my-version bump {{usage.part}}"
-
 ###############################################################################
 # Tasks - Building
 

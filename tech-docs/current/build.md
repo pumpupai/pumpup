@@ -20,8 +20,7 @@ The JVM services (`backend/oss`, `backend/cloud`, and the private Control Plane)
 ## Versioning
 
 - **Maven CI-friendly versions**: backend pom is `<version>${revision}</version>` with a
-  `<revision>` property; bump-my-version targets the property (`mise run bump`, see root
-  `CLAUDE.md`). No `flatten-maven-plugin` — we don't publish artifacts.
+  `<revision>` property; bump-my-version targets the property (`.bumpversion.toml`). No `flatten-maven-plugin` — we don't publish artifacts.
 - **The semver major is load-bearing as the API version**: the `ApiVersion` bean reads it from
   `build-info.properties` (spring-boot `build-info` goal) and travels as the `X-API-Version` header
   on `/api/**` — a major bump IS an API-contract bump. Bump major only with that intent. Dormant
@@ -46,6 +45,8 @@ The workflow also fails when the generated RPC stubs differ from the committed f
 `test-frontend.yml` runs `//frontend:test` (Vitest) when `frontend/**`, the root `mise.toml` or the CI files change, with a JUnit report. `lint.yml` runs on every push and pull request. No check is required by the `main` ruleset: the person who merges reads them.
 
 Workflows: `lint.yml`, `test-backend.yml`, `test-frontend.yml` and `release-images.yml`. The deploy workflow is in the private repo.
+
+A release is one commit that sets the version in `VERSION`, `backend/pom.xml` and `frontend/package.json`, with the tag `v<semver>`. The tag starts `release-images.yml`, which pushes the images to Docker Hub. The GitHub Release is published by hand when the images are up.
 
 ## Static analysis & formatting
 
