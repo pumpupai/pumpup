@@ -119,7 +119,7 @@ export class RpcError extends Error {
 // so we hydrate either kind into a `Temporal.Duration`.
 
 /// Convert an in-memory value to its JSON-wire representation, given the name of
-/// its top-level schema (e.g. "AppListInput"). Used right before fetch().
+/// its top-level schema (e.g. "ListItemsInput"). Used right before fetch().
 function serialize(value: unknown, schemaName: string): unknown {
   return walkOut(value, { kind: "ref", name: schemaName });
 }
@@ -272,7 +272,7 @@ export type RpcRuntimeConfig = {
   /// Returns a fresh access token for the current user. Called per request.
   /// Throwing (or rejecting) is treated as an auth failure — `onAuthFailure`
   /// fires, the request errors as `UNAUTHENTICATED`. Implementation is the
-  /// auth library's token getter (e.g. `authkit.getAccessToken`).
+  /// auth library's token getter (e.g. `auth.getAccessToken`).
   getAccessToken: () => Promise<string>;
   /// Called when the server returns 401 (token rejected), or when
   /// `getAccessToken` throws. Typical implementation kicks the user back
@@ -280,7 +280,7 @@ export type RpcRuntimeConfig = {
   onAuthFailure?: () => void;
   /// POST fallback threshold for query inputs above the server's URL-size limit. Default 4096.
   querySizeLimit?: number;
-  /// Global RpcError sink — fires after envelope decode, before throw. Useful for toasts / Sentry.
+  /// Global RpcError sink — fires after envelope decode, before throw. Useful for toasts / error reporting.
   onError?: (err: RpcError) => void;
   /// This FE bundle's build hash, compared with the BE's `X-FE-Build-Hash`; `"dev"` skips the check.
   buildHash: string;
@@ -320,7 +320,7 @@ class RpcRuntime {
     if (serverHash !== this.buildHash) this.onVersionMismatch?.(serverHash);
   }
 
-  /// Full URL for a procedure, e.g. urlFor("apps.list") -> "/api/apps.list".
+  /// Full URL for a procedure, e.g. urlFor("items.list") -> "/api/items.list".
   urlFor(name: string): string {
     return `${this.baseUrl}/${name}`;
   }

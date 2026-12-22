@@ -40,10 +40,10 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
     <!-- Versions -->
-    <jrpc.version>0.1.0</jrpc.version>
-    <!-- Boot manages the Jackson 2 compat line at 2.21.8; google-cloud-storage declares 2.22.4. -->
+    <jrpc.version>0.1.1</jrpc.version>
+    <!-- Boot manages the Jackson 2 compat line at 2.21.9; google-cloud-storage declares 2.22.4. -->
     <jackson-2-bom.version>2.22.4</jackson-2-bom.version>
-    <!-- Boot manages Jackson 3 at 3.1.8; fabric8 kubernetes-client 8.0.0 declares 3.2.3. -->
+    <!-- Boot manages Jackson 3 at 3.1.9; fabric8 kubernetes-client 8.0.0 declares 3.2.3. -->
     <jackson-bom.version>3.2.3</jackson-bom.version>
     <bouncycastle.version>1.87</bouncycastle.version>
     <pdfbox.version>3.0.8</pdfbox.version>
@@ -51,7 +51,7 @@
     <mapstruct.version>1.6.3</mapstruct.version>
     <lombok.version>1.18.48</lombok.version>
     <jte.version>3.2.5</jte.version>
-    <errorprone.version>2.53.0</errorprone.version>
+    <errorprone.version>2.54.0</errorprone.version>
     <nullaway.version>0.14.4</nullaway.version>
     <!-- MCP client OAuth (discovery, CIMD / DCR registration, security configurer); see tech-docs/current/connections.md -->
     <!-- 0.2.0 snapshot: #124 (refresh `resource`), #108, #109 (CIMD-then-DCR manager), #145 (configurer base URL);
@@ -67,7 +67,7 @@
   <parent>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-parent</artifactId>
-    <version>4.2.0</version>
+    <version>4.2.1</version>
     <relativePath/>
   </parent>
 
@@ -101,21 +101,11 @@
         <scope>import</scope>
       </dependency>
 
-      <!-- Google client libraries ahead of the GCP BOM's 26.91.0: its own starters and micrometer-registry-stackdriver
-      1.18.0 declare higher ones (monitoring, auth, guava, api-common). -->
-      <dependency>
-        <groupId>com.google.cloud</groupId>
-        <artifactId>libraries-bom</artifactId>
-        <version>26.94.0</version>
-        <type>pom</type>
-        <scope>import</scope>
-      </dependency>
-
       <!-- Spring AI -->
       <dependency>
         <groupId>org.springframework.ai</groupId>
         <artifactId>spring-ai-bom</artifactId>
-        <version>2.1.0</version>
+        <version>2.1.1</version>
         <type>pom</type>
         <scope>import</scope>
       </dependency>
@@ -124,7 +114,7 @@
       <dependency>
         <groupId>com.google.cloud</groupId>
         <artifactId>spring-cloud-gcp-dependencies</artifactId>
-        <version>8.3.1</version>
+        <version>9.0.0</version>
         <type>pom</type>
         <scope>import</scope>
       </dependency>
@@ -188,7 +178,7 @@
       <dependency>
         <groupId>com.networknt</groupId>
         <artifactId>json-schema-validator</artifactId>
-        <version>3.0.8</version>
+        <version>3.0.9</version>
         <exclusions>
           <exclusion>
             <groupId>tools.jackson.core</groupId>
@@ -205,10 +195,11 @@
         <artifactId>asm</artifactId>
         <version>9.11.1</version>
       </dependency>
+      <!-- jackson-dataformat-yaml 3.2.3 declares 3.0.1; fabric8 kubernetes-client 8.0.0 declares 3.1.1. -->
       <dependency>
         <groupId>org.snakeyaml</groupId>
         <artifactId>snakeyaml-engine</artifactId>
-        <version>3.1.1</version>
+        <version>3.2</version>
       </dependency>
     </dependencies>
   </dependencyManagement>

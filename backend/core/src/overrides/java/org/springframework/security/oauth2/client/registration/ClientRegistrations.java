@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-// PUMPUP: shadows spring-security-oauth2-client 7.2.0 (pinned by ClientRegistrationsShadowTest) so the MCP managers
+// PUMPUP: shadows spring-security-oauth2-client 7.2.1 (pinned by ClientRegistrationsShadowTest) so the MCP managers
 // discover RFC 8414 first. Our edit is marked PUMPUP; see spring-projects/spring-security#20022
 package org.springframework.security.oauth2.client.registration;
 

@@ -34,7 +34,7 @@ class Runtime:
     """Calls procedures at `url` (the surface's base URL) with a bearer `token`."""
 
     def __init__(self, url: str, token: str) -> None:
-        # a report save uploads its files before it answers: allow longer than httpx's 5 s default
+        # Allow long-running RPC calls (e.g. file uploads) more time than httpx's 5 s default.
         self._client = httpx2.Client(
             base_url=url,
             headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
