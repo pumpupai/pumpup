@@ -2,7 +2,8 @@
 name: 🎯 Product Pitch (Shape Up)
 about: High-level product feature pitch for the Product Roadmap board
 title: ""
-labels: enhancement
+type: "Feature"
+labels: ""
 assignees: ""
 ---
 
