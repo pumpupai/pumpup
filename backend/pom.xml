@@ -27,7 +27,7 @@
 
   <properties>
     <!-- Product semver — set by a release (bump-my-version, .bumpversion.toml). -->
-    <revision>0.1.0</revision>
+    <revision>0.1.1</revision>
 
     <!-- The plugin's own user property rather than <configuration><jvmArguments>, which would shadow it
     and make the `jmx` profile (and any -D override) a silent no-op. -->
