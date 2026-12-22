@@ -1,94 +1,114 @@
 ---
-title: "Start runs from a webhook"
-description: "Trigger an agent from another system with any JSON body, check each call with an API key or a signature, and retry deliveries without duplicate runs."
-featurebase_id: "2121843"
+title: "Webhook authentication and payloads"
+description: "Start a run with an HTTP POST request. Authenticate the sender and reuse the event ID on retries."
 ---
 
-Use an inbound webhook to start a run from an event in another system, for example a new signup in PostHog or a pull request on GitHub. The endpoint returns the run ID after creation; it doesn't wait for the result.
+[Connect a webhook](../connections/webhooks.md) to start a run from another service. Pump Up returns the run ID as soon as it accepts the request. The agent works on the job separately.
 
-## Before you start
+The webhook starts runs only. Pump Up has no general public REST API or SDK.
 
-- Test the agent with a manual run.
-- You must be the project's owner to turn the webhook on or change how it checks calls. Other members see its settings read-only.
+## Before you begin
 
-## Turn on the webhook
+[Test the agent manually](../runs/start.md#start-a-run-manually). Only project owners can turn a webhook on or off or change its authentication settings. Project members can view the settings.
 
-Each agent has one webhook. It is off until the owner turns it on.
+## Turn on a webhook
 
-1. Open the agent and select the **Settings** tab.
-2. Under **Triggers → Webhook**, turn on **On**.
-3. Copy the URL.
+Each agent has one webhook. It is off by default.
 
-The URL has the form `https://<server>/api/webhooks/trigger/<agentId>/<token>`. Treat it as a secret. Turning the webhook off stops the URL. Turning it on again makes a new URL, so a URL that leaked stops working.
+1. Open **Triggers** in the project sidebar.
+2. Under **Webhooks**, select **Add webhook** and choose the agent. You can also use the **On** switch under **Settings** > **Triggers** > **Webhook** on the agent's page.
+3. Copy the webhook URL. It has the following format.
 
-## Choose how calls are checked
-
-Select an option under **Authentication** and select **Save**.
-
-| Option | Use it when | Each call must send |
-| --- | --- | --- |
-| **API key** | You write the calling code | `Authorization: Bearer <organization API key>` |
-| **No key** | The sender can't add a key or a signature | Nothing; the URL alone starts a run |
-| **HMAC** | The sender signs each body with a shared secret (GitHub, Shopify, and many others) | The signature in the header you name |
-| **Standard Webhooks** | The sender follows [Standard Webhooks](https://www.standardwebhooks.com/) or uses Svix | `webhook-id`, `webhook-timestamp` and `webhook-signature` headers |
-
-Get an organization API key from workspace **Settings → API keys**, with an organization admin's help if needed.
-
-For **HMAC**, enter the sender's settings from its documentation:
-
-| Field | Meaning | Example (GitHub) |
-| --- | --- | --- |
-| **Signature header** | The header that holds the signature | `X-Hub-Signature-256` |
-| **Encoding** | Hex or Base64 | Hex |
-| **Prefix** | Text before the signature, if any | `sha256=` |
-| **Signing secret** | The secret you set at the sender | |
-
-The signature must be the HMAC-SHA256 of the raw request body. For **Standard Webhooks**, paste the signing secret, which starts with `whsec_`. A call more than 5 minutes old is refused.
-
-Pump Up never shows a saved secret again. Paste it each time you save these settings.
-
-## Send JSON
-
-Send any JSON object. The whole body becomes the run's input data, exactly as sent. The run's name is the agent's name and the time.
-
-```bash
-curl --request POST "$PUMPUP_WEBHOOK_URL" --header "Authorization: Bearer $PUMPUP_API_KEY" --header "Content-Type: application/json" --header "Idempotency-Key: signup-4821" --data '{"event": "user_signed_up", "person": {"email": "ana@example.com", "plan": "trial"}}'
+```text
+https://<server>/api/webhooks/trigger/<agentId>/<token>
 ```
 
-A successful request returns **201 Created**:
+Keep the URL private. Turning off the webhook invalidates its URL immediately. If you turn it back on, update the sender with the new URL.
+
+## Configure authentication
+
+On the webhook card, choose an **Authentication** mode, enter its settings, and select **Save**.
+
+| Mode | When to use it | Required headers |
+| --- | --- | --- |
+| **API key** (default) | Your code can send a Pump Up Cloud organization key. | `Authorization: Bearer <organization API key>` |
+| **HMAC** | The sender signs the request body with a shared secret. | The signature header you configure |
+| **Standard Webhooks** | The sender uses [Standard Webhooks](https://www.standardwebhooks.com/) or Svix. | `webhook-id`, `webhook-timestamp`, and `webhook-signature`, or their `svix-` equivalents |
+| **No key** | The sender cannot supply a key or signature. Anyone with the URL can start a run. | No authentication headers |
+
+For **HMAC** and **Standard Webhooks**, Pump Up encrypts the signing secret and hides it after you save it. Enter the secret again each time you save the settings.
+
+### API key
+
+On Pump Up Cloud, get a key for the agent's organization in **Workspace settings** > **API keys**. Ask an organization admin if you need access. The self-hosted edition does not support organization API keys. Use a signed webhook there if the sender supports one.
+
+### HMAC
+
+Pump Up checks the HMAC-SHA256 signature of the raw request body. Match these settings to the sender's configuration.
+
+| Field | What to enter | GitHub example |
+| --- | --- | --- |
+| **Signature header** | Name of the header that carries the signature | `X-Hub-Signature-256` |
+| **Encoding** | `Hex` or `Base64` | `Hex` |
+| **Prefix** | Text before the digest, if any | `sha256=` |
+| **Signing secret** | The same secret you set on the sender | Your GitHub webhook secret |
+
+### Standard Webhooks
+
+Enter the signing secret that starts with `whsec_`. Pump Up rejects timestamps outside a 5-minute window.
+
+## Send a webhook request
+
+Send a JSON object in the body of an HTTP `POST` request. Set `Content-Type` to `application/json`. The webhook does not accept arrays, individual values, form data, or file uploads.
+
+This example uses **API key** mode. Set `PUMPUP_WEBHOOK_URL` to the URL you copied and `PUMPUP_API_KEY` to your organization key.
+
+```bash
+curl --request POST "$PUMPUP_WEBHOOK_URL" \
+  --header "Authorization: Bearer $PUMPUP_API_KEY" \
+  --header "Content-Type: application/json" \
+  --header "Idempotency-Key: signup-4821" \
+  --data '{"event": "user_signed_up", "person": {"email": "ana@example.com", "plan": "trial"}}'
+```
+
+Pump Up responds with `201 Created` and a run ID. For example, the response body might look like this.
 
 ```json
 {"id": "0123456789abcdef01234567"}
 ```
 
-The `id` identifies the run. Follow it in Pump Up.
-
-The body must be a JSON object. An array, a plain value, or a form-encoded body is refused. The webhook doesn't accept files.
-
-The agent reads the input data as it is. Tell the agent in its instructions which fields matter, for example "The new user's email is at `person.email`".
+Pump Up uses the agent's name and the UTC receipt time to name the run. The JSON object becomes the run's **Input data**. In the agent's instructions, specify which fields to read. In this example, the email address is in `person.email`.
 
 ## Avoid duplicate runs
 
-A sender may deliver one event more than once. Pump Up starts one run per event id, and a repeated id returns the existing run with the same `201` response. It does not update that run's input.
+Assign a unique ID to each event. **Reuse that ID when you retry the same event.** For example, retry the request above with `signup-4821`. Use a different ID for the next signup.
 
-| Option | Event id |
+| Mode | Event ID header |
 | --- | --- |
-| **API key** | The `Idempotency-Key` header, if sent |
-| **No key**, **HMAC** | The **Event id header** you name, if any, for example `X-GitHub-Delivery` |
-| **Standard Webhooks** | Always the `webhook-id` header |
+| **API key** | `Idempotency-Key` (optional) |
+| **No key** or **HMAC** | The optional **Event id header** you set on the webhook card, such as `X-GitHub-Delivery` |
+| **Standard Webhooks** | `webhook-id` or `svix-id` (required) |
 
-Without an event id, each delivery starts a new run. Two concurrent requests with the same id can produce a `409`; retry with the same id to retrieve the existing run.
+For the same agent and event ID, Pump Up returns `201 Created` with the original run ID. It keeps the original input. Without an event ID, each delivery starts a run.
 
-## Handle errors
+If two copies arrive at the same time, one may return `409 Conflict`. Retry with the same event ID to get the original run ID.
 
-| HTTP status | Check or action |
+## Rate limits and error codes
+
+Each agent's webhook accepts up to **120 requests per hour**.
+
+| HTTP status | What to do |
 | --- | --- |
-| `400` | Check that the body is a JSON object |
-| `401` | Check the API key, the signature settings and the secret, or the sender's clock for Standard Webhooks |
-| `402` | Resolve the credit or payment issue before starting more work |
-| `404` | Check the URL; the webhook may be off, or turned on again with a new URL |
-| `409` | Retry a concurrent delivery with the same event id |
-| `429` | More than 120 calls in an hour; slow delivery and retry later |
-| `5xx` | Retry after a delay with the same event id |
+| `400` | Send a valid JSON object. |
+| `401` | Check the API key or signature. For signed requests, check the header names, secret, and timestamp if applicable. |
+| `402` | Ask an admin to check for a failed payment or a Free plan with no credits left. |
+| `404` | Check that the webhook is on. Copy its current URL from **Triggers**. |
+| `409` | Another request used the same event ID at the same time. Retry with that ID. |
+| `429` | Reduce the request rate and retry later. |
+| `5xx` | Wait briefly and retry with the same event ID. |
 
-Use the app to inspect runs and answer requests. A general public REST API and SDK aren't available.
+## See also
+
+- [Start a run](../runs/start.md)
+- [Billing and credits](../workspace/billing.md)
+- [Troubleshooting](../help/troubleshooting.md)

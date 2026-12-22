@@ -1,29 +1,41 @@
 ---
-title: "Skills"
-description: "Give Assistant ready-made know-how for common jobs, from a curated library or your own GitHub repository."
-featurebase_id: "5385344"
+title: "Manage skills"
+description: "Choose which skills appear in the workspace and import custom skills from public GitHub repositories."
 ---
 
-A skill is a folder of instructions, references, and scripts for one kind of job, such as SEO audits or invoice checks. When **Assistant** builds a project, it reads the skills your organization has turned on and uses them to write better instructions and workflows. It can also copy a skill's Python scripts into your agents.
+A **skill** packages a repeatable job as a `SKILL.md` file with optional reference material and Python scripts. **Assistant** uses it to build a workflow around your tools and approval rules.
 
-Skills apply to every project in your organization. Your agents don't read skills; they get what Assistant builds from them.
+## Start a workflow from a skill
 
-## Turn skills on and off
+Select **Build new project** and [choose a skill](../examples/skills.md) under **Start from a skill**. When you approve the plan, Assistant saves the instructions and any scripts the agents need in the project.
 
-Open **Settings** and select **Skills**. Skills are grouped by team, such as Marketing or Finance. Pump Up's own skills are on by default.
+Agents use the project's copy on each run. Updating the source skill doesn't change an existing project. To improve how an agent handles a case, [review a run with Assistant](../build/projects.md#improve-and-change-a-workflow).
 
-Only an org admin can turn a skill on or off. Everyone else sees which skills are on.
+[Browse Pump Up skills on GitHub](https://github.com/pumpupai/agentic-company-skills)
 
-## Add your own skill
+## Turn curated skills on or off
 
-1. In **Settings › Skills**, open the **Custom** tab and select **Add custom skill**.
-2. Paste the GitHub repository URL, for example `https://github.com/your-org/skills`.
-3. Enter the skill's name: its folder name, or the name in its `SKILL.md`.
+Organization admins manage skills for the whole workspace. Anyone in the organization can see which skills are on. Skills from Pump Up are on by default.
 
-The repository must be public. A skill is declined if it has no name or description, or if it has scripts that aren't Python.
+1. Open **Workspace menu** > **Workspace settings** > **Skills**.
+2. Select a team tab, such as Marketing or Finance.
+3. Use the switch beside a skill to turn it on or off.
 
-A skill follows its repository, so Assistant picks up changes to it within a few hours. Add skills only from repositories you trust.
+## Add a custom skill from GitHub
 
-## Start a project from a skill
+Only organization admins can add or remove custom skills. Choose a repository you trust. Pump Up follows its default branch and refreshes its copy automatically. Updates can take several hours to appear.
 
-The **New project** page shows a card for each of Pump Up's skills that is turned on. Select one to start a project, and Assistant builds it with that skill.
+1. Open **Workspace settings** > **Skills** > **Custom**.
+2. Select **Add custom skill**.
+3. In **Repository URL**, enter the public repository address, such as `https://github.com/your-org/skills`. Use the repository root.
+4. In **Skill name**, enter the folder name or the name in `SKILL.md`.
+5. Select **Add**.
+
+If Pump Up rejects the skill, check that the repository is public and the folder exists. The `SKILL.md` file needs a name and description. The `scripts/` folder can contain only `.py` files. The skill's key must be unique.
+
+To remove the skill, select **Remove** beside it on the **Custom** tab.
+
+## See also
+
+- [Build and change an app](../build/projects.md)
+- [Add files and context](../build/context.md)

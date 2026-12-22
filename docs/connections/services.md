@@ -1,63 +1,88 @@
 ---
-title: "Connect services"
-description: "Let agents read from and act in the tools you already use."
-featurebase_id: "7902187"
+title: "Built-in connections"
+description: "Connect an account to your workspace, then choose which projects can use it."
 ---
 
-Connections let agents work in your tools, like Gmail, Notion, Linear, or Stripe. Any service with an MCP server can be connected.
+A connection lets agents use an external service. For example, an agent can check setup events in PostHog using the permissions of the connected account.
 
-A connection belongs to the workspace. An organization admin connects a service once, and each project that needs it adds it. The project's **Connections** page does both.
+An organization admin connects the service to the workspace. A project owner adds the connection to a project. Every agent in that project can then use it.
 
-## Connect a new service
+## Add a workspace connection to a project
 
-Only organization admins can do this.
+If the account is already connected, a project owner can add it without signing in again.
 
-1. Open the project's **Connections** page.
+1. Open **Project settings** > **Connections**.
 2. Select **Add connection**.
-3. Pick a service under **Connect a new service**, or select **Add custom MCP server** and enter its URL.
-4. Sign in and allow access in the window that opens.
+3. Under **In this workspace**, select the account you want the agents to use.
 
-The connection is added to the project when you allow access.
+You can also ask **Assistant** to add an existing connection. When Assistant sets up a project, check which accounts it selects.
 
-Agents act as the account you sign in with, so use an account with only the access they need.
+## Connect a built-in service
 
-To connect a service without adding it to a project, use **Settings → MCP Connections → Add connection**.
+Only organization admins can connect a new service. Choose an account with only the permissions the job needs.
 
-## Add a connected service to a project
-
-The project's owner can do this.
-
-1. Open the project's **Connections** page.
+1. Open **Workspace menu** > **Workspace settings** > **MCP Connections**.
 2. Select **Add connection**.
-3. Pick the service under **In this workspace**.
+3. Under **Connect a new service**, search for the service and select it.
+4. Sign in and approve access.
 
-You can also ask the project's **Assistant**: `Add the Gmail connection to this project.` When Assistant builds a new project, it adds the connections the job needs.
+To connect the service and add it to a project in one step, start from **Project settings** > **Connections** in a project you own.
 
-## Slack
+## Connect a custom MCP server
 
-Agents read channels and threads, search messages, and post in Slack. Connect Slack as above and add it to the project. The Assistant can't read Slack itself; only the project's agents can.
+For a service outside the directory, an organization admin can [connect a custom MCP server](./mcp.md) using its public HTTPS address. A project owner chooses which projects can use it.
 
-Agents act as the person who connected Slack. They see only the channels that person is in, and their messages post under that person's name.
+## Connect Slack for agents
 
-Slack returns at most 15 messages per request to apps outside its Marketplace, so large channels read slowly. To remove this limit, use your own Slack app:
+To let agents read channels and threads, search messages, and post updates, connect **Slack** from the directory and add it to your project. Agents use the permissions of the person who connected Slack. Posts appear under that person's name. Assistant cannot read Slack directly.
 
-1. At [api.slack.com/apps](https://api.slack.com/apps), create an app in your workspace.
-2. Under **OAuth & Permissions → User Token Scopes**, add `channels:history`, `channels:read`, `groups:history`, `groups:read`, `im:history`, `im:read`, `im:write`, `mpim:history`, `mpim:read`, `chat:write`, `search:read`, `users:read`, and `users:read.email`.
+For alerts about requests and notes, [set up Slack notifications](../workspace/notifications.md#send-checkpoints-and-notes-to-slack).
+
+### Use your own Slack app
+
+[Slack limits some apps](https://docs.slack.dev/reference/methods/conversations.history/) to 15 messages per request for channel history. If this slows down a review, you can use an internal Slack app.
+
+> The token below replaces the Slack connection token for agents. Every project in your organization can use it.
+
+1. [Create a Slack app](https://api.slack.com/apps) in your workspace.
+2. Under **OAuth & Permissions** > **User Token Scopes**, add the scopes listed below.
 3. Select **Install to Workspace** and copy the **User OAuth Token**.
-4. In **Settings → Secrets**, add it as `SLACKCLI_TOKEN`.
+4. Ask an organization admin to save the token in **Workspace settings** > **Secrets** as `SLACKCLI_TOKEN`.
 
-Agents then use this token instead of the Slack connection. Like every secret, it reaches every project in the organization, with or without the Slack connection.
-
-> This page is about agents working in Slack. To get approval requests in Slack, see [Notifications](../workspace/notifications.md).
+| Access | User token scopes |
+| --- | --- |
+| Channels | `channels:history`, `channels:read`, `groups:history`, `groups:read` |
+| Direct messages | `im:history`, `im:read`, `im:write`, `mpim:history`, `mpim:read` |
+| Posts and search | `chat:write`, `search:read` |
+| People | `users:read`, `users:read.email` |
 
 ## Services without an MCP server
 
-If a service only has an API, Assistant can write a script to call it. Store the API key in [Secrets](secrets.md).
+If a service offers a REST API, Assistant can write a Python script to call it. Store the API key in [Secrets](./secrets.md). Give Assistant only the secret's name.
 
 ## Reconnect a service
 
-If a connection expires, the project's **Connections** page shows a warning. An admin can reconnect it there or in **Settings → MCP Connections**.
+If a service rejects a connection, Pump Up shows **Reconnect needed** and alerts organization admins. Affected runs show **Stopped**. Pump Up skips scheduled runs for that project while the connection is unavailable.
+
+An organization admin can restore access.
+
+1. Open the project's **Connections** page or **Workspace settings** > **MCP Connections**.
+2. Select the reconnect button on the affected connection.
+3. For OAuth, sign in again. For an API key, enter the new **Header name** and **Header value**.
+
+When all the project's connections are active, Pump Up resumes the runs it stopped for this reason.
+
+If the connection is active but a tool call still fails, [check the connected account’s permissions](../help/troubleshooting.md#an-agent-cannot-access-a-connected-service).
 
 ## Remove a connection
 
-The project's owner removes it from the project on the project's **Connections** page. To remove it from the workspace, remove it from each project that uses it first. Then an admin can remove it in **Settings → MCP Connections**. This doesn't revoke access in the service itself.
+- To remove access from one project, a project owner opens **Project settings** > **Connections** and selects `×` on the connection.
+- To disconnect a service from the workspace, remove it from every project that uses it. An organization admin can then disconnect it in **Workspace settings** > **MCP Connections**.
+
+Removing a connection leaves the token active. Revoke it in the external service if you no longer need it.
+
+## See also
+
+- [Manage secrets](./secrets.md)
+- [Notifications and Slack](../workspace/notifications.md)
+- [Stop or resume a run](../runs/stop-resume.md)

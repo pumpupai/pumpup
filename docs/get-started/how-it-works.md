@@ -1,45 +1,54 @@
 ---
 title: "How Pump Up works"
-description: "How projects, agents, runs, and requests fit together."
-featurebase_id: "7239460"
+description: "See how agents follow your rules, handle several cases at once, and pause for decisions."
 ---
 
-## Projects and agents
+A **project** holds the agents, tools, and data for one job. You build and change the app in **Assistant**. Once you approve the plan, the agents can work in the background even when you close Pump Up.
 
-A project contains the agents that run one company process, such as customer support, and the things they share, such as instructions, files, and connections to your tools. Each agent has its own instructions and a workflow, which is a list of steps like **Read inbox**, **Triage**, and **Apply decisions**.
+## Decide what the agent can do
 
-You build and change a project by describing what you want in its **Assistant**. Assistant asks questions, shows you a plan, and builds the project once you approve it. It can also write scripts for steps that should run the same way every time.
+Each agent has [instructions](../build/instructions.md), a set of tools, and a [workflow](../build/workflows.md). The instructions tell the agent what to accomplish. The workflow defines which steps it can take and when it can move between them. Within each step, the agent decides how to get the work done.
 
-## Runs
+For example, a sales agent can choose which features to show in a demo based on what a prospect asks for. You can require it to get your approval before saving the agenda. If you always need the same calculation, such as a price based on seat count, give the agent a [Python script](../build/python-sandbox.md) for that step.
 
-A run is one piece of work, such as one inbox review or one listing to assess. Each run has its own input, history, and output, so many runs can be in progress at once.
+## Start a run for each case
 
-You can see an agent's runs on its **Progress** board, with a column for each workflow step. Open a run to see what the agent did and what it produced.
+A **run** is one agent working on one case. If ten people submit a [demo request form](../runs/forms.md), Pump Up starts ten runs. Each has its own input, history, and output. One run can wait for your answer while the others continue.
 
-| Status | Meaning |
-| --- | --- |
-| Running | The agent is working |
-| Waiting for input | The agent needs a person |
-| Done | The run has finished |
-| Stopped | Someone stopped it |
-| Error | Something went wrong |
+You can also [start a run manually](../runs/start.md#start-a-run-manually), set a [schedule](../runs/schedules.md), or send a [webhook](../connections/webhooks.md). An agent that finds a list of items can start [parallel runs](../runs/parallel-runs.md) of another agent and combine the findings in a report.
 
-## Requests
+## Follow the work
 
-When an agent needs a decision or missing information, it creates a request and the run pauses. The project's **Inbox** collects requests from all its agents. Once someone answers, the agent carries on.
+Open **Agents** and select **Full instructions and runs** > **Progress**. Each column on the board is a workflow step. A run's status tells you what is happening at that step.
 
-## Parallel work
+For example, two requests can reach the approval step together. When you approve one agenda, its card moves on. The other stays at that step with the status **Waiting for input**. [Check the run status](../runs/track.md#run-statuses) if a card stops moving.
 
-An agent can start runs of other agents in the same project. A watch-search agent, for example, can start one assessment run per listing, wait for all of them, and then build a shortlist. Each assessment has its own run you can open, and any decision it needs appears in the Inbox.
+## Review a decision
 
-## Improving a project
+When the agenda is ready, the agent sends an approval request to the project's [Inbox](../runs/inbox.md). Any project member can review it. Select **Open run** to see the original form submission and the steps the agent took.
 
-Ask the project's **Assistant** to review a finished run:
+If you select **More** > **Edit & approve**, you can change the agenda for this demo. The run resumes with your changes. Its history records who answered and what the agent did next.
 
-```text
-Review the last inbox review.
-```
+Agents can also request missing information or a file. A note under **Notifications** needs no reply.
 
-Assistant reads the run's history, explains what went wrong, and suggests changes. It only applies them after you approve.
+## Decide what to keep between runs
 
-Changes take effect immediately, including for runs already in progress.
+Each run starts with its own conversation. You decide which information agents share across runs.
+
+- Use a [table](../build/tables.md) for records such as approved agendas. An agent can look up previous demos for the same company.
+- Use the [scratch pad](../build/context.md#metadata-and-scratch-pad) for a small value such as the time of the last CRM sync.
+- Use a [context file](../build/context.md) for reference material such as your product guide.
+
+To see patterns across requests, ask Assistant to publish a weekly [report](../build/reports.md) in **Results** showing the features prospects ask about most.
+
+## Change the rules for future demos
+
+A project owner can open a run and select **Discuss with Assistant**. For example, if a prospect asked about migrating data and the agenda missed it, ask Assistant to check for migration questions in every request.
+
+[Changes to instructions](../build/projects.md#improve-and-change-a-workflow) apply to future runs. Active runs pick them up on the agent's next turn.
+
+## See also
+
+- [Build and change an app](../build/projects.md)
+- [Track progress and results](../runs/track.md)
+- [Technical reference](../reference/architecture.md)
