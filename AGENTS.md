@@ -65,6 +65,7 @@ Lifecycle: issue → `/draft-plan <#>` inside Plan mode → implement → `/clos
 - **Redundant code is deleted, not left as insurance.** "Harmless, it's idempotent" is not a reason to keep a second call path — duplicate paths swallow the bugs that would otherwise surface. When something becomes redundant, say so and remove it
 - **Config values are assumed present** — never guard blank/missing keys or add disabled-fallbacks for unconfigured services. A missing config value is a deploy mistake, not a state to handle. Test mode is the one sanctioned off-switch
 - **If something won't work, needs a workaround, or would need a design change beyond the approved plan — stop and ask.** Don't implement an alternative, and don't add guards, sentinels, or tests for states the plan doesn't name
+- **If an MCP server or external source needed for the task is missing, disconnected, or fails — stop immediately and tell me before doing the rest of the work.** Do not guess around missing context or continue without it
 - Chesterton's fence: find out why something exists before changing it. Read the actual error before reaching for a workaround, and `git log` to find what changed
 - Preserve existing structure when editing — helpers, debug markers, comment style, ordering. Don't fold a side-edit into a task
 
