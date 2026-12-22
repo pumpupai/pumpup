@@ -111,10 +111,14 @@ public class CeAiConfig {
     var apiKey = llmProps.apiKey();
     if (apiKey == null || apiKey.isBlank())
       throw new IllegalStateException("app.llm.api-key is required when app.llm.provider=gemini");
+    // GenAI SDK 2.x defaults Developer API clients to v1, which rejects tool calling and preview models
     var client = Client.builder()
         .apiKey(apiKey)
         .vertexAI(false)
-        .httpOptions(HttpOptions.builder().timeout((int) MODEL_TIMEOUT.toMillis()).build())
+        .httpOptions(HttpOptions.builder()
+            .apiVersion("v1beta")
+            .timeout((int) MODEL_TIMEOUT.toMillis())
+            .build())
         .build();
     var defaultOptions = GoogleGenAiChatOptions.builder()
         .model(llmProps.model())

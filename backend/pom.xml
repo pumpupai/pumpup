@@ -54,9 +54,10 @@
     <errorprone.version>2.54.0</errorprone.version>
     <nullaway.version>0.14.4</nullaway.version>
     <!-- MCP client OAuth (discovery, CIMD / DCR registration, security configurer); see tech-docs/current/connections.md -->
-    <!-- 0.2.0 snapshot: #124 (refresh `resource`), #108, #109 (CIMD-then-DCR manager), #145 (configurer base URL);
-         the 0.1.15 release has none of them. Pinned to the 2026-12-07 build -->
-    <mcp-client-security.version>0.2.0-20261207.163223-8</mcp-client-security.version>
+    <!-- 0.2.0 snapshot: #124 (refresh `resource`), #108, #109 (CIMD-then-DCR manager), #145 (configurer base URL),
+         #156 (ProtectedResourceValidator), SEP-2352 (auth-server migration); 0.1.15 has none of them.
+         Pinned to the 2026-12-22 build -->
+    <mcp-client-security.version>0.2.0-20261222.205024-27</mcp-client-security.version>
     <!-- the version Spring AI 2.1.0's LuceneToolIndex builds against -->
     <lucene.version>9.12.3</lucene.version>
 

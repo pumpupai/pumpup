@@ -46,7 +46,7 @@ app:
     summary-model: ${app.llm.model}
   agent:
     # Hosted agent turn — see pumpup.core.agent.RunAgentService.
-    model: gemini-4-hydrogen
+    model: gemini-helium
     thinking-level: LOW
     max-output-tokens: 16384   # a runaway reply ends here, ~125 s, before the HTTP timeout; thinking counts too
     recent-events: 30   # event-history prefix shown on a run's first turn

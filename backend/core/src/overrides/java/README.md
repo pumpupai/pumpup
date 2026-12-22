@@ -17,7 +17,7 @@ A dependency bump (`/backend-update`) checks every row: delete the file and its 
 | `org/springframework/security/oauth2/client/registration/ClientRegistrations.java` | Shadow (spring-security 7.2.1) | spring-projects/spring-security#20022 | The fix is released |
 | `pumpup/infra/ai/PUGoogleGenAiChatModel.java` | Subclass | spring-projects/spring-ai#7459 | Upstream keeps `finishMessage` |
 | `pumpup/infra/ai/GeminiSafeToolCallback.java` | Subclass | spring-projects/spring-ai#7071 | Upstream sends `parametersJsonSchema` |
-| `pumpup/infra/auth/oauth2client/LenientMcpMetadataDiscoveryService.java` | Subclass | spring-ai-community/mcp-security#105 | Upstream relaxes the resource check |
+| `pumpup/infra/auth/oauth2client/LenientMcpMetadataDiscoveryService.java` | Subclass | spring-ai-community/mcp-security#105 | Upstream adds a 2025-03 no-metadata fallback (prefix check now uses #156's `ProtectedResourceValidator`) |
 
 ## Workarounds inside our own code
 
