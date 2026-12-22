@@ -49,7 +49,7 @@ import pumpup.io.rest.PublicConfigProvider;
 public class CoreTestConfig {
 
   /// The docs index every assistant prompt holds in the suite, served locally so no test reaches the docs site.
-  public static final String DOCS_INDEX = "- [Manage secrets](https://help.pumpup.com/connections/secrets.md): Store API keys.";
+  public static final String DOCS_INDEX = "- [Manage secrets](https://docs.pumpup.com/connections/secrets.md): Store API keys.";
   private static final HttpServer DOCS_SERVER = startDocsServer();
 
   /// Points the assistant's docs index at [#DOCS_SERVER].

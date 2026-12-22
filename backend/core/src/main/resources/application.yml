@@ -85,7 +85,7 @@ app:
     max-output-tokens: 24576   # higher than a run's for more thinking and whole agent definitions; ~190 s, under the timeout
     compact-at-tokens: 250000   # estimated tokens of the active transcript, attachments included, that start a compaction
     keep-events: 30             # the newest events stay active; older ones are archived behind an LLM summary
-    docs-index-url: https://help.pumpup.com/llms.txt   # read through ReadUrl, cached for 6 hours
+    docs-index-url: https://docs.pumpup.com/llms.txt   # read through ReadUrl, cached for 6 hours
   upload:
     # Synchronous multipart upload to the object store; see pumpup.core.upload.UploadService.
     max-size: 50MB      # keep in step with spring.servlet.multipart.max-file-size
