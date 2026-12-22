@@ -38,7 +38,7 @@ services:
 
   pumpup:
     image: ${PUMPUP_IMAGE:-pumpupai/pumpup:latest}
-    mem_limit: 2g
+    mem_limit: 1g
     # Runs as root in the demo stack so named volumes and /var/run/docker.sock work out of the box.
     # For production, drop to `user: "1000:1000"` with `group_add: ["${DOCKER_GID}"]` and chowned host dirs.
     user: "0:0"
@@ -52,6 +52,8 @@ services:
     environment:
       SPRING_CONFIG_ADDITIONAL_LOCATION: file:/config/pumpup.yaml,file:/config/users.yaml
       PUMPUP_SANDBOX_IMAGE: ${PUMPUP_SANDBOX_IMAGE:-pumpupai/pumpup-sandbox:latest}
+      # Override GC/heap flags if raising mem_limit (default: SerialGC, MaxRAMPercentage=60.0):
+      # JAVA_TOOL_OPTIONS: "-XX:+UseG1GC -XX:MaxRAMPercentage=55.0 -XX:GCTimeRatio=4 -XX:MinHeapFreeRatio=20 -XX:MaxHeapFreeRatio=30 -XX:G1PeriodicGCInterval=60000"
     volumes:
       - ./pumpup.yaml:/config/pumpup.yaml:ro
       - ./users.yaml:/config/users.yaml:ro

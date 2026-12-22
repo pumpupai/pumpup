@@ -42,7 +42,7 @@ docker buildx build --progress=plain \
   -f ../docker/app.Dockerfile \
   --build-arg JAR_PATH="backend-ce-{{vars.APP_VERSION}}.jar" \
   --build-arg AOT_PROFILE="aot" \
-  --build-arg DEFAULT_JAVA_TOOL_OPTIONS="-Dpu.cache.dir=/var/app/cache" \
+  --build-arg DEFAULT_JDK_JAVA_OPTIONS="-Dpu.cache.dir=/var/app/cache" \
   --build-arg OCI_TITLE="pumpup-ce" \
   --build-arg OCI_SOURCE="https://github.com/pumpupai/pumpup" \
   --build-arg OCI_REVISION="$(git rev-parse HEAD)" \

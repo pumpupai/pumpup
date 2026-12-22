@@ -84,8 +84,10 @@ LABEL org.opencontainers.image.title="${OCI_TITLE}" \
       org.opencontainers.image.version="${OCI_VERSION}" \
       org.opencontainers.image.created="${OCI_CREATED}"
 
-ARG DEFAULT_JAVA_TOOL_OPTIONS=""
+ARG DEFAULT_JAVA_TOOL_OPTIONS="-XX:+UseSerialGC -XX:MaxRAMPercentage=60.0 -XX:MinHeapFreeRatio=20 -XX:MaxHeapFreeRatio=30"
+ARG DEFAULT_JDK_JAVA_OPTIONS=""
 ENV JAVA_TOOL_OPTIONS="${DEFAULT_JAVA_TOOL_OPTIONS}" \
+    JDK_JAVA_OPTIONS="${DEFAULT_JDK_JAVA_OPTIONS}" \
     TZ=UTC
 
 USER 1000:1000
@@ -97,11 +99,6 @@ ENTRYPOINT [ \
   "--enable-preview", \
   "--enable-native-access=ALL-UNNAMED", \
   "--add-modules=jdk.management.agent", \
-  "-XX:MaxRAMPercentage=55.0", \
-  "-XX:GCTimeRatio=4", \
-  "-XX:MinHeapFreeRatio=20", \
-  "-XX:MaxHeapFreeRatio=30", \
-  "-XX:G1PeriodicGCInterval=60000", \
   "-XX:+ExitOnOutOfMemoryError", \
   "-XX:+HeapDumpOnOutOfMemoryError", \
   "-XX:HeapDumpPath=/var/app/cache/", \
