@@ -46,7 +46,7 @@ The workflow also fails when the generated RPC stubs differ from the committed f
 
 Workflows: `lint.yml`, `test-backend.yml`, `test-frontend.yml` and `release-images.yml`. The deploy workflow is in the private repo.
 
-A release is one commit that sets the version in `VERSION`, `backend/pom.xml` and `frontend/package.json`, with the tag `v<semver>`. The tag starts `release-images.yml`, which pushes the images to Docker Hub. The GitHub Release is published by hand when the images are up.
+A release is one commit that sets the version in `VERSION`, `backend/pom.xml` and `frontend/package.json`, with the tag `v<semver>`. The tag starts `release-images.yml`, which pushes the images to Docker Hub and attaches `pumpup-docker.tar.gz`, `install.sh` and `checksums.txt` to a draft GitHub Release. The GitHub Release is published once the images are up (by `/deploy` or by hand).
 
 ## Static analysis & formatting
 

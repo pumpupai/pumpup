@@ -16,18 +16,17 @@ Pump Up runs repeatable business processes with an AI agent and keeps a person i
 
 ## Quickstart (Docker Compose)
 
-Start Pump Up Community Edition locally in two minutes with MongoDB 8 included:
+Start Pump Up Community Edition in two minutes with MongoDB 8 included (no `git` required):
 
 ```bash
-cd docker
-cp pumpup.example.yaml pumpup.yaml
-# Set your LLM provider and API key in pumpup.yaml (OpenAI, DeepSeek, OpenRouter, Gemini, or Ollama)
-docker compose up -d
+curl -fsSL https://github.com/pumpupai/pumpup/releases/latest/download/install.sh | bash
+# Set your LLM provider and API key in pumpup/pumpup.yaml (OpenAI, DeepSeek, OpenRouter, Gemini, or Ollama)
+cd pumpup && docker compose up -d
 ```
 
 Open `http://localhost:8080` and sign in with the demo account (`admin@pumpup.local` / `password`).
 
-See [docker/README.md](./docker/README.md) for managing users in `users.yaml`, automatic HTTPS with Caddy, and production hardening.
+See [docker/README.md](./docker/README.md) for manual tarball download, upgrading, managing users in `users.yaml`, automatic HTTPS with Caddy, and production hardening.
 
 ## Build from source
 

@@ -147,6 +147,7 @@ function RailProjectButton(p: { project: RailProject }) {
               Settings
             </Menu.Item>
             <Menu.Item
+              disabled={project.deleting}
               // Only the bin is red; the confirm dialog carries the warning.
               leftSection={
                 <Box c="red" component="span" display="flex">

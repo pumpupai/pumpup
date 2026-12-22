@@ -6,27 +6,50 @@ Pump Up Community Edition is licensed under the [Business Source License 1.1](..
 
 ### Prerequisites
 - Docker Engine / Docker Desktop with Compose v2
+- `curl` and `openssl`
 - An LLM API key (OpenAI, DeepSeek, OpenRouter, Google Gemini Developer API, or a local Ollama server)
 
 ### Steps
 
-1. **Create your config**:
+1. **Download the Docker bundle and generate `pumpup.yaml`**:
    ```bash
-   cd docker
+   curl -fsSL https://github.com/pumpupai/pumpup/releases/latest/download/install.sh | bash
+   ```
+   This verifies the SHA-256 checksum, extracts the Compose files into `./pumpup` (override with `PUMPUP_DIR`), and creates `pumpup.yaml` with a fresh MongoDB encryption key.
+
+   *Without piping to bash:*
+   ```bash
+   mkdir -p pumpup && cd pumpup
+   curl -fsSL https://github.com/pumpupai/pumpup/releases/latest/download/pumpup-docker.tar.gz | tar xz
    cp pumpup.example.yaml pumpup.yaml
    ```
-   Edit `docker/pumpup.yaml` and set `app.llm.api-key` (plus `app.llm.provider`, `base-url`, and `model` if you are not using OpenAI).
 
-2. **Start the stack** (from `docker/`):
+2. **Add your LLM key**:
+   Edit `pumpup/pumpup.yaml` and set `app.llm.api-key` (plus `app.llm.provider`, `base-url`, and `model` if you are not using OpenAI).
+
+3. **Start the stack** (from `pumpup/`):
    ```bash
+   cd pumpup
    docker compose up -d
    ```
-   This pulls `pumpupai/pumpup:latest` and `pumpupai/pumpup-sandbox:latest` from Docker Hub (`linux/amd64` and `linux/arm64`). To run locally built images instead, build them (`mise run //:build && mise run //:build-local-sandbox`) and run `PUMPUP_IMAGE=pumpup-ce:local PUMPUP_SANDBOX_IMAGE=pumpup-sandbox:local docker compose up -d`.
+   This pulls `pumpupai/pumpup:latest` and `pumpupai/pumpup-sandbox:latest` from Docker Hub (`linux/amd64` and `linux/arm64`). To run locally built images from a source checkout instead, build them (`mise run //:build && mise run //:build-local-sandbox`) and run `PUMPUP_IMAGE=pumpup-ce:local PUMPUP_SANDBOX_IMAGE=pumpup-sandbox:local docker compose up -d`.
 
-3. **Sign in**:
-   Open <http://localhost:8080> and sign in with the demo account in `docker/users.yaml`:
+4. **Sign in**:
+   Open <http://localhost:8080> and sign in with the demo account in `users.yaml`:
    - Email: `admin@pumpup.local`
    - Password: `password`
+
+## Upgrading
+
+Pull the latest server and sandbox images, then recreate the stack:
+
+```bash
+docker compose pull
+docker pull pumpupai/pumpup-sandbox:latest
+docker compose up -d
+```
+
+If a release updates `docker-compose.yml` or Caddy config, re-run the installer against your install directory (`PUMPUP_DIR=. curl ... | bash` or `curl ... | PUMPUP_DIR=. bash`). Existing `pumpup.yaml` and `users.yaml` files are preserved.
 
 ## Managing Users (`users.yaml`)
 
@@ -48,8 +71,8 @@ Replace the default `admin@pumpup.local` demo user before exposing Pump Up outsi
 
 ## Production Hardening
 
-### 1. Generate a Real MongoDB CSFLE Encryption Key
-Replace the placeholder `app.third-party.mongo.local-encryption-key` in `pumpup.yaml` before storing any OAuth tokens or secrets:
+### 1. Back Up (or Generate) Your MongoDB CSFLE Encryption Key
+`install.sh` generates a fresh 96-byte key in `pumpup.yaml` automatically. If you extracted the tarball manually, replace the placeholder `app.third-party.mongo.local-encryption-key` in `pumpup.yaml` before storing any OAuth tokens or secrets:
 
 ```bash
 openssl rand -base64 96 | tr -d '\n'

@@ -25,9 +25,19 @@ export function useDeleteProject(projectService: ProjectService) {
     }
   }
 
+  function confirmDelete(project: { id: ObjectId; name: string }) {
+    if (del.isPending) {
+      return;
+    }
+    confirmDeleteProject(project.name, () => {
+      if (!del.isPending) {
+        del.mutate(project.id);
+      }
+    });
+  }
+
   return {
-    confirmDelete: (project: { id: ObjectId; name: string }) =>
-      confirmDeleteProject(project.name, () => del.mutate(project.id)),
+    confirmDelete,
     deleting: del.isPending,
   };
 }

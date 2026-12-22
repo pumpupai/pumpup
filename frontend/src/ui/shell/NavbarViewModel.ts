@@ -35,6 +35,8 @@ export type RailProject = {
   onDragEnd: () => void;
   /// The user owns it, so a right click opens its menu (Settings, Delete); otherwise the browser's own shows.
   canManage: boolean;
+  /// A project delete is in flight: disables the rail's Delete menu item until it settles.
+  deleting: boolean;
   /// Asks, then deletes the project.
   onDelete: () => void;
 };
@@ -52,7 +54,7 @@ export function useNavbarViewModel(rpc: Rpc, assistantChat: ChatTurns, projectSe
   const [order, setOrder] = useProjectOrder();
   /// The project being dragged in the rail; null when none.
   const [draggingId, setDraggingId] = useState<string | null>(null);
-  const { confirmDelete } = useDeleteProject(projectService);
+  const { confirmDelete, deleting } = useDeleteProject(projectService);
 
   // Projects the order does not name yet (new ones) go last; a stable sort keeps them in the list's order.
   const projects = R.sortBy(projectsQuery.data?.items ?? [], (project) => {
@@ -77,6 +79,7 @@ export function useNavbarViewModel(rpc: Rpc, assistantChat: ChatTurns, projectSe
       onDragEnter: () => moveDragged(project.id),
       onDragEnd: () => setDraggingId(null),
       canManage: isProjectOwner(project),
+      deleting,
       onDelete: () => confirmDelete(project),
     }),
   );
