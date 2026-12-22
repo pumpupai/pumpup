@@ -1,37 +1,48 @@
 ---
 title: "Agent instructions"
-description: "The rules an agent follows on every run."
-featurebase_id: "2100590"
+description: "Set rules for all agents in a project or for one agent."
 ---
 
-An agent's instructions say what it does, what rules it follows, and when it must ask a person. Assistant writes them when it builds the agent, and they apply to every run.
-
-For example, an inbox agent's instructions might say to prioritize customers, skip newsletters, and ask before sending any reply.
-
-Instructions in the project's **Settings** apply to every agent in the project.
+Instructions tell an agent what to do on each run. They can specify which tools to use, what to record, and when to ask for approval. **Assistant** writes the first set of instructions when it builds the workflow.
 
 ## View instructions
 
-Open **Agents**, select the agent, and open the **Instructions** tab.
+Open **Agents** in the sidebar.
 
-## Change instructions
+| To see | Select |
+| --- | --- |
+| Rules for the whole project, such as a refund policy | **Instructions shared by all agents** |
+| Rules for one agent, such as how to score a lead | **Full instructions and runs** on the agent's card, then **Instructions** |
 
-The project owner can change instructions in **Assistant**:
+You can also view shared instructions in **Project settings** > **Settings**, under **Shared agent context**.
+
+## Update instructions
+
+The instructions are read-only on these pages. A project owner can ask **Assistant** to change them.
 
 ```text
-Ask for my approval before sending any reply that mentions a refund.
+Ask for approval before sending an email to an enterprise customer.
 ```
 
-To fix a bad result, point Assistant at the run:
+To correct a mistake, open the run and select **Discuss with Assistant**. Explain which decision was wrong.
 
 ```text
-In the last run, a delivery receipt was marked as needing a reply. Fix this.
+This morning's report counted our test accounts as customers who stopped during setup.
+Exclude accounts with an @acme.com email address.
 ```
 
-Assistant explains what happened and suggests a change. Nothing changes until you approve.
+Check the updated rule on the **Instructions** tab. Active runs use it on the agent's next turn.
 
-## Instructions, files, or run input?
+## Where to put information
 
-- **Instructions:** rules for every run.
-- **[Files](context.md):** longer reference material, like a refund policy.
-- **[Run input](../runs/start.md):** details for one run, like an order number.
+| Use | For | Example |
+| --- | --- | --- |
+| **Instructions** | A rule for every run | Ask for approval before issuing a refund over $250. |
+| [Context files](./context.md) | Reference documents and scripts | A refund policy or a script to calculate the refund |
+| [Run input](../runs/start.md) | Details for one case | The order number and amount to refund |
+
+## See also
+
+- [Agent workflows](./workflows.md)
+- [Add files and context](./context.md)
+- [Build and change an app](./projects.md)

@@ -48,6 +48,7 @@ PORT = "{% set s = env.PU_SLOT | int %}{{ 8080 + s }}"
 PU_WEB_PORT = "{% set s = env.PU_SLOT | int %}{{ 5173 + s }}"
 # Loopback-bound JMX for the admin MBeans.
 PU_JMX_PORT = "{% set s = env.PU_SLOT | int %}{{ 9020 + s }}"
+PU_DOCS_PORT = "{% set s = env.PU_SLOT | int %}{{ 3000 + s }}"  # mint dev (docs/)
 PU_SANDBOX_RPC_PORT = "{% set s = env.PU_SLOT | int %}{{ 8090 + s }}"   # sandbox RPC connector
 PU_API_TARGET = "http://localhost:{{ env.PORT }}"              # Vite /rpc proxy -> this BE
 # SPA origin allow-list (CORS), comma-joined.

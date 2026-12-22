@@ -132,7 +132,7 @@ function WebhookCard(p: { vm: AgentTriggersVM; note?: string }) {
               aria-label="Webhook docs"
               color="gray"
               component="a"
-              href="https://help.pumpup.com/reference/webhooks"
+              href="https://docs.pumpup.com/reference/webhooks"
               rel="noreferrer"
               target="_blank"
               variant="subtle"

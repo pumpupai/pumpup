@@ -1,44 +1,60 @@
 ---
 title: "Notifications and Slack"
-description: "Find out when an agent needs you."
-featurebase_id: "9724735"
+description: "Choose which requests, notes, and errors you want to hear about. Send project alerts to Slack."
 ---
 
-Agents tell project members when they need a decision, and send notes about what they did: a report, a change they made, an alert.
+Open **Inbox** > **Requests** for decisions that need an answer. Open **Notifications** for notes you can read without replying. On Pump Up Cloud, you can also receive alerts by email, Slack, or web push.
 
-| Event | Sent to |
-| --- | --- |
-| Agent needs approval or information | Email, Slack, and push; the request waits in the project's **Inbox** |
-| Agent sent a note | Pump Up, email, Slack, and push |
-| Run failed or hit a problem | Email and push |
-| Member joined, project created or deleted, low or no credits, a connection needs reconnecting | Email to admins (always sent) |
+## What triggers notifications
 
-## Notes in Pump Up
+| Event | Who receives it | Where it appears |
+| --- | --- | --- |
+| An agent asks for approval or information | Project members | **Requests**, email, Slack, push, and an alert in the app |
+| An agent sends a note | Project members | **Notifications**, email, Slack, push, and an alert in the app |
+| An agent reports an error or a run stops or fails | Project members | Email, push, and an alert in the app |
+| A member joins, a project is created or deleted, credits run low or run out, or a connection expires | Organization admins | Email |
 
-Notes show in the project's **Inbox**, on the **Notifications** tab. A new note also pops up while you work; click it to open its run. Opening a note marks it read; **Dismiss** clears it.
+Only project members receive personal alerts about runs. An organization admin must also belong to the project to receive them.
 
-## Push notifications
+Pump Up sends the first email and push alert for a project immediately. It groups further alerts of the same type over the next 5 minutes into one summary. Slack and in-app alerts arrive separately as each event occurs.
 
-Get push notifications on each device you use, even with Pump Up closed.
+## Read in-app notes
 
-1. Open **Settings → Preferences**.
-2. Next to **Push on this device**, choose **Enable**, then allow notifications when your browser asks.
+1. Open **Inbox** > **Notifications**.
+2. Select a note to read it. Pump Up marks it as read.
+3. Select **Open run** to check the run that sent it.
 
-You can also choose **Enable** on the banner above the **Notifications** tab. Click a push to open its run or request. To stop push on a device, choose **Disable** there.
+Select **Dismiss** to clear one note or **Dismiss all** to clear the list.
 
-On iPhone and iPad, push works only from Pump Up on your Home Screen: in Safari, tap **Share**, then **Add to Home Screen**, and open Pump Up from there.
+## Turn on push notifications
 
-If you blocked notifications, allow them for Pump Up in your browser's site settings.
+Push notifications can reach you when Pump Up is closed. Set them up on each device you use.
 
-## Send requests and notes to Slack
+On an iPhone or iPad, open Pump Up in Safari first. Select **Share** > **Add to Home Screen**. Open Pump Up from the Home Screen before you continue.
 
-1. An organization admin connects Slack in **Settings → Slack**.
-2. On the project's **Connections** page, under **Slack**, pick the channels for that project.
+1. Open **Workspace menu** > **Workspace settings** > **Preferences**.
+2. Beside **Push on this device**, select **Enable**.
+3. Allow notifications when your browser asks. If you blocked them earlier, allow them in the browser's site settings and try again.
 
-## Email and push preferences
+Select a notification to open its request or run. To turn off push on this device, select **Disable** in **Preferences**. You can also use the bell in the **Inbox** to turn push on or off.
 
-Open **Settings → Preferences** and choose **Notification preferences**, or use the link at the bottom of any notification email.
+## Send checkpoints and notes to Slack
 
-## Not getting notifications?
+1. An organization admin opens **Workspace settings** > **Slack** and connects the Slack workspace.
+2. A project owner opens **Project settings** > **Connections**. Under **Slack**, the owner selects the channels for requests and notes.
 
-Check that you're a member of the project. Notifications only go to members.
+To let agents search messages or post as part of their work, [connect Slack for agents](../connections/services.md#connect-slack-for-agents).
+
+## Manage email and push preferences
+
+1. Open **Workspace menu** > **Workspace settings** > **Preferences**.
+2. Select **Notification preferences**. Your preferences open in a new tab.
+3. Choose which requests, notes, and errors to receive by email or push.
+
+You can also use the link at the end of a notification email. Organization admins cannot turn off organization alerts.
+
+## See also
+
+- [Answer requests in the Inbox](../runs/inbox.md)
+- [Team and access](./team.md)
+- [Connect services](../connections/services.md)

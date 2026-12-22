@@ -1,28 +1,36 @@
 ---
 title: "Billing and credits"
-description: "How runs use credits, and how to manage your plan."
-featurebase_id: "4221964"
+description: "Check your Pump Up Cloud plan, credit balance, and invoices. See when billing prevents new runs."
 ---
 
-Runs use credits. A short run uses fewer credits than a long research run. Current prices are shown in the app.
+Each Pump Up Cloud plan includes monthly credits. Runs use credits based on how much work the AI model does. Conversations with **Assistant** do not use credits.
 
-Organization admins manage billing.
+Only organization admins can manage billing. The billing portal lists current prices and credit allowances.
 
-## Check your balance
+## View your plan, balance, and invoices
 
-Your balance is in the sidebar. Open **Settings → Plan** for your plan and **Settings → Invoices** for invoices.
+1. Open **Workspace menu** > **Workspace settings**.
+2. Under **Billing**, select **Manage billing**. The portal opens in a new tab.
 
-## When runs are blocked
+Admins receive an email when credits run low or run out. If billing blocks new runs, a banner in Pump Up links to **Manage billing**.
 
-| Situation | New runs |
+## When new runs are blocked
+
+| Billing status | What happens to new runs |
 | --- | --- |
-| Free plan, credits left | Start |
-| Free plan, no credits | Blocked |
-| Paid plan, no credits left | Start, charged at overage rates |
-| Failed payment | Blocked |
+| Any plan with credits left and payments up to date | Runs start as usual. |
+| Free plan with no credits left | Runs cannot start until you receive more credits or upgrade. |
+| Paid plan with no credits left | Runs continue. You pay for extra usage at your plan's overage rate. |
+| Failed payment on any plan | Runs cannot start until the payment succeeds. |
 
-Runs already in progress keep going. Blocked scheduled runs are skipped.
+When credits run out, runs already in progress can finish. While new runs are blocked, Pump Up skips scheduled runs and webhook requests return `402 Payment Required`.
 
 ## Change your plan
 
-Open **Settings → Plan** and pick a plan. Upgrades apply now. Downgrades apply at the end of the billing period.
+Open **Workspace settings** > **Manage billing** and choose a plan in the portal. Upgrades take effect immediately. Downgrades take effect at the end of the billing period.
+
+## See also
+
+- [Schedule runs](../runs/schedules.md)
+- [Start runs from a webhook](../reference/webhooks.md)
+- [Team and access](./team.md)

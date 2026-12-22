@@ -16,7 +16,7 @@ const LINK_INK = "var(--mantine-primary-color-filled)";
 /// A link to one of our pages or docs pages: a grey chip in the text's colour.
 const CHIP = { c: "var(--mantine-color-text)", className: classes.internalLink, underline: "never" } as const;
 /// The public docs site, whose links are chips too.
-const DOCS_ORIGIN = "https://help.pumpup.com";
+const DOCS_ORIGIN = "https://docs.pumpup.com";
 /// How much of a long document shows before "Show more", in px.
 const FOLD_HEIGHT = 300;
 /// GitHub-flavoured Markdown, for tables.

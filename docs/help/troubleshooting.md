@@ -1,47 +1,72 @@
 ---
 title: "Troubleshooting"
-description: "Fixes for common problems."
-featurebase_id: "4087740"
+description: "Find out why a project is missing, a run stopped, or a notification did not arrive."
 ---
 
-Start by opening the run and reading its status and latest **Progress** entries.
+If a run stops, open its page. Read the status at the top and expand the last step under **Progress**. The latest event often tells you what to check next.
 
-## I can't see a project
+## I cannot see a project
 
-Ask the project owner to add you in the project's **Settings**, under **Team**. If the owner has left, an org admin can take the project over in **Settings → Projects**.
+Ask a project owner to [add you to the project](../workspace/team.md#add-someone-to-a-project). Organization membership alone does not give you access.
 
-## The Assistant won't change my project
+If the owners are unavailable, an organization admin can open **Workspace settings** > **Projects** and select **Make me owner**.
 
-Only an owner of the project can change it. Ask an owner to make the change or to make you an owner.
+## Assistant refuses to change my project
 
-## A run is waiting
+Check your role under **Project settings** > **Settings** > **Team**. Members can review runs and answer requests. Only owners can change the setup. Ask an owner to make the change or turn on **Owner** in your row.
 
-It needs an answer. Open the project's **Inbox**.
+## A run is paused with status Waiting for input
 
-## A run is running but nothing is happening
+Select **Answer in Inbox** on the run page or open **Inbox** > **Requests**. [Answer the request](../runs/inbox.md) to continue the run.
 
-Check **Started runs**. The run may be waiting for runs it started, and one of those may need an answer in the Inbox.
+## A run shows Running, but nothing seems to be happening
 
-## A run stopped or failed
+Check **Started runs**. The parent run may be waiting for a child run. Open any child that shows **Waiting for input** and answer its request.
 
-Read its last progress entries, fix the problem, then select **Resume run** from the actions menu.
+## A run stopped or failed with an error
 
-## The agent can't use a service
+1. Check the reason on the run page. If it mentions an expired connection, follow the [connection checks](#an-agent-cannot-access-a-connected-service) below.
+2. A project owner can select **Discuss with Assistant** to review the last step. For failures today, the owner can also select **Fix with Assistant** under **Suggested fixes** in the sidebar.
+3. Once you fix the problem, open the actions menu (`⋮`) and select **Resume run**. Add a note if the agent needs to know what changed.
 
-Check that the service is connected in **Settings → MCP Connections** and listed on the project's **Connections** page. Then check that the connected account can see the records the agent needs.
+If the run shows **Done** but ended on a **Failed** step, [start a new run](../runs/start.md#start-a-run-manually) after you fix the problem.
 
-## A run won't start
+## An agent cannot access a connected service
 
-Check **Settings → Plan**. You may be out of credits or have a failed payment.
+1. Open **Project settings** > **Connections**. If the account is missing, ask a project owner to [add the connection](../connections/services.md#add-a-workspace-connection-to-a-project).
+2. If you see **Reconnect needed**, ask an organization admin to [reconnect the service](../connections/services.md#reconnect-a-service). Affected runs resume when all the project's connections are active.
+3. Check that the connected account can read or change the records the agent needs.
 
-## An upload fails
+## New runs will not start
 
-Check the [supported files](../build/context.md#supported-files).
+On Pump Up Cloud, ask an organization admin to open **Workspace settings** > **Manage billing**. Check for a failed payment or a Free plan with no credits left. See [Billing and credits](../workspace/billing.md).
 
-## A webhook creates duplicate runs
+If only [scheduled runs](../runs/schedules.md#why-a-scheduled-run-might-be-skipped) are missing, check for a paused schedule, an incorrect time zone, or an expired connection.
 
-Send the same event id when retrying an event: the `Idempotency-Key` header with an API key, or the event id header you set for the webhook. See [webhooks](../reference/webhooks.md#avoid-duplicate-runs).
+## A file upload fails
+
+For context files and run inputs, check the [file type](../build/context.md#supported-file-types) and the **50 MB** limit per file.
+
+**Assistant** accepts up to 10 PDFs, images, or text files per message. Upload Word, Excel, and Parquet files as context files or run inputs.
+
+## I am not receiving notifications
+
+1. Check that you belong to the project.
+2. Open **Workspace settings** > **Preferences** > **Notification preferences**. Check which alerts you selected.
+3. For push alerts, check **Push on this device** and the browser's notification permissions. On iPhone and iPad, [add Pump Up to your Home Screen](../workspace/notifications.md#turn-on-push-notifications) first.
+
+## A webhook is creating duplicate runs
+
+Use a different ID for each event and keep the same ID for every retry. Check the header for your authentication mode.
+
+| Mode | Header |
+| --- | --- |
+| **API key** | `Idempotency-Key` |
+| **No key** or **HMAC** | The header configured in **Event id header** on the webhook card |
+| **Standard Webhooks** | `webhook-id` or `svix-id` |
+
+See [Avoid duplicate runs](../reference/webhooks.md#avoid-duplicate-runs).
 
 ## Still stuck?
 
-Send a report through [Feedback](https://feedback.pumpup.com/) with a link to the run.
+Select **Workspace menu** > **Feedback** or open [GitHub Discussions](https://github.com/pumpupai/pumpup/discussions). Include a link to the affected run.

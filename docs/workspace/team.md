@@ -1,41 +1,62 @@
 ---
 title: "Team and access"
-description: "Add people to a project so they can follow its work and answer requests."
-featurebase_id: "2564346"
+description: "Invite people to your organization, give them access to a project, and choose who can change it."
 ---
 
-Add teammates to a project so they can see its runs and answer its requests. Being in your organization doesn't give someone access to every project.
+Inviting someone to your organization gives them an account. To let them see a project, answer requests, or receive run notifications, a project owner must also add them to the project.
 
-## Roles
+## Roles and permissions
 
-| Can… | Member | Owner | Org admin |
-| --- | --- | --- | --- |
-| See runs and requests | Yes | Yes | Only as a member |
-| Start, stop, and resume runs | Yes | Yes | Only as a member |
-| Answer requests | Yes | Yes | Only as a member |
-| Ask Assistant about runs, start and cancel runs, and answer requests from it | Yes | Yes | Only as a member |
-| Change the project in Assistant | No | Yes | Only as an owner |
-| Manage members, owners, files, and deletion | No | Yes | Only as an owner |
-| Manage connections, secrets, and billing | No | No | Yes |
+Your organization role and your role in each project are separate. For example, an organization admin can connect PostHog to the workspace. A project owner decides whether the project uses that connection.
 
-Whoever creates a project becomes its first owner. A project can have several owners. An org admin has no access to a project they aren't a member of.
+| Role | What the role allows |
+| --- | --- |
+| Organization member | Create a project and become its first owner |
+| Organization admin | Invite people, manage workspace connections, secrets, skills, Slack, and billing, and take ownership of a project |
+| Project member | View runs, results, and tables. Start, stop, and resume runs. Submit forms and answer Inbox requests. |
+| Project owner | Do everything a project member can do. Manage access, change the workflow and its connections, upload context files, and delete runs, agents, or the project. |
+
+An organization admin needs project membership to work on runs and project ownership to change the setup. Each project must have at least one owner.
+
+## Invite people to your organization
+
+Only organization admins can send invitations.
+
+1. Open **Workspace menu** at the top left. On a phone, select your avatar.
+2. Select **Invite and manage members**. You can also open **Workspace settings** > **Members**.
+3. Enter the person's email address, choose an organization role, and send the invitation.
 
 ## Add someone to a project
 
-1. If they're not in your organization yet, open the workspace menu and select **Invite and manage members**.
-2. Open the project's **Settings** and add them under **Team**.
+Only project owners can manage the project team.
 
-To make someone an owner, turn on **Owner** in their row. A project always keeps at least one owner.
+1. Open **Project settings** > **Settings**.
+2. Under **General** > **Team**, find the person in **Add a person from your organization**.
+3. Select **Add**.
+4. If the person needs to change the project, turn on **Owner** in their row.
 
-Only project members get the project's notifications, including admins.
+To remove someone's access, select **Remove** in their row. If they are the only owner, make another member an owner first.
 
-## Share Assistant
+## Collaborate in Assistant
 
-Everyone on the project shares one Assistant chat and sees each message with its author and time. While Assistant answers you, you can select **Stop**; what it already did stays.
+Everyone in the project shares one **Assistant** conversation. Each message shows who sent it and when.
+
+Members can ask about a run, query a table, start or stop runs, and answer Inbox requests. Owners can also change the project's agents, instructions, tables, forms, schedules, and connections.
+
+Select **Stop** while Assistant replies to interrupt it. Changes that Assistant has already made stay in place.
 
 ## Take over a project
 
-If a project's owners have left, an org admin can take it over:
+If the owners are unavailable, an organization admin can join the project as an owner.
 
-1. Open **Settings → Projects**. It lists every project in the organization with its owners.
-2. Select **Make me owner** on the project, then confirm. You join its owners.
+1. Open **Workspace menu** > **Workspace settings** > **Projects**.
+2. Find the project and check its current owners.
+3. Select **Make me owner** and confirm.
+
+Existing owners keep their roles unless you change them under **Team**.
+
+## See also
+
+- [Notifications and Slack](./notifications.md)
+- [Connect services](../connections/services.md)
+- [Troubleshooting](../help/troubleshooting.md)

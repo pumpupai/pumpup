@@ -1,0 +1,113 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "Pump Up",
+  "colors": {
+    "primary": "#5b5b4b",
+    "light": "#d0d6d8",
+    "dark": "#5b5b4b"
+  },
+  "background": {
+    "color": {
+      "light": "#fbfbf9",
+      "dark": "#0f0f0f"
+    }
+  },
+  "logo": {
+    "light": "/logo/light.svg",
+    "dark": "/logo/dark.svg",
+    "href": "https://pumpup.com"
+  },
+  "favicon": "/favicon.png",
+  "navbar": {
+    "links": [
+      {
+        "label": "Feedback",
+        "href": "https://github.com/pumpupai/pumpup/discussions"
+      }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "Open Pump Up",
+      "href": "https://app.pumpup.com"
+    }
+  },
+  "navigation": {
+    "groups": [
+      {
+        "group": "Get started",
+        "pages": [
+          "get-started/introduction",
+          "get-started/how-it-works",
+          "get-started/features"
+        ]
+      },
+      {
+        "group": "Skills",
+        "pages": [
+          "examples/skills",
+          "workspace/skills"
+        ]
+      },
+      {
+        "group": "Build an app",
+        "pages": [
+          "build/projects",
+          "build/instructions",
+          "build/workflows",
+          "runs/forms",
+          "build/tables",
+          "build/reports",
+          "build/context",
+          "build/python-sandbox"
+        ]
+      },
+      {
+        "group": "Run and review",
+        "pages": [
+          "runs/start",
+          "runs/schedules",
+          "runs/parallel-runs",
+          "runs/inbox",
+          "runs/results",
+          "runs/track",
+          "runs/stop-resume",
+          "help/troubleshooting"
+        ]
+      },
+      {
+        "group": "Connect tools",
+        "pages": [
+          "connections/services",
+          "connections/mcp",
+          "connections/secrets",
+          "connections/webhooks"
+        ]
+      },
+      {
+        "group": "Workspace",
+        "pages": [
+          "workspace/team",
+          "workspace/notifications",
+          "workspace/billing"
+        ]
+      },
+      {
+        "group": "Self-hosting",
+        "pages": [
+          "self-hosting/docker",
+          "self-hosting/cloud",
+          "self-hosting/production"
+        ]
+      },
+      {
+        "group": "Reference",
+        "pages": [
+          "reference/architecture",
+          "reference/limits",
+          "reference/webhooks"
+        ]
+      }
+    ]
+  }
+}

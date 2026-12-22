@@ -1,29 +1,57 @@
 ---
 title: "Add files and context"
-description: "Give agents reference material, like a style guide or policy."
-featurebase_id: "8873853"
+description: "Give agents files to use on every run and choose where to store shared values."
 ---
 
-Agents do better work when they can read what a person would use for the job, such as your email preferences, example replies, or refund policy.
+Use a context file for material an agent needs on more than one run, such as a style guide or a Python script. Choose who needs the file before you upload it.
 
-| Add it to | Used by |
+| Who needs the file | Where to add it |
 | --- | --- |
-| The project | Every agent in the project |
-| An agent | That agent only |
-| A run's input | That run only |
+| All agents in the project | **Shared agent context** in project settings |
+| One agent on every run | **Data** in the agent's settings |
+| One run only | **Input files** when you [start a run](../runs/start.md#start-a-run-manually) |
 
-## Upload a file
+Project owners can add and remove context files. Project members can view and download them.
 
-1. Open the project's **Settings**, or an agent's **Settings** tab.
-2. Under **Data**, select **Upload file**.
-3. Tell **Assistant** how to use it, for example: `Use example-replies.md as a model for tone.`
+## Upload a context file
 
-Uploading a file with the same name replaces the old one. The project owner can manage files.
+1. For a shared file, open **Project settings** > **Settings** and find **Shared agent context**. For one agent, open **Agents** and select **Full instructions and runs** > **Settings**.
+2. Under **Data** > **Context files**, select **Upload file** and choose the file. A file with the same name replaces the previous version.
+3. Tell **Assistant** when the agent should use the file.
 
-## Supported files
+   ```text
+   Follow outbound-playbook.pdf when you draft replies to LinkedIn prospects.
+   ```
 
-PDF, text (Markdown, CSV, JSON, YAML, XML), Word (`.docx`), Excel (`.xlsx`), JPEG, PNG, GIF, and WebP, up to 50 MB each.
+To remove a file, select the trash icon beside its name. You can also [attach a file in Assistant](./projects.md#share-files-with-assistant) and ask Assistant to save it for one agent or the whole project.
+
+## Supported file types
+
+Context files and run inputs can be up to **50 MB per file**.
+
+| File type | Supported formats |
+| --- | --- |
+| Documents and spreadsheets | PDF, Word (`.docx`), Excel (`.xlsx`) |
+| Text and data | Plain text, Markdown, CSV, JSON, YAML (`.yaml` or `.yml`), XML, Parquet |
+| Images | JPEG, PNG, GIF, WebP |
+
+Pump Up extracts text from documents and spreadsheets so agents can search them. Agents can also read PDFs and images directly.
+
+## Metadata and scratch pad
+
+Under **Data**, you can view two kinds of values.
+
+- **Metadata** holds settings such as Slack channel IDs or report options. Ask Assistant to change a setting.
+- **Scratch pad** appears in project settings. Agents use it to share small values, such as a count or the time of the last check. A project owner can ask Assistant to clear an old value.
+
+Use [Tables](./tables.md) for a growing list of records, such as invoices the agent has checked.
 
 ## Passwords and API keys
 
-Don't put credentials in files, instructions, or Assistant. Use [Secrets](../connections/secrets.md) instead.
+Store passwords, tokens, and API keys in [Secrets](../connections/secrets.md). Keep them out of files, metadata, instructions, and chat messages.
+
+## See also
+
+- [Manage secrets](../connections/secrets.md)
+- [Build and change an app](./projects.md)
+- [Start a run](../runs/start.md)

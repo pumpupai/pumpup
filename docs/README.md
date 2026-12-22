@@ -1,13 +1,13 @@
 # Pump Up public documentation
 
-This folder is the source for the help center at <https://help.pumpup.com>, hosted by Featurebase. Each folder is one help center collection (`featurebase.yml` maps folder to collection). Each page is plain GitHub-flavored markdown with `title` and `description` frontmatter. Link to other pages with relative `.md` links. Page order within a collection is set in the Featurebase dashboard.
+This folder is the source for the help center at <https://docs.pumpup.com>, built with Mintlify. Each page is markdown with `title` and `description` frontmatter. Link to other pages with relative `.md` links. `docs.json` holds the site settings, the navigation and the page order.
 
-## Publishing
+## Working on the docs
 
-- New page or changelog entry: `mise run //docs:new <file>` creates it in Featurebase as a draft and writes its `featurebase_id` into the frontmatter. A file without one fails the sync.
-- Push to `deploy/k8s-prod`: CD (`.github/workflows/public-docs.yml`) runs `sync.py sync`, which publishes every page and deletes live articles that no longer have a file. `mise run //docs:sync --dry-run` shows the payloads locally.
-- Changelog entries live in `changelog/` (frontmatter `title`, `categories` from New, Improved and Fixed, `date`). Write one only for a big change, such as a new feature or a major improvement; never for a small fix or tweak. The sync only ever saves them as drafts; Mandeep publishes each in Featurebase and chooses there whether to email subscribers.
-- To remove a changelog entry, delete it in Featurebase and delete its file in the same deploy. The sync never deletes changelog entries, and a file whose entry is gone fails the sync with a 404.
+- Preview: `mise run //docs:dev` starts the Mintlify preview on `PU_DOCS_PORT`.
+- Check: `mise run //docs:check` validates `docs.json` and the pages, then checks for broken links.
+- New page: add the file, then add its path (without `.md`) to `navigation` in `docs.json`.
+- Changelog entries live in `changelog/` (frontmatter `title`, `categories` from New, Improved and Fixed, `date`). Write one only for a big change, such as a new feature or a major improvement; never for a small fix or tweak.
 
 Do not change product settings or start production runs just to collect screenshots. Use fictional cases for examples. Keep prices and allowances in the app rather than duplicating them here.
 
@@ -31,7 +31,7 @@ Apply these conventions to every public page:
 - Cut repeated explanations, coaching about how to phrase a request, hypothetical scenes, slogans, and reassurance.
 - Describe current behavior. Label illustrative output and distinguish it from a tested result.
 
-The main setup example is inbox management. Explain projects before agents and runs. Keep the path from project creation to its first result short. Use feature examples for different needs, including scheduled reviews, event-driven work, approvals, and team access.
+Use screenshots from the app to show the action described in each guide. Crop out account details and unrelated projects. Identify test data and keep the original captures outside the public docs.
 
 Keep prices and allowances in the app. Use implementation and verified UI behavior for product claims. The external articles are style references, not sources for Pump Up behavior or text to reproduce.
 
@@ -61,7 +61,7 @@ Use implementation and the installed Pump Up PWA to check labels and behavior. I
 | Notifications and billing | `frontend/src/ui/screens/settings/`; `tech-docs/current/{notifications,billing}.md` |
 | Webhook reference | `backend/core/src/main/java/pumpup/core/hitl/WebhookTriggerService.java`; `frontend/src/ui/screens/agents/AgentTriggers.tsx` |
 
-The old help site at <https://docs.pumpup.com> supplied article topics and legacy URLs. Its first-app guide still starts with an external assistant; the current product builds in the project's Chat. Keep the new onboarding path based on current code.
+The old help site, which was also at docs.pumpup.com, supplied article topics and legacy URLs. Its first-app guide still starts with an external assistant; the current product builds in the project's Chat. Keep the new onboarding path based on current code.
 
 ## Website and documentation audit — 2026-10-23
 
@@ -71,5 +71,3 @@ Unresolved before calling the docs fully verified:
 
 - The website still says “with your assistant” in its template and final signup copy. Current project authoring is in the project's Chat. Fix the website separately; do not restore retired authoring instructions to the docs.
 - The website promises a first app in 30 seconds. No timed onboarding test supports that claim in this audit. Avoid repeating the time claim in docs.
-- The quickstart still needs a complete recorded walkthrough with a demonstration mailbox, including connection, first run, request where applicable, and output.
-- Product screenshots and a short demo should come from that verified walkthrough. The output table is explicitly illustrative.

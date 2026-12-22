@@ -1,68 +1,62 @@
 ---
 title: "Start a run"
-description: "Start work manually, from a form, from a webhook, on a schedule, or from another agent."
-featurebase_id: "4062141"
+description: "Choose what starts a run or start one yourself with a message, data, or files."
 ---
 
-A run is one piece of work, like one inbox review or one lead to research. You can start runs yourself, but most ongoing work starts automatically.
+Use a manual run to test an agent or check one case. For recurring work, choose what should start each run.
 
-| Method | Use it when |
+| Start a run | Example |
 | --- | --- |
-| [Manual](#start-a-run-manually) | You want a run now, or you're testing |
-| [Form](#start-from-a-form) | Your team starts the same kind of work often, with the same details |
-| [Webhook](#start-from-a-webhook) | An event in another system should start the work |
-| [Schedule](#start-on-a-schedule) | The work repeats at set times |
-| [Another agent](#start-from-another-agent) | One agent splits work into many runs |
-
-Project members and owners can start runs.
+| [On a schedule](./schedules.md) | Check product usage every 6 hours |
+| [From a webhook](../connections/webhooks.md) | Review a ticket when a customer opens it |
+| [From a form](./forms.md) | Route a demo request to the right person |
+| [From another agent](./parallel-runs.md) | Review each account in a list separately |
+| [Manually](#start-a-run-manually) | Check one account after you change a rule |
 
 ## Start a run manually
 
-1. Open **Agents** and select the agent.
-2. Select **Create manual run**.
-3. Enter a **Run name**. Add any details for this run in **Input text**, **Input data**, or **Input files**.
-4. Select **Create run**.
+Project members and owners can start runs. A manual run uses the same connections as a scheduled run. It can change records or send messages.
 
-You can also ask the project's **Assistant** to start a run.
+1. Open **Agents** in the sidebar.
+2. On the agent's card, select **Full instructions and runs**.
+3. Select **Create manual run**.
+4. Fill in any of the optional fields below.
+5. Select **Create run**. Pump Up opens the run page.
 
-## Start from a form
+![HackerNews Scout overview with Create manual run above the list of recent runs](../images/run-overview.jpg)
 
-A form asks for the details an agent needs, such as an expense's amount, date and receipt.
+| Field | What to enter |
+| --- | --- |
+| **Run name** | A label such as `Check account 4821` |
+| **Input text** | Instructions for this run only |
+| **Input data** | A JSON object with details about the case |
+| **Input files** | [Supported files](../build/context.md#supported-file-types) up to 50 MB each |
 
-1. Open **Forms** in the project.
-2. Select the form, fill it in, and add anything else in **Anything else?**.
-3. Select **Submit**. The new run opens.
-
-Turn on **Submit another** to stay on the form and enter the next one. To add or change a form, ask the project's **Assistant**, for example:
-
-```text
-Add a form for expense claims: amount, date, category and a receipt.
-```
-
-### Share a form with a public link
-
-A public link lets people outside your organization fill in a form without signing in, such as customers sending an intake request. Only the project owner can turn it on.
-
-1. Open **Forms** in the project.
-2. On the form's card, turn on **Make public**.
-3. Select the copy button to copy the link, or select **Go to form** to open it.
-
-Each submit starts a run, and the run page says it came from a public form. The page shows your organization's name and the form, but not the project or agent. To stop the link, turn off **Make public**. The link stops working, and turning it on again makes a new link.
-
-## Start from a webhook
-
-Another system can start a run by calling the agent's webhook, for example once for each new signup. The project owner turns the webhook on in the agent's **Settings** tab under **Triggers**, then copies its URL. See the [webhook reference](../reference/webhooks.md).
+You can also ask **Assistant** to start a run.
 
 ## Start on a schedule
 
-Ask the project's **Assistant**:
+A project owner can open **Triggers** > **Schedules** and select **Edit with Assistant**. Give the time, time zone, and how often to run the agent.
 
 ```text
-Review my inbox every weekday at 7am Pacific time.
+Check PostHog for accounts that stopped during setup every six hours, starting at 8 AM Pacific time.
 ```
 
-See [Schedule runs](schedules.md).
+## Start from a webhook
+
+A project owner can [connect a webhook](../connections/webhooks.md). Each event starts a run with the JSON data the service sends.
+
+## Start from a form
+
+Each submission starts a run with the answers and any uploaded files. Use a [form](./forms.md) inside Pump Up, share a public link, or embed the form on your site.
 
 ## Start from another agent
 
-An agent can start runs of other agents in the same project, such as one assessment run per listing. Each run has its own result. Describe this in **Assistant** when you build the project.
+An agent can start runs of another agent in the same project. It can wait for the results or continue its own work. See [Parallel runs](./parallel-runs.md).
+
+## See also
+
+- [Schedule runs](./schedules.md)
+- [Forms](./forms.md)
+- [Parallel runs](./parallel-runs.md)
+- [Start runs from a webhook](../connections/webhooks.md)

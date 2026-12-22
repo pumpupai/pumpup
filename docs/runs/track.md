@@ -1,39 +1,64 @@
 ---
-title: "Track progress and results"
-description: "See what's running, what needs you, and what finished runs produced."
-featurebase_id: "2939040"
+title: "Run history and status"
+sidebarTitle: "Inspect a run"
+description: "Find a run, check its status, and see the actions and files behind a result."
 ---
 
-| Where | What you see |
+To check one run, open **Agents**, select **Full instructions and runs**, and open **Progress**. Select **Board** to see runs by step or **List** to scan them in a list. Select a run to open its history.
+
+![HackerNews Scout progress board showing finished runs in Scan complete](../images/progress-board.jpg)
+
+## Where to monitor workflows
+
+| To find | Open |
 | --- | --- |
-| Project **Home** | What needs input, recent activity, and results |
-| Agent **Overview** | Run counts and recent runs |
-| Agent **Progress** | Runs on a **Board** or in a **List**, by workflow step |
-| Run page | One run's input, progress, requests, and output |
+| The last run and the next scheduled run | The project sidebar |
+| Up to 5 active runs | **Working on** in the sidebar |
+| Runs that failed today | **Suggested fixes** in the sidebar |
+| Each agent's triggers, steps, and run counts | **Agents** |
+| Recent runs and counts by status | The agent's **Overview** tab |
+| Reports and files shared with the team | **Results** |
+| Events across projects you can access | **Workspace menu** > **Logs**. Filter by agent, run, or date range. |
 
-## Statuses
+## Run statuses
 
-| Status | What to do |
+| Status | Meaning | What to do |
+| --- | --- | --- |
+| **Running** | The agent is working or waiting for child runs. | [Check for unfinished child runs](../help/troubleshooting.md#a-run-shows-running-but-nothing-seems-to-be-happening). |
+| **Waiting for input** | The agent needs an answer. | Select **Answer in Inbox** to [review the request](./inbox.md#open-and-answer-a-request). |
+| **Done** | The run reached a final step. | Check **Output** and the [last step group](../build/workflows.md#step-groups-and-endings). If it was **Failed**, fix the cause and [start a new run](./start.md#start-a-run-manually). |
+| **Stopped** | Someone stopped the run, or a connection expired. | Read the reason. [Reconnect the service](../connections/services.md#reconnect-a-service) or [resume the run](./stop-resume.md#resume-a-run). |
+| **Error** | The agent could not continue. | [Find the error](../help/troubleshooting.md#a-run-stopped-or-failed-with-an-error) and fix it before you [resume](./stop-resume.md#resume-a-run). |
+
+## Inspect a run
+
+The header shows when and how the run started, its status, and the actions menu (`⋮`). Project owners can select **Discuss with Assistant** to ask about a decision.
+
+1. Under **Progress**, expand a step to see its checklist and events in order.
+2. If the agent started [parallel runs](./parallel-runs.md), open **Started runs** to check each one. On a child run, select **Started by** to return to its parent.
+3. Compare **Input**, **Working context**, and **Output**. These appear on the right, or below the steps on a narrow screen.
+
+| Section | Contents |
 | --- | --- |
-| **Running** | Nothing. The agent is working. |
-| **Waiting for input** | Answer the request in the **Inbox**. |
-| **Done** | Read the output. |
-| **Stopped** | Check the reason, then resume if needed. |
-| **Error** | Check what went wrong, fix it, then resume. |
+| **Input** | The text, data, and files that started the run |
+| **Working context** | Data and files the agent used along the way |
+| **Output** | Final values, reports, and files |
 
-**Done** doesn't always mean success. Check the final step and the output.
+In this test run, expand **Request approval** to see what the agent asked. **Output** shows the decision and the note submitted earlier in the run.
 
-## Inside a run
+![A completed test run with Request approval expanded and the decision Approved in Output](../images/approval-history.jpg)
 
-- **Progress** lists the steps the run went through and what the agent did.
-- **Started runs** lists any runs this run started.
-- **Output** has the results. **Input** has what the run started with. **Working** has the agent's notes and files.
-- A file marked **Report** opens the agent's charts, tables and figures in the page.
+## Open reports and Markdown files
 
-## Results
+Select a report or Markdown file in **Output** to open it in the viewer. If a download link has expired, reload the page.
 
-**Results** in the project lists the files its agents published for the team, such as reports and summaries, newest first. Each one links to the run that made it. Filter by agent or by date. To get results here, ask the project's **Assistant** to publish them in a step.
+## Browse published Results
 
-File links expire after a while. Reload the page to get a new one.
+Open **Results** to [find a published report or trace it back to a run](./results.md).
 
-For all activity across your workspace, open the workspace menu and select **Logs**.
+## See also
+
+- [Reports](../build/reports.md)
+- [Parallel runs](./parallel-runs.md)
+- [Stop or resume a run](./stop-resume.md)
+- [Answer requests in the Inbox](./inbox.md)

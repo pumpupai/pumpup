@@ -12,7 +12,7 @@ Pump Up is an AI SaaS providing a human-in-the-loop control panel for ops teams 
 
 - `backend` — Spring Boot 4 / Java 27, one Maven reactor: `common`, `core` (the engine), `ce` (the community edition app), `cloud` (the cloud app: GCP, Clerk, Knock, PostHog, K8s sandbox), `cloud-common` (code shared by `cloud` and the Control Plane)
 - `frontend` — React SPA (Mantine, Vite), community edition and cloud targets
-- `docs` — help center pages and changelog entries as markdown, moving to Mintlify (help.pumpup.com); see its `README.md`
+- `docs` — help center pages and changelog entries as markdown, moving to Mintlify (docs.pumpup.com); see its `README.md`
 - `pylib` — the `pumpup` Python library that agents use in the sandbox (`pumpup.report` first); installed into the sandbox image
 - `tech-docs`, `docker`, `skills`, `.claude` and `.agents` (skills, agents and rules)
 - Any dir named `old/`, `ignored/` or `obsolete/` — dead. Don't read or modify unless explicitly migrating; exclude when grepping: `rg --glob '!**/{old,ignored,obsolete}/**'`

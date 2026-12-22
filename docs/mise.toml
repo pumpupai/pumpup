@@ -1,13 +1,15 @@
-# FEATUREBASE_API_KEY lives in local.env (gitignored via *.env). Paths are relative to where you run the task.
+[tasks.install]
+run = "aube install"
+sources = ["package.json", "aube-lock.yaml"]
+outputs = ["node_modules"]
 
-[tasks.new]
-description = "Create a page or changelog entry in Featurebase as a draft and write its featurebase_id"
-env._.file = "local.env"
-dir = "{{cwd}}"
-usage = 'arg "<file>"'
-run = "uv run {{config_root}}/sync.py new {{usage.file}}"
+[tasks.dev]
+description = "Mintlify preview on PU_DOCS_PORT. Foreground — background + log redirect at the call site."
+alias = ["serve", "default"]
+depends = ["install"]
+run = "aubr dev"
 
-[tasks.sync]
-description = "Push every page to Featurebase (CD does this on deploy/k8s-prod); --dry-run prints instead"
-env._.file = "local.env"
-run = "uv run {{config_root}}/sync.py sync"
+[tasks.check]
+description = "Validate docs.json and pages, then check for broken links"
+depends = ["install"]
+run = "aubr check"

@@ -6,7 +6,7 @@ Pump Up Community Edition is licensed under the [Business Source License 1.1](..
 
 ### Prerequisites
 - Docker Engine / Docker Desktop with Compose v2
-- `curl` and `openssl`
+- Bash, `curl`, `tar`, `openssl` and either `sha256sum` or `shasum`
 - An LLM API key (OpenAI, DeepSeek, OpenRouter, Google Gemini Developer API, or a local Ollama server)
 
 ### Steps
@@ -19,18 +19,17 @@ Pump Up Community Edition is licensed under the [Business Source License 1.1](..
 
    *Without piping to bash:*
    ```bash
-   mkdir -p pumpup && cd pumpup
-   curl -fsSL https://github.com/pumpupai/pumpup/releases/latest/download/pumpup-docker.tar.gz | tar xz
-   cp pumpup.example.yaml pumpup.yaml
+   mkdir -p pumpup
+   curl -fsSL https://github.com/pumpupai/pumpup/releases/latest/download/pumpup-docker.tar.gz | tar xz -C pumpup
+   cp pumpup/pumpup.example.yaml pumpup/pumpup.yaml
    ```
 
 2. **Add your LLM key**:
    Edit `pumpup/pumpup.yaml` and set `app.llm.api-key` (plus `app.llm.provider`, `base-url`, and `model` if you are not using OpenAI).
 
-3. **Start the stack** (from `pumpup/`):
+3. **Start Pump Up and MongoDB.**
    ```bash
-   cd pumpup
-   docker compose up -d
+   cd pumpup && docker compose up -d
    ```
    This pulls `pumpupai/pumpup:latest` and `pumpupai/pumpup-sandbox:latest` from Docker Hub (`linux/amd64` and `linux/arm64`). To run locally built images from a source checkout instead, build them (`mise run //:build && mise run //:build-local-sandbox`) and run `PUMPUP_IMAGE=pumpup-ce:local PUMPUP_SANDBOX_IMAGE=pumpup-sandbox:local docker compose up -d`.
 
@@ -41,7 +40,7 @@ Pump Up Community Edition is licensed under the [Business Source License 1.1](..
 
 ## Upgrading
 
-Pull the latest server and sandbox images, then recreate the stack:
+From the `pumpup` directory, pull the latest server and sandbox images, then recreate the stack:
 
 ```bash
 docker compose pull
@@ -49,11 +48,11 @@ docker pull pumpupai/pumpup-sandbox:latest
 docker compose up -d
 ```
 
-If a release updates `docker-compose.yml` or Caddy config, re-run the installer against your install directory (`PUMPUP_DIR=. curl ... | bash` or `curl ... | PUMPUP_DIR=. bash`). Existing `pumpup.yaml` and `users.yaml` files are preserved.
+If a release updates `docker-compose.yml` or Caddy config, re-run the installer against your install directory (`curl -fsSL https://github.com/pumpupai/pumpup/releases/latest/download/install.sh | PUMPUP_DIR=. bash`). Existing `pumpup.yaml` and `users.yaml` files are preserved.
 
 ## Managing Users (`users.yaml`)
 
-Users are defined in `docker/users.yaml` (mounted at `/config/users.yaml`). Each entry has `email`, optional `name`, `role` (`ADMIN` or `MEMBER`), and a bcrypt `password` hash. At least one user must have `role: ADMIN`.
+Users are defined in `users.yaml` (mounted at `/config/users.yaml`). Each entry has `email`, optional `name`, `role` (`ADMIN` or `MEMBER`), and a bcrypt `password` hash. At least one user must have `role: ADMIN`.
 
 Generate a bcrypt hash with Caddy (no local tools required):
 
@@ -61,7 +60,7 @@ Generate a bcrypt hash with Caddy (no local tools required):
 docker run --rm -it caddy:2-alpine caddy hash-password
 ```
 
-Paste the hash into `docker/users.yaml` wrapped in single quotes (so `$` characters are not interpreted) and restart the `pumpup` container:
+Paste the hash into `users.yaml` wrapped in single quotes (so `$` characters are not interpreted) and restart the `pumpup` container:
 
 ```bash
 docker compose restart pumpup
@@ -87,7 +86,7 @@ Back up this key separately from MongoDB backups. Losing it makes encrypted toke
   ```
 - **Existing LB (Cloudflare Tunnel, ALB, GLB, Traefik, Nginx)**: use the base `docker-compose.yml` on `:8080` and terminate TLS at your LB. Keep proxy read timeouts at `3600s` (or disable buffering) for SSE streams on `/rpc/*`.
 
-In both cases, update `app.core.app-domains` and `app.core.backend-domain` in `docker/pumpup.yaml` to your `https://` origin.
+In both cases, update `app.core.app-domains` and `app.core.backend-domain` in `pumpup.yaml` to your `https://` origin.
 
 ### 3. Drop Root in the `pumpup` Container
 The demo `docker-compose.yml` runs `pumpup` as `0:0` so named volumes and `/var/run/docker.sock` work without host setup. On a Linux host in production:
@@ -123,4 +122,4 @@ Pump Up Community Edition sends one anonymous heartbeat on startup and once ever
 
 **Data sent**: Pump Up version, OS/architecture, configured LLM provider (`openai`/`openai_chat`/`gemini`), and aggregate counts (`users`, `active_users_24h`, `projects`, `agents`, `runs`, `runs_24h`, `forms`, `tables`). No emails, names, domains, prompts, or secrets are sent.
 
-To opt out, set `app.ce.telemetry.enabled: false` in `docker/pumpup.yaml`.
+To opt out, set `app.ce.telemetry.enabled: false` in `pumpup.yaml`.
