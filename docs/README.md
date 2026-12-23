@@ -7,7 +7,7 @@ This folder is the source for the help center at <https://docs.pumpup.com>, buil
 - Preview: `mise run //docs:dev` starts the Mintlify preview on `PU_DOCS_PORT`.
 - Check: `mise run //docs:check` validates `docs.json` and the pages, then checks for broken links.
 - New page: add the file, then add its path (without `.md`) to `navigation` in `docs.json`.
-- Changelog entries live in `changelog/` (frontmatter `title`, `categories` from New, Improved and Fixed, `date`). Write one only for a big change, such as a new feature or a major improvement; never for a small fix or tweak.
+- For a new feature or major improvement, add an [Update](https://www.mintlify.com/docs/create/changelogs) at the top of [changelog.mdx](./changelog.mdx). Use a unique date label, a topic tag and a link to the guide. Set `rss.date` to the release date so subscribers see the correct date even after an edit. Skip minor fixes and tweaks.
 
 Do not change product settings or start production runs just to collect screenshots. Use fictional cases for examples. Keep prices and allowances in the app rather than duplicating them here.
 

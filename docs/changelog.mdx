@@ -1,0 +1,102 @@
+---
+title: "Changelog"
+description: "New features and improvements in Pump Up."
+---
+
+<Update label="December 9, 2026" tags={["Skills"]} rss={{ title: "Skills for Assistant", date: "2026-12-09", description: "Start a project from a skill or import your team’s skills from GitHub." }}>
+  ## Skills for Assistant
+
+  Choose a skill when you start a project. For example, start with a competitor tracking skill, tell Assistant which companies to watch, and decide where the report should go. Assistant adapts the instructions and copies any Python scripts the agents need into your project.
+
+  Pump Up skills are on by default. Workspace admins can [enable more skills or add their own from GitHub](./workspace/skills.md).
+</Update>
+
+<Update label="December 2, 2026" tags={["Reports"]} rss={{ title: "Project results in one place", date: "2026-12-02", description: "Browse published reports and files across runs and filter them by agent or date." }}>
+  ## Project results in one place
+
+  Open **Results** to see the reports, summaries and files your agents published for the team, newest first. Filter by agent or date, then follow the run link to [see how an agent produced a result](./runs/results.md#trace-a-report-to-its-source).
+
+  To add something to **Results**, ask Assistant to publish it as part of a workflow step.
+</Update>
+
+<Update label="November 20, 2026" tags={["Reports"]} rss={{ title: "Interactive reports", date: "2026-11-20", description: "Agents can create reports with charts, tables and expandable notes." }}>
+  ## Interactive reports
+
+  Ask Assistant to [add a report to a workflow](./build/reports.md#add-a-report-to-a-workflow). An agent can put key figures, charts, sortable tables and notes in a single report.
+
+  Select the **Report** card in a run’s **Output** to open it. Switch tabs or expand a section to see the details behind a number.
+</Update>
+
+<Update label="November 19, 2026" tags={["Tables"]} rss={{ title: "Shared project tables", date: "2026-11-19", description: "Keep records across runs so agents can look up and update earlier work." }}>
+  ## Shared project tables
+
+  Agents can now share records across runs. For example, an agent can check whether another run already handled an order before it contacts the customer.
+
+  Ask Assistant to [create a table](./build/tables.md#create-a-table) and tell it what identifies each row, such as an order number. Open **Tables** to see the records your agents saved.
+</Update>
+
+<Update label="November 16, 2026" tags={["Webhooks"]} rss={{ title: "More ways to authenticate webhooks", date: "2026-11-16", description: "Webhooks accept signed requests and JSON events directly. Existing senders need a new URL." }}>
+  ## More ways to authenticate webhooks
+
+  Connect services that sign requests with HMAC or Standard Webhooks. Project owners can also choose an organization API key or allow requests from anyone with the webhook URL.
+
+  **If you used a webhook before this change**, turn it back on under **Triggers** and copy the new URL into the sending service. The old URL no longer works.
+
+  Send the original JSON object as the request body. The agent receives the entire event. The previous `name`, `data` and `text` wrapper and file uploads are no longer supported.
+
+  [Configure webhook authentication](./reference/webhooks.md#configure-authentication)
+</Update>
+
+<Update label="November 13, 2026" tags={["Forms"]} rss={{ title: "Share forms with a public link", date: "2026-11-13", description: "People outside your organization can submit a form without signing in." }}>
+  ## Share forms with a public link
+
+  Project owners can [share a form](./runs/forms.md#share-a-form-with-a-public-link) with people outside the organization. Open **Forms**, select the form, then select **Share** and turn on **Public link**.
+
+  Anyone with the link can submit the form without signing in. Each submission starts a separate run.
+</Update>
+
+<Update label="November 12, 2026" tags={["Forms"]} rss={{ title: "Start agents from forms", date: "2026-11-12", description: "Collect the information an agent needs and start a run with each submission." }}>
+  ## Start agents from forms
+
+  Ask Assistant to [build a form](./runs/forms.md#create-or-edit-a-form) for a job. Each time someone submits it, the agent starts a run with their answers and attachments.
+
+  Our team uses a form to collect customer feedback from screenshots, emails and call recordings. An agent extracts requests for review in the Inbox and sends bugs to GitHub.
+</Update>
+
+<Update label="November 11, 2026" tags={["Notifications"]} rss={{ title: "Push notifications", date: "2026-11-11", description: "Receive agent requests, notes and errors on your phone or browser." }}>
+  ## Push notifications
+
+  Pump Up Cloud can alert you when an agent needs a decision, sends a note or hits a problem, even when the app is closed.
+
+  [Turn on push notifications](./workspace/notifications.md#turn-on-push-notifications) on each device. On iPhone and iPad, add Pump Up to your Home Screen first.
+</Update>
+
+<Update label="November 10, 2026" tags={["Assistant"]} rss={{ title: "Send files to Assistant", date: "2026-11-10", description: "Attach a PDF, screenshot or text file to a conversation with Assistant." }}>
+  ## Send files to Assistant
+
+  Use the paperclip in **Assistant** to [attach a file to a message](./build/projects.md#share-files-with-assistant). You can send a PDF, screenshot or text file and ask questions about it.
+
+  If an agent needs the same file on future runs, ask Assistant to save it as a context file.
+</Update>
+
+<Update label="November 9, 2026" tags={["Notifications"]} rss={{ title: "Agent notes and fewer notifications", date: "2026-11-09", description: "Read agent notes in the Inbox. Routine run starts and finishes no longer trigger alerts." }}>
+  ## Agent notes and fewer notifications
+
+  Agents can send a note when a report is ready or a record changes. Read it in **Inbox** under **Notifications** and select **Open run** to see what happened.
+
+  Routine starts and finishes no longer trigger alerts. On Pump Up Cloud, you can [choose which emails to receive and send notes to Slack](./workspace/notifications.md).
+</Update>
+
+<Update label="November 6, 2026 · Slack" tags={["Slack"]} rss={{ title: "Agents work in Slack", date: "2026-11-06", description: "Agents can search Slack, read threads and post updates." }}>
+  ## Agents work in Slack
+
+  Agents can read channels and threads, search messages and post updates. They use the permissions of the person who connected Slack, and posts appear under that person’s name.
+
+  [Connect Slack for agents](./connections/services.md#connect-slack-for-agents)
+</Update>
+
+<Update label="November 6, 2026 · Docs" tags={["Docs"]} rss={{ title: "New help center and What’s new", date: "2026-11-06", description: "Search the help center and catch up on product updates in Pump Up." }}>
+  ## New help center and What’s new
+
+  We launched a [searchable help center](./get-started/introduction.md) and added **What’s new** to the app sidebar. A badge shows when there are updates you haven’t read.
+</Update>

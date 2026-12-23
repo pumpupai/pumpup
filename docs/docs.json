@@ -22,6 +22,10 @@
   "navbar": {
     "links": [
       {
+        "label": "Changelog",
+        "href": "/changelog"
+      },
+      {
         "label": "Feedback",
         "href": "https://github.com/pumpupai/pumpup/discussions"
       }
@@ -39,7 +43,8 @@
         "pages": [
           "get-started/introduction",
           "get-started/how-it-works",
-          "get-started/features"
+          "get-started/features",
+          "changelog"
         ]
       },
       {
