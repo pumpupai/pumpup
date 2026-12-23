@@ -20,7 +20,7 @@ class CloudEntitlementsCacheTest {
 
   @Test
   void returnsLiveEntitlements() {
-    var live = new EntitlementsResp("PRO", false, true, 500.0, null, null, true);
+    var live = new EntitlementsResp("CLOUD", false, true, 500.0, true);
     when(controlPlaneApi.getEntitlements()).thenReturn(live);
 
     var cache = new CloudEntitlementsCache(controlPlaneApi);
@@ -33,7 +33,7 @@ class CloudEntitlementsCacheTest {
 
     var cache = new CloudEntitlementsCache(controlPlaneApi);
     var fallback = cache.get();
-    assertThat(fallback.plan()).isEqualTo("FREE");
+    assertThat(fallback.plan()).isEqualTo("CLOUD");
     assertThat(fallback.canStartRun()).isTrue();
     assertThat(fallback.delinquent()).isFalse();
   }

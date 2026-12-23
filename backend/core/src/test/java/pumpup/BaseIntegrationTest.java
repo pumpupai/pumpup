@@ -62,7 +62,7 @@ public abstract class BaseIntegrationTest {
 
   /// Re-authenticate the test thread as the given tenant's agent (for cross-tenant switches mid-test).
   protected void setAgentAuth(Tenant tenant) {
-    var principal = ApiKeyPrincipal.of(tenant.id(), tenant.extId(), "test-key", List.of(), Plan.FREE);
+    var principal = ApiKeyPrincipal.of(tenant.id(), tenant.extId(), "test-key", List.of(), Plan.CLOUD);
     AuthUtils.setNewAuthFromEmpty(
         new PreAuthenticatedAuthenticationToken(principal, null, principal.getAuthorities()));
   }

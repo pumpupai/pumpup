@@ -93,7 +93,7 @@ class K8sRunExecBackendTest {
     scratch = Path.of("/var/app/cache/sandbox-tmp/run-1");
     var k8sProps = new K8sSandboxProps("tenant-a", "app-0", "sandbox");
     backend = new K8sRunExecBackend(k8s, json, permits, k8sProps, analytics, meters, new ObjectId(), new ObjectId(),
-        new ObjectId(), new SystemPrincipal(new ObjectId(), "org_test", Plan.FREE), root, scratch,
+        new ObjectId(), new SystemPrincipal(new ObjectId(), "org_test", Plan.CLOUD), root, scratch,
         Map.of("STRIPE_KEY", "sk_test_123"), grants, RPC_URL);
   }
 

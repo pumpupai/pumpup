@@ -75,7 +75,7 @@ class DockerRunExecBackendTest {
     // one permit: any test running two calls back to back proves the slot is released whatever the outcome
     backend = new DockerRunExecBackend(docker, new Semaphore(1), props, mock(AnalyticsService.class),
         new SimpleMeterRegistry(), runId, new ObjectId(), new ObjectId(),
-        new SystemPrincipal(new ObjectId(), "org_test", Plan.FREE), root, scratch,
+        new SystemPrincipal(new ObjectId(), "org_test", Plan.CLOUD), root, scratch,
         Map.of("STRIPE_KEY", "sk_test_12345678"), Set.of(), grants, RPC_URL);
   }
 

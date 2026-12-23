@@ -36,7 +36,7 @@ class LogContextFilterTest {
   @Test
   void stampsTenantAndUserDuringRequestThenClears() throws Exception {
     var tenantId = new ObjectId();
-    var principal = new SystemPrincipal(tenantId, "ext-tenant", Plan.FREE);
+    var principal = new SystemPrincipal(tenantId, "ext-tenant", Plan.CLOUD);
     SecurityContextHolder.getContext().setAuthentication(
         new PreAuthenticatedAuthenticationToken(principal, null, principal.getAuthorities()));
 

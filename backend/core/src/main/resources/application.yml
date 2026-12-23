@@ -34,9 +34,10 @@ app:
   plans:
     # Numeric entitlements per billing tier, bound to PlanProps; read with `planProps.of(principal.plan())`.
     # max-live-runs is not enforced: RunService.createRun/resumeRun used to 409 at RUNNING + WAITING >= cap (removed 2026-09-28).
-    free: { max-live-runs: 5 }
-    pro: { max-live-runs: 10 }
-    max: { max-live-runs: 25 }
+    # Placeholder limits until per-plan numeric limits exist.
+    community: { max-live-runs: 100 }
+    cloud: { max-live-runs: 100 }
+    enterprise: { max-live-runs: 100 }
   run-trigger:
     # 5-minute schedule tick — see pumpup.io.tasks.Tasks.fireDueSchedules.
     enabled: true

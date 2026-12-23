@@ -67,7 +67,7 @@ public abstract class BaseIntegrationTest {
 
   /// Re-authenticate the test thread as the given tenant's agent (for cross-tenant switches mid-test).
   protected void setAgentAuth(Tenant tenant) {
-    var principal = ApiKeyPrincipal.of(tenant.id(), tenant.extId(), "test-key", List.of(), Plan.FREE);
+    var principal = ApiKeyPrincipal.of(tenant.id(), tenant.extId(), "test-key", List.of(), Plan.CLOUD);
     AuthUtils.setNewAuthFromEmpty(
         new PreAuthenticatedAuthenticationToken(principal, null, principal.getAuthorities()));
   }
@@ -115,7 +115,7 @@ public abstract class BaseIntegrationTest {
   void seedEntitlements() {
     entitlementsCache.evict();
     when(controlPlaneApi.getEntitlements()).thenReturn(new EntitlementsResp(
-        Plan.FREE.name(), false, true, 5000.0, null, null, false));
+        Plan.CLOUD.name(), false, true, 20000.0, false));
   }
 
   /// `SecurityContextHolder` is thread-local and surefire reuses the JUnit thread, so a principal set

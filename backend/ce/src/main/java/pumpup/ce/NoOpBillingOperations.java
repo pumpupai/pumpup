@@ -21,6 +21,6 @@ public class NoOpBillingOperations implements BillingOperations {
 
   @Override
   public BillingStatus getStatus() {
-    return new BillingStatus(Plan.FREE, false, false, true, 0.0, null, null, null);
+    return new BillingStatus(Plan.COMMUNITY, false, false, true, 0.0, null);
   }
 }

@@ -7,7 +7,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 
-import pumpup.common.Utils;
 import pumpup.common.auth.Plan;
 import pumpup.common.exceptions.Exceptions.PaymentRequiredException;
 import pumpup.controlplane.contract.ControlPlaneApi;
@@ -31,7 +30,8 @@ public class ControlPlaneBillingService implements BillingOperations {
   private final PosthogService posthog;
   private final Clock clock;
 
-  /// Refuses a run start when cached Control Plane entitlements disallow it (delinquent or Free out of credits).
+  /// Refuses a run start when cached Control Plane entitlements disallow it (delinquent or out of credits
+  /// without card).
   @Override
   public void assertCanStartRun() {
     var ent = entitlementsCache.get();
@@ -44,7 +44,7 @@ public class ControlPlaneBillingService implements BillingOperations {
       throw new PaymentRequiredException("Payment failed, update the card to start runs");
     }
     posthog.capture("limits:run_start_refused", Map.of("reason", "no_credits", "plan", plan));
-    throw new PaymentRequiredException("Out of credits, upgrade to start runs");
+    throw new PaymentRequiredException("Out of credits, add a payment card to start runs");
   }
 
   /// Forwards one agent turn's token usage to the Control Plane asynchronously; failures log WARN and the turn stands.
@@ -79,8 +79,6 @@ public class ControlPlaneBillingService implements BillingOperations {
         ent.delinquent(),
         ent.canStartRun(),
         ent.netBalance(),
-        Utils.mapIfNonNull(ent.nextPlan(), Plan::valueOf),
-        ent.nextPlanAt(),
         controlPlaneProps.billingPortalUrl());
   }
 }

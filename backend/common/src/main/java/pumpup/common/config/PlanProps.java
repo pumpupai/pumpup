@@ -11,7 +11,7 @@ import pumpup.common.auth.Plan;
 /// [Plan], so a new tier fails to compile until it has one.
 @Validated
 @ConfigurationProperties(prefix = "app.plans")
-public record PlanProps(@Valid Limits free, @Valid Limits pro, @Valid Limits max) {
+public record PlanProps(@Valid Limits community, @Valid Limits cloud, @Valid Limits enterprise) {
 
   /// One tier's numeric limits.
   ///
@@ -21,9 +21,9 @@ public record PlanProps(@Valid Limits free, @Valid Limits pro, @Valid Limits max
 
   public Limits of(Plan plan) {
     return switch (plan) {
-      case FREE -> free;
-      case PRO -> pro;
-      case MAX -> max;
+      case COMMUNITY -> community;
+      case CLOUD -> cloud;
+      case ENTERPRISE -> enterprise;
     };
   }
 }

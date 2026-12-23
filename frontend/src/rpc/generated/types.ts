@@ -138,8 +138,6 @@ export type BillingStatus = {
   delinquent: boolean;
   canStartRun: boolean;
   remainingCredits: number;
-  nextPlan: Plan | null;
-  nextPlanAt: Temporal.Instant | null;
   portalUrl: string | null;
 };
 
@@ -1022,7 +1020,7 @@ export type JoinStrategy = "ALL" | "ALL_SUCCESSFUL" | "ANY_SUCCESSFUL";
 
 export type OutcomeType = "APPROVE" | "EDIT_AND_APPROVE" | "ESCALATE" | "REJECT" | "REQUEST_MORE_INFO";
 
-export type Plan = "FREE" | "MAX" | "PRO";
+export type Plan = "CLOUD" | "COMMUNITY" | "ENTERPRISE";
 
 export type Role = "ADMIN" | "MEMBER";
 
@@ -1167,8 +1165,6 @@ export const __schemas: Record<string, TypeSchema> = {
       delinquent: { kind: "scalar" },
       canStartRun: { kind: "scalar" },
       remainingCredits: { kind: "scalar" },
-      nextPlan: { kind: "optional", inner: { kind: "ref", name: "Plan" } },
-      nextPlanAt: { kind: "optional", inner: { kind: "instant" } },
       portalUrl: { kind: "optional", inner: { kind: "scalar" } }
     }
   },

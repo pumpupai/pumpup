@@ -41,17 +41,16 @@ class BillingEndpointTest extends BaseIntegrationTest {
   /// A status read skips the cached entry and replaces it, so a billing change made in the portal shows at once.
   @Test
   void statusRefreshesCachedEntitlements() {
-    var nextAt = Instant.parse("2024-02-01T00:00:00Z");
     entitlementsCache.evict();
     when(controlPlaneApi.getEntitlements()).thenReturn(new EntitlementsResp(
-        Plan.FREE.name(), true, false, 0.0, null, null, false));
+        Plan.CLOUD.name(), true, false, 0.0, false));
     entitlementsCache.get();
 
-    var paid = new EntitlementsResp(Plan.PRO.name(), false, true, 12.5, Plan.FREE.name(), nextAt, true);
+    var paid = new EntitlementsResp(Plan.CLOUD.name(), false, true, 12.5, true);
     when(controlPlaneApi.getEntitlements()).thenReturn(paid);
 
     assertEquals(
-        new BillingStatus(Plan.PRO, true, false, true, 12.5, Plan.FREE, nextAt, "http://localhost:8180/billing"),
+        new BillingStatus(Plan.CLOUD, true, false, true, 12.5, "http://localhost:8180/billing"),
         endpoint.status(new Unit()));
     assertEquals(paid, entitlementsCache.get(), "the run gate reads the refreshed entry");
   }

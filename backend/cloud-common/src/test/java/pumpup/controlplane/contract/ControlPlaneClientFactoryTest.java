@@ -46,12 +46,10 @@ class ControlPlaneClientFactoryTest {
   void getEntitlementsDeserializesResponseAndIgnoresUnknownFields() {
     var body = """
         {
-          "plan": "PRO",
+          "plan": "CLOUD",
           "delinquent": false,
           "canStartRun": true,
           "netBalance": 42.5,
-          "nextPlan": null,
-          "nextPlanAt": null,
           "cardOnFile": true,
           "futureAdditiveField": "ignored"
         }
@@ -64,12 +62,10 @@ class ControlPlaneClientFactoryTest {
 
     var resp = api.getEntitlements();
 
-    assertThat(resp.plan()).isEqualTo("PRO");
+    assertThat(resp.plan()).isEqualTo("CLOUD");
     assertThat(resp.delinquent()).isFalse();
     assertThat(resp.canStartRun()).isTrue();
     assertThat(resp.netBalance()).isEqualTo(42.5);
-    assertThat(resp.nextPlan()).isNull();
-    assertThat(resp.nextPlanAt()).isNull();
     assertThat(resp.cardOnFile()).isTrue();
     server.verify();
   }

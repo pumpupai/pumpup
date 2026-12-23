@@ -46,7 +46,7 @@ class SandboxAuthChainTest extends BaseIntegrationTest {
   @BeforeEach
   void mkPrincipal() {
     var tenant = mkTenant("org_sandbox", "Sandbox Org");
-    var owner = new SystemPrincipal(tenant.id(), tenant.extId(), Plan.FREE);
+    var owner = new SystemPrincipal(tenant.id(), tenant.extId(), Plan.CLOUD);
     principal = new SandboxPrincipal(owner, new ObjectId(), new ObjectId(), new ObjectId());
   }
 

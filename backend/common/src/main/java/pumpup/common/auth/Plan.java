@@ -4,9 +4,9 @@ import module java.base;
 
 /// Billing tier, ordered. Shared across backend modules and the Control Plane.
 public enum Plan {
-  FREE("free"),
-  PRO("pro"),
-  MAX("max");
+  COMMUNITY("community"),
+  CLOUD("cloud"),
+  ENTERPRISE("enterprise");
 
   private final String slug;
 

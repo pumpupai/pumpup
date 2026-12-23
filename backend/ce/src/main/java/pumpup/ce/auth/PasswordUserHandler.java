@@ -55,7 +55,7 @@ public class PasswordUserHandler implements Converter<Jwt, AbstractAuthenticatio
         DEFAULT_EXT_TENANT_ID,
         role,
         authorities,
-        Plan.FREE,
+        Plan.COMMUNITY,
         au.timezone(),
         au.locale(),
         jwt);

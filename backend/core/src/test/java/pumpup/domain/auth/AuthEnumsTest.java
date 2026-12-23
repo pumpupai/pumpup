@@ -11,12 +11,12 @@ import static org.assertj.core.api.Assertions.*;
 /// Plan features and role-name mapping for the auth enums.
 class AuthEnumsTest {
 
-  /// Features are cumulative by tier: Free has none, Max has every lower tier's.
+  /// Features are cumulative by tier: Community has none, Cloud has Export and Analytics, Enterprise has all.
   @Test
   void plan_featuresAreCumulative() {
-    assertThat(Plan.FREE.features()).isEmpty();
-    assertThat(Plan.PRO.features()).containsExactlyInAnyOrder(Feature.EXPORT, Feature.ANALYTICS);
-    assertThat(Plan.MAX.features()).containsExactlyInAnyOrder(Feature.values());
+    assertThat(Plan.COMMUNITY.features()).isEmpty();
+    assertThat(Plan.CLOUD.features()).containsExactlyInAnyOrder(Feature.EXPORT, Feature.ANALYTICS);
+    assertThat(Plan.ENTERPRISE.features()).containsExactlyInAnyOrder(Feature.values());
   }
 
   /// Role names match case-insensitively; a slug outside the enum, like the old `developer`, maps to nothing.

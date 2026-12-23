@@ -50,20 +50,20 @@ class ControlPlaneBillingServiceTest {
     var tenantId = new ObjectId();
     var svc = service();
 
-    when(entitlementsCache.get()).thenReturn(new EntitlementsResp("FREE", false, true, 100.0, null, null, false));
+    when(entitlementsCache.get()).thenReturn(new EntitlementsResp("CLOUD", false, true, 100.0, false));
     assertThatNoException().isThrownBy(svc::assertCanStartRun);
 
-    when(entitlementsCache.get()).thenReturn(new EntitlementsResp("PRO", true, false, 100.0, null, null, true));
+    when(entitlementsCache.get()).thenReturn(new EntitlementsResp("CLOUD", true, false, 100.0, true));
     assertThatThrownBy(svc::assertCanStartRun)
         .isInstanceOf(PaymentRequiredException.class)
         .hasMessageContaining("Payment failed");
-    verify(posthog).capture("limits:run_start_refused", Map.of("reason", "delinquent", "plan", Plan.PRO));
+    verify(posthog).capture("limits:run_start_refused", Map.of("reason", "delinquent", "plan", Plan.CLOUD));
 
-    when(entitlementsCache.get()).thenReturn(new EntitlementsResp("FREE", false, false, 0.0, null, null, false));
+    when(entitlementsCache.get()).thenReturn(new EntitlementsResp("CLOUD", false, false, 0.0, false));
     assertThatThrownBy(svc::assertCanStartRun)
         .isInstanceOf(PaymentRequiredException.class)
         .hasMessageContaining("Out of credits");
-    verify(posthog).capture("limits:run_start_refused", Map.of("reason", "no_credits", "plan", Plan.FREE));
+    verify(posthog).capture("limits:run_start_refused", Map.of("reason", "no_credits", "plan", Plan.CLOUD));
   }
 
   @Test
@@ -90,10 +90,9 @@ class ControlPlaneBillingServiceTest {
 
   @Test
   void getStatusMapsEntitlementsAndPortalUrl() {
-    var nextAt = Instant.parse("2024-02-01T00:00:00Z");
-    when(entitlementsCache.refresh()).thenReturn(new EntitlementsResp("PRO", false, true, 42.5, "FREE", nextAt, true));
+    when(entitlementsCache.refresh()).thenReturn(new EntitlementsResp("CLOUD", false, true, 42.5, true));
 
     assertThat(service().getStatus()).isEqualTo(new BillingStatus(
-        Plan.PRO, true, false, true, 42.5, Plan.FREE, nextAt, "https://cloud.pumpup.com/billing"));
+        Plan.CLOUD, true, false, true, 42.5, "https://cloud.pumpup.com/billing"));
   }
 }

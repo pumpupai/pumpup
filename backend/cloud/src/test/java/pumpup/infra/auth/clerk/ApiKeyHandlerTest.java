@@ -43,7 +43,7 @@ class ApiKeyHandlerTest {
     var tenant = Tenant.create("org_acme", "Acme").withId(tenantId);
     when(controlPlaneApi.verifyApiKey(new VerifyApiKeyReq("ak_valid")))
         .thenReturn(new VerifyApiKeyResp(true, "CI Key", List.of("triggers:write")));
-    when(entitlementsCache.get()).thenReturn(new EntitlementsResp("PRO", false, true, 100.0, null, null, true));
+    when(entitlementsCache.get()).thenReturn(new EntitlementsResp("CLOUD", false, true, 100.0, true));
     when(tenantStore.find()).thenReturn(Optional.of(tenant));
 
     var handler = new ApiKeyHandler(controlPlaneApi, entitlementsCache, CP_PROPS, tenantStore);
@@ -52,7 +52,7 @@ class ApiKeyHandlerTest {
 
     assertThat(first.tenantId()).isEqualTo(tenantId);
     assertThat(first.extTenantId()).isEqualTo("org_acme");
-    assertThat(first.plan()).isEqualTo(Plan.PRO);
+    assertThat(first.plan()).isEqualTo(Plan.CLOUD);
     assertThat(second).isEqualTo(first);
     verify(controlPlaneApi, times(1)).verifyApiKey(any());
   }

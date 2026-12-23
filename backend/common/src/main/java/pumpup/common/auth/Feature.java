@@ -3,9 +3,9 @@ package pumpup.common.auth;
 /// Gated product feature, entitled by tier via [Plan#features].
 public enum Feature {
   // TODO: placeholders until a real gated feature lands
-  EXPORT("export", Plan.PRO),
-  ANALYTICS("analytics", Plan.PRO),
-  AUDIT_LOG("audit_log", Plan.MAX);
+  EXPORT("export", Plan.CLOUD),
+  ANALYTICS("analytics", Plan.CLOUD),
+  AUDIT_LOG("audit_log", Plan.ENTERPRISE);
 
   private final String slug;
   private final Plan minPlan;

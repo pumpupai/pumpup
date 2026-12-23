@@ -18,7 +18,7 @@ import pumpup.controlplane.contract.ControlPlaneTypes.EntitlementsResp;
 public class CloudEntitlementsCache {
 
   static final EntitlementsResp FAIL_OPEN = new EntitlementsResp(
-      Plan.FREE.name(), false, true, 0.0, null, null, false);
+      Plan.CLOUD.name(), false, true, 0.0, false);
 
   private final ControlPlaneApi controlPlaneApi;
 

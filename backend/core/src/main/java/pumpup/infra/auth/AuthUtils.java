@@ -134,14 +134,14 @@ public final class AuthUtils {
         .build();
     var principal = new SpaUserPrincipal(
         user.id(), tenant.id(), user.extId(), tenant.extId(), role,
-        authorities, Plan.FREE, user.timezone(), user.locale(), jwt);
+        authorities, Plan.CLOUD, user.timezone(), user.locale(), jwt);
     return new PreAuthenticatedAuthenticationToken(principal, null, principal.getAuthorities());
   }
 
   /// Mint a service-account Authentication for tenant-scoped system tasks (webhooks, scheduled jobs).
   /// Not tied to a User — uses [SystemPrincipal] with a sentinel userId.
   public static Authentication getOrgSystemToken(Tenant tenant) {
-    var principal = new SystemPrincipal(tenant.id(), tenant.extId(), Plan.FREE);
+    var principal = new SystemPrincipal(tenant.id(), tenant.extId(), Plan.CLOUD);
     return new PreAuthenticatedAuthenticationToken(principal, null, principal.getAuthorities());
   }
 

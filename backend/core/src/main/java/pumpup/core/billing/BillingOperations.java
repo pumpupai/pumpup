@@ -20,8 +20,6 @@ public interface BillingOperations {
       boolean delinquent,
       boolean canStartRun,
       double remainingCredits,
-      @Nullable Plan nextPlan,
-      @Nullable Instant nextPlanAt,
       @Nullable String portalUrl) {
   }
 

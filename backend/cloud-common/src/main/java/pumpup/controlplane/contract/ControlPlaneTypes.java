@@ -14,20 +14,16 @@ public final class ControlPlaneTypes {
 
   /// Dynamic tenant billing snapshot served by the Control Plane (static pod config lives in pod env/ConfigMap).
   ///
-  /// @param plan active plan name (`FREE`, `PRO`, `MAX`)
+  /// @param plan active plan name (`CLOUD`, `ENTERPRISE`)
   /// @param delinquent whether the tenant has an unpaid/failed invoice
   /// @param canStartRun whether the tenant is currently permitted to start a new run
   /// @param netBalance remaining credit balance
-  /// @param nextPlan scheduled downgrade plan name, or null when none is scheduled
-  /// @param nextPlanAt timestamp when `nextPlan` takes effect, or null
   /// @param cardOnFile whether a default payment method is attached in Stripe
   public record EntitlementsResp(
       String plan,
       boolean delinquent,
       boolean canStartRun,
       double netBalance,
-      @Nullable String nextPlan,
-      @Nullable Instant nextPlanAt,
       boolean cardOnFile) {
   }
 
