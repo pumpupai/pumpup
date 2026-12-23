@@ -403,7 +403,7 @@ logging:
     web: info
     pumpup: info
     org.atmosphere: warn
-    access: warn   # Tomcat access log (WebConfig); on in Cloud envs only
+    access: warn   # Tomcat access log (WebConfig); on in CE and Cloud envs
     org.springframework.boot.devtools: debug
     org.springaicommunity.agent.tools: debug   # one line per WebFetch (cache hit/miss) and WebSearch
 

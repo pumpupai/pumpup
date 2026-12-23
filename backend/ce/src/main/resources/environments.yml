@@ -9,6 +9,10 @@ spring:
       chat: none
       embedding: none
 
+logging:
+  level:
+    access: info   # request logging
+
 app:
   core:
     app-domains:

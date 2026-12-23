@@ -22,6 +22,10 @@ You'll need Docker with Compose v2 and an API key for OpenAI, Gemini, DeepSeek, 
 
 4. Open [Pump Up on localhost](http://localhost:8080). Sign in as `admin@pumpup.local` with the demo password `password`.
 
+## View the logs
+
+Run `docker compose logs -f pumpup`. The logs include each request. To reduce logging, set `logging.level.access` to `warn` in `pumpup.yaml`.
+
 ## Before you connect services or invite people
 
 The installer generates an encryption key in `pumpup/pumpup.yaml` on first install. Back up the key separately from MongoDB. Replace the demo account before exposing the server outside localhost.

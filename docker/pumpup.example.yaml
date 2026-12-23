@@ -15,6 +15,10 @@ spring:
   #     mail.smtp.auth: true
   #     mail.smtp.starttls.enable: true
 
+logging:
+  level:
+    access: info   # includes request logging; set to `warn` to reduce logging
+
 app:
   core:
     # Browser origin(s) allowed by CORS. Update to your HTTPS domain in production.

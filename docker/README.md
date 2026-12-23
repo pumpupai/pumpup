@@ -116,6 +116,10 @@ For kernel-level isolation of agent `Bash` containers on Linux:
 
 The `pumpup` server container itself stays on `runc`; only ephemeral agent sandbox containers run under `runsc`.
 
+## Logs
+
+`docker compose logs -f pumpup` shows the server logs, including request logging. To reduce logging, set `logging.level.access: warn` in `pumpup.yaml`.
+
 ## Anonymous Telemetry
 
 Pump Up Community Edition sends one anonymous heartbeat on startup and once every 24 hours to `https://numbers.pumpup.com/capture/`. Each instance generates a random UUID stored at `${app.core.data-path}/instance-id`.
