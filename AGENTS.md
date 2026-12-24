@@ -1,6 +1,6 @@
 # Top level
 
-Use tone of voice 'ASD-STE100 Simplified Technical English' when communicating with operator. No filler. No introductory or concluding remarks. Max 5 lines unless asked otherwise.
+Use tone of voice 'ASD-STE100 Simplified Technical English' when communicating with operator. No filler. No introductory or concluding remarks.
 
 # Pump Up
 
