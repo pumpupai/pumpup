@@ -1,0 +1,53 @@
+# Pump Up Community Edition License
+
+Copyright (c) 2026 Applet Labs Inc. (dba Pump Up). All rights reserved.
+
+This license governs your use of the Pump Up Community Edition container images
+(`pumpupai/pumpup`, `pumpupai/pumpup-sandbox`) and accompanying deployment files
+("Software"). The Software is proprietary and is licensed, not sold.
+
+## 1. Permitted Use
+
+Subject to Section 2, Applet Labs Inc. ("Pump Up") grants you a non-exclusive,
+non-transferable, revocable license to download, install, and run the Software
+only for:
+
+- **Personal use:** an individual using the Software for personal,
+  non-commercial purposes and not on behalf of any organization.
+- **Non-production and PoC use:** any organization evaluating, testing, or
+  running a proof of concept (PoC) of the Software in a non-production
+  environment.
+- **Production trial:** any organization using the Software in production for up
+  to [30 / 60] days from the date it first uses any version of the Software in
+  production. Pump Up may extend this period in writing.
+
+Any other production use requires a commercial license from Pump Up
+(contact sales@pumpup.com) or use of Pump Up Cloud (https://cloud.pumpup.com).
+
+## 2. Restrictions
+
+You may not:
+
+- Offer the Software, or any hosted or managed service whose primary purpose is
+  to provide the Software's functionality, to third parties.
+- Redistribute, sublicense, sell, rent, or publicly mirror the Software or its
+  container images.
+- Decompile, disassemble, reverse-engineer, or extract source code from the
+  Software, or use automated tools or artificial intelligence to reproduce or
+  recreate it, except to the extent prohibited by applicable law.
+- Remove or alter any copyright, trademark, or license notices.
+
+## 3. Termination
+
+Your rights under this license terminate automatically if you breach any of its
+terms. Upon termination, you must stop using and delete all copies of the
+Software.
+
+## 4. Disclaimer and Liability
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+PURPOSE, AND NON-INFRINGEMENT. TO THE MAXIMUM EXTENT PERMITTED BY LAW, PUMP UP
+IS NOT LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE
+DAMAGES, OR ANY LOSS OF DATA, PROFITS, OR REVENUE ARISING FROM YOUR USE OF THE
+SOFTWARE.

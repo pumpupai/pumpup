@@ -1,0 +1,15 @@
+[tasks.install]
+run = "aube install"
+sources = ["package.json", "aube-lock.yaml"]
+outputs = ["node_modules"]
+
+[tasks.dev]
+description = "Mintlify preview on PU_DOCS_PORT. Foreground — background + log redirect at the call site."
+alias = ["serve", "default"]
+depends = ["install"]
+run = "aubr dev"
+
+[tasks.check]
+description = "Validate docs.json and pages, then check for broken links"
+depends = ["install"]
+run = "aubr check"
