@@ -1,0 +1,19 @@
+body:
+  - type: markdown
+    attributes:
+      value: >
+        Share an idea for a new feature, integration, or skill to discuss with the team and community.
+  - type: textarea
+    id: use-case
+    attributes:
+      label: Use case
+      description: What workflow or problem would this help with?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Idea
+      description: Describe what you have in mind.
+    validations:
+      required: true

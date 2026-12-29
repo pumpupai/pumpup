@@ -1,0 +1,31 @@
+name: Feature request
+description: Suggest a new feature, integration, or improvement.
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: >
+        Have an early or open-ended idea? You can also share it in
+        [Ideas Discussions](https://github.com/pumpupai/pumpup/discussions/categories/ideas).
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What job or workflow are you trying to automate, and what is missing today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: What would you like Pump Up to do?
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Workarounds, examples, links, or screenshots.
+    validations:
+      required: false

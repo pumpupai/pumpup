@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions & Support (Q&A)
+    url: https://github.com/pumpupai/pumpup/discussions/categories/q-a
+    about: Ask a question or get help with setup, Docker, or workflows.
+  - name: Community Discord
+    url: https://discord.gg/tnnZEV8wa
+    about: Chat with the Pump Up team and community.
+  - name: Documentation
+    url: https://docs.pumpup.com
+    about: Read guides, self-hosting setup, and technical reference.
+  - name: Security or Private Account Issue
+    url: mailto:support@pumpup.com
+    about: Report a security vulnerability or private Cloud account issue by email.

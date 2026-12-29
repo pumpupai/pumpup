@@ -1,0 +1,30 @@
+body:
+  - type: markdown
+    attributes:
+      value: >
+        Ask the community or team for help with Pump Up Cloud, self-hosting, or building workflows.
+        Check [docs.pumpup.com](https://docs.pumpup.com) first if you have not already.
+  - type: dropdown
+    id: deployment
+    attributes:
+      label: Deployment
+      options:
+        - Pump Up Cloud
+        - Self-hosted (Docker Compose)
+        - General / Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: What are you trying to do, and where are you stuck?
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: What you have tried
+      description: Share relevant config, error messages, or workflow details. Remove any API keys or secrets.
+    validations:
+      required: false

@@ -1,0 +1,26 @@
+body:
+  - type: markdown
+    attributes:
+      value: >
+        Share a workflow, skill, integration, or app you built with Pump Up.
+  - type: textarea
+    id: summary
+    attributes:
+      label: What did you build?
+      description: Short overview of the job it automates.
+    validations:
+      required: true
+  - type: textarea
+    id: how-it-works
+    attributes:
+      label: How it works
+      description: Triggers, tools, approvals, or a link to your SKILL.md / repository.
+    validations:
+      required: false
+  - type: textarea
+    id: demo
+    attributes:
+      label: Screenshots or examples
+      description: Optional screenshots, recordings, or sample outputs.
+    validations:
+      required: false
