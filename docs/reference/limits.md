@@ -13,6 +13,7 @@ description: "Check sizes, timeouts, and limits for files, tables, agent runs, a
 | Parallel runs | 3 levels below the top-level run |
 | Agent turns | 20 consecutive turns. A human response or the return of child run results resets the count. |
 | Tool calls | 100 per turn, up to 50 for any one tool |
+| Agent waits | 5 minutes per wait during a turn |
 | Schedule checks | Every 5 minutes. Several missed times result in one run. |
 | Inbound webhooks | 120 requests per hour per agent |
 | Run workspace on disk | Eligible for cleanup 3 days after a run finishes. Pump Up rebuilds the workspace from stored files if the run resumes. |
